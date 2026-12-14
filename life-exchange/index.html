@@ -1297,15 +1297,14 @@ const story={
 *长命百岁，子孙满堂，幸福美满，一生平安。
 *想到最后，你又觉得开心了。
 *如果雷淞然真的过完了这样的一生，那也很好。
-*不必多余耽误了他。
+*反正自己已经不能长命百岁，不必多余耽误他。
 *他如果可以过得圆满，那就比你自己活到一百岁都幸福了。`],
  shout:['startle','both',`张雷淞——`],
  gone:['ask3','both',`*然字没能说出口。
 *雷淞然抬脚方踏出电梯半步，惊鸿一瞥，同你对上了眼神。
 *于是表情肉眼可见地变得震惊，而后竟迅速将身一转，快速蹒跚返回了电梯。
 张？`],
- watchDoor:['later','both',`*等了这么多年，倒也不差这一会儿。
-*只有初入天堂的人有资格重新进入电梯，你在这里待了几十年，追也追不上。
+ watchDoor:['later','both',`*只有初入天堂的人有资格重新进入电梯，你在这里待了几十年，追也追不上。
 *只好站在原地，盯着那扇紧闭的电梯门。`],
  smoke:['lift2','both',`*大门哗啦啦分开，烟雾无端端生起，漫卷弥散。
 *狭小空间里走出来个风光靓丽雷sir，抓过头而显得好精神，一身香港八十年代板正警服。`],
@@ -2150,11 +2149,16 @@ function resume(){
  if(!story[s.at]&&!cues[s.at]&&!actions[s.at]&&!/^(ask[0-7]|guess[0-3]|wait[0-3]|desk|take|mine|donkey|donkeySheet|deck|refile|pick|confirm|sandToy|sandStand|farewell|end)$/.test(s.at)){
   s.at=chapterStart[s.ch]||'intro';s.i=0
  }
+ // 读档时同步旧旁白。停在已删首句的存档从新的第一句继续。
+ s.log=s.log.map(v=>v.startsWith('*不必多余耽误')?story.knownElder[2][7]:v)
+ if(s.at==='watchDoor'&&s.i===0&&s.log.at(-1)?.startsWith('*等了这么多年，倒也不差')){
+  s.log[s.log.length-1]=story.watchDoor[2][0]
+ }
  const lines=story[s.at]?.[2],last=s.log.at(-1)
  // 仅当旧档正好停在被改写或删掉的句子上时，校准当前句和历史末条。
  // 等候段末两句已合并，评分段原第 6 句已删，原第 16 句前移。
  if(lines&&last&&!lines.includes(last)){
-  const revised={intro:[4],branch10:[0],returned:[15],year1:[2],waitingYears:[1,2,3],hearLift:[1],stranger:[1],knownElder:[7,8],watchDoor:[1],guessLead:[17,18,19],sad:[5,15],hateLead:[0]}
+  const revised={intro:[4],branch10:[0],returned:[15],year1:[2],waitingYears:[1,2,3],hearLift:[1],stranger:[1],knownElder:[7,8],watchDoor:[0,1],guessLead:[17,18,19],sad:[5,15],hateLead:[0]}
   if(revised[s.at]?.includes(s.i)){
    if((s.at==='waitingYears'&&s.i===3)||(s.at==='sad'&&s.i===15))s.i--
    s.log[s.log.length-1]=lines[s.i]
