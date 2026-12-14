@@ -1527,6 +1527,7 @@ const story={
 雷对啊，我后悔。
 张后悔什么？
 雷后悔遇见你。
+张啊？
 *你从未想过会从雷淞然嘴里听到这样的后悔。
 *忽地怔住，半晌方很勉强地牵了牵嘴角。`],
  firstRegret:['record0','both',`雷我只是觉得，我大你一届，九龙分局也是我要你跟我一起来的。
@@ -1554,7 +1555,7 @@ const story={
 雷这样或许死的就不会是你。
 雷或许你都不用死。`],
  blame:['hideRecords','both',`*原来是这三件事。
-张所以……这么多年，你一直都在想这三件事？
+张所以……让你后悔了这么多年的，就是这三件事？
 雷嗯。
 雷有时候会想，要是当初再多做一点什么就好了。
 雷都是我的错。`],
@@ -2154,6 +2155,11 @@ function resume(){
  if(s.at==='watchDoor'&&s.i===0&&s.log.at(-1)?.startsWith('*等了这么多年，倒也不差')){
   s.log[s.log.length-1]=story.watchDoor[2][0]
  }
+ // 旧档已读到下一句旁白时才补入张呈的反应。停在雷淞然那句时仍由玩家推进。
+ const why=story.askWhy[2]
+ const meeting=s.log.indexOf(why[6])
+ if(meeting>=0&&s.log[meeting+1]===why[8])s.log.splice(meeting+1,0,why[7])
+ s.log=s.log.map(v=>v.startsWith('张所以……这么多年，')?story.blame[2][1]:v)
  const lines=story[s.at]?.[2],last=s.log.at(-1)
  // 仅当旧档正好停在被改写或删掉的句子上时，校准当前句和历史末条。
  // 等候段末两句已合并，评分段原第 6 句已删，原第 16 句前移。
