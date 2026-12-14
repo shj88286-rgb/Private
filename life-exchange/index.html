@@ -1,0 +1,3646 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="UTF-8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#39231d"><title>人生交换处调查录 · Life Exchange</title><link rel="preload" href="assets/desktop-31a8ef2fd6b0.webp" as="image" fetchpriority="high"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#301b13;--umber:#744326;--ox:#a03828;--cream:#f4e7c4;--buff:#e5ca98;--gold:#e6af59;--sage:#b9c4a6;--grain:url('assets/grain-b0369cebd883.webp');--bg:url('assets/hall-pixel-25b18717f899.png');--paper:var(--grain),linear-gradient(112deg,#f5e6bd,#f3e7c9 47%,#efdbad);--edge:3px solid var(--ink);--radius:9px 18px 10px 15px / 15px 10px 17px 8px;--safe:max(12px,env(safe-area-inset-bottom));--font:'FZKai-Z03','Kaiti SC',STKaiti,KaiTi,'楷体','Noto Serif CJK SC','Songti SC',SimSun,serif;--top:max(12px,env(safe-area-inset-top))}
+body{margin:0;background:#241811;color:var(--ink);font-family:var(--font);overflow:hidden;font-size:clamp(17px,1.35cqw,22px);line-height:1.58;touch-action:manipulation;-webkit-text-size-adjust:100%;user-select:none}
+html,body,#game{height:100%;width:100%;overscroll-behavior:none}
+#game{height:100%;position:relative;isolation:isolate;overflow:hidden}
+#game:before{content:"";inset:0;position:absolute;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,#4f1d0f2a)}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.25;text-wrap:balance}
+h2{font-size:clamp(25px,4.2cqh,38px);letter-spacing:.04em;margin:.12em 0 .52em}
+h3{font-size:1.2em}small,.sub,.hint,.tag{font-size:.83em;color:var(--umber)}p{margin:.64em auto;text-wrap:pretty}
+button,input{color:inherit;font:inherit;line-height:1.32}button{position:relative;vertical-align:middle;border:2.5px solid var(--ink);border-radius:var(--radius);background:var(--grain),#f4dfb4;background-blend-mode:soft-light;box-shadow:1px 2px 0 var(--ink);font-weight:700;min-height:44px;padding:.54em .89em;cursor:pointer;transition:translate .15s,scale .17s,background-color .2s;touch-action:manipulation}
+button:not(:disabled):active{translate:0 2px;scale:.975;box-shadow:none}
+button:focus-visible{outline:3px solid #9e3025;outline-offset:4px}
+@media(hover:hover){button:not(:disabled):hover{translate:0 -2px;background-color:#ffedbb;filter:brightness(1.055)}}
+button:disabled{cursor:default;color:#8c7a60;border-color:#806f54;box-shadow:none;background-color:#dbcaa6}
+.primary,.gold{background-color:var(--gold)}.selected{background-color:var(--sage)}
+.link,.link:hover,.links button,.links button:hover,.filebtn,.filebtn:hover{border:none;box-shadow:none;background:none!important;color:var(--umber)}
+.icon{width:1.2em;height:1.2em;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.prop{display:inline-block;width:3.5em;aspect-ratio:1;vertical-align:middle;background:url('assets/props-452d36da0b69.webp') 0 0/300% 300% no-repeat;pointer-events:none;flex:none}
+.p1{background-position:50% 0}.p2{background-position:100% 0}.p3{background-position:0 50%}.p4{background-position:50% 50%}.p5{background-position:100% 50%}.p6{background-position:0 100%}.p7{background-position:50% 100%}.p8{background-position:100% 100%}
+[hidden]{display:none!important}
+#stage,#atmosphere,#actors,#light,#scene,#points,#bar,#overlay,.room,.mist,.front,.darkness,.movie{position:absolute;inset:0}
+#atmosphere{background:var(--bg) 50%/cover;filter:blur(17px) brightness(.73);transform:scale(1.12)}
+#stage{inset:auto;left:50%;top:50%;width:min(112cqw,190cqh);aspect-ratio:1668/943;transform:translate(-50%,-50%);overflow:hidden;transition:filter .6s,opacity .5s}
+.room{background:var(--bg) 50%/100% 100%;transform-origin:center;clip-path:inset(.8% 0 0 .42%)}
+.angel{position:absolute;left:70.7446%;top:45.387%;width:14.3885%;transition:opacity .55s,translate .6s}
+.away .angel,.inspect .angel,.menu .angel{opacity:0;translate:3% 0}
+.mist{pointer-events:none;inset:62% -40% -8%;opacity:.55;background:radial-gradient(ellipse 20% 45% at 35% 87%,#fff8ed,transparent),radial-gradient(ellipse 23% 47% at 60% 76%,#ffebdf,transparent),radial-gradient(ellipse 22% 37% at 80% 73%,#fff9f2,transparent);filter:blur(16px);animation:float 22s ease-in-out infinite alternate}
+#light{pointer-events:none;background:#26160c6b;backdrop-filter:blur(3px);transition:background .65s}
+.menu #light,.field #light,.arrive #light,.lift2 #light,.flee #light{background:none;backdrop-filter:none}
+.dialog #light,.inviting #light{backdrop-filter:none;background:#4225151c}
+#scene{z-index:4;display:grid;place-items:center;padding:calc(var(--top) + 54px) 14px var(--safe);pointer-events:none}
+#scene>*:not(.front,.lookTools,.invitation,.wall,.focusnote),#scene button{pointer-events:auto}
+#bar{inset:var(--top) max(14px,env(safe-area-inset-right)) auto max(14px,env(safe-area-inset-left));z-index:6;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.right{margin-left:auto;display:flex;gap:9px;pointer-events:auto}
+.round{width:43px;height:43px;min-height:0;padding:0;background-color:#f4e5bf;border-radius:46% 54% 45% 55%/56% 46% 54% 44%;display:grid;place-items:center;rotate:2deg}
+.round .icon{width:22px;height:22px}
+.chapter{border:2px solid #432515;border-radius:var(--radius);font-size:15px;background:var(--grain),#f4dfb4;background-blend-mode:soft-light;padding:6px 13px;line-height:1.4;box-shadow:1px 2px 0 #341b14;rotate:-1deg}
+.chapter b{padding-left:.65em;border-left:1px dashed;margin-left:.65em}
+#toast{pointer-events:none;position:absolute;bottom:max(8%,var(--safe));left:50%;translate:-50% 10px;opacity:0;transition:opacity .22s,translate .23s;max-width:94%;width:max-content;padding:.6em 1.25em;border:2px solid #efd5ac;border-radius:var(--radius);box-shadow:0 4px 19px #2d160d66;color:#fff5db;background:#412c23;z-index:50;text-align:center}
+#toast.show{opacity:1;translate:-50% 0}
+.ticket,.paper,.dialogue,.caption,.leaf{background:var(--paper);background-blend-mode:soft-light,normal;border:3.2px solid var(--ink);border-radius:var(--radius);box-shadow:3px 4px 0 #442311,4px 14px 36px #4c220f40}
+#actors{pointer-events:none;z-index:2;overflow:hidden}
+.figure{position:absolute;top:9%;height:158%;width:auto;filter:drop-shadow(7px 8px 9px #33190e55);transition:transform .45s,filter .35s;animation:enter .55s ease-out both}
+.lei{right:49%}.zhang{left:49%}.z .zhang{left:35%}.l .lei{right:39%}.look .lei{right:46%}
+.wang{height:98%;left:50%;translate:-50% 0}
+#actors[data-voice="张"]:not(.close,.embrace) .lei,#actors[data-voice="雷"]:not(.close,.embrace) .zhang{filter:brightness(.72) saturate(.76);transform:translateY(1.7%) scale(.975)}
+#actors[data-voice="天"] .figure{filter:brightness(.8);transform:translateY(1%)}
+.close .lei,.embrace .lei{right:42%;rotate:5deg}.close .zhang,.embrace .zhang{left:42%;rotate:-5deg}
+.embrace{filter:sepia(.36) blur(2px);opacity:.65}
+.aged{position:absolute;height:52%;bottom:16%;left:38%;translate:-50%;filter:drop-shadow(0 4px 11px #472a1850);animation:step 2.2s ease both}
+.flee .aged{animation:leave 1s both}
+.dialogue{position:absolute;bottom:max(4%,var(--safe));width:min(86%,990px);min-height:clamp(146px,23cqh,250px);text-align:left;padding:1.55em 2em 1.22em;line-height:1.68;font-size:clamp(19px,1.66cqw,27px);font-weight:500;display:flex;align-items:flex-start;opacity:.965}
+.dialogue:hover{translate:none!important;filter:none!important}
+.person{position:absolute;top:0;left:4%;translate:0 -63%;padding:.24em 1.15em;background:var(--grain),#e1aa5e;background-blend-mode:soft-light;border:var(--edge);border-radius:var(--radius);font-weight:800;font-size:1.03em;rotate:-2deg}
+.narration .person{background-color:#c7caab}
+.more{position:absolute;right:1.3em;bottom:.86em;border:8px solid transparent;border-top:11px solid var(--umber);animation:bob 1.4s infinite}
+.invitation,.caption{position:absolute;bottom:max(6%,var(--safe));text-align:center}
+.invitation button{font-size:1.25em;min-width:9em;rotate:-1deg;padding:.55em 1.3em}
+.caption{max-width:94%;min-width:min(320px,94%);padding:.65em 1.7em;bottom:max(2.5%,var(--safe));font-size:1.06em;rotate:-.6deg;line-height:1.36}
+.caption .hint{color:#963a27;font-weight:700;font-size:.83em;margin-bottom:.2em;letter-spacing:.1em}
+.caption .link{padding:.2em;font-size:.8em;min-height:34px}
+.caption .primary{font-size:.88em;padding:.3em 1em;margin:.4em 0}
+.micro{display:flex;justify-content:center;gap:12px;margin-top:.46em}
+.micro button{font-size:.8em;padding:.45em .7em;min-height:38px;margin:0!important}
+.caption small{display:block}
+.hot{position:absolute;translate:-50% -50%!important;min-height:44px;min-width:40px;background:none!important;border:none;box-shadow:none;padding:0}
+.hot:before{content:'';position:absolute;left:50%;top:50%;translate:-50% -50%;width:15px;height:15px;border:2.3px solid #4d2b19;background:#ffe08a;rotate:45deg;outline:2px solid #fff1b6;box-shadow:0 0 1px 7px #fff3bd77,0 0 26px 12px #ffe69287;animation:pulse 2.1s infinite}
+.hot span{position:absolute;bottom:55%;left:50%;translate:-50% -12px;border:2px solid var(--ink);background:var(--cream);box-shadow:1px 2px 0;padding:.18em .68em;white-space:nowrap;pointer-events:none;border-radius:var(--radius);opacity:0;transition:opacity .22s;font-size:.9em}
+.hot:is(:focus-visible,:hover,.target) span,.marked .hot span,.screen span{opacity:1}
+.hot:is(:hover,:focus-visible){z-index:5}
+.switch:before{border-radius:50%;background:#c16837}
+.hot:after{position:absolute;content:'';width:clamp(34px,4.5cqw,72px);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;background:url('assets/props-452d36da0b69.webp') 0 0/300% 300% no-repeat;display:none}
+.calHot:after,.sheet:after,.files:after,.notice:after,.box:after,.noteHot:after,.miniSheet:after{display:block;background-position:0 100%}
+.sheet:after,.miniSheet:after,.notice:after{background-position:100% 50%}
+.noteHot:after{background-position:0 50%}.files:after{background-position:50% 0}.box:after{background-position:100% 100%}
+.hot span{z-index:5}.screen span{background:#48271d;color:#ffe6b3;font-size:.8em}
+.lookTools{position:absolute;inset:0}.spot{position:absolute;min-width:90px;padding:.41em .88em;font-size:.9em}
+.sp0{top:17%;left:53%}.sp1{top:40%;left:54%}.sp2{top:58%;left:54%}.sp3{top:41%;right:calc(48% + 45cqh)}
+
+#screen{position:absolute;inset:0;width:100dvw;height:100dvh;container-type:size;overflow:clip}
+@media(orientation:portrait){
+ #screen{inset:0 auto auto 100dvw;width:100dvh;height:100dvw;transform:rotate(90deg);transform-origin:0 0;--top:9px;--safe:10px}
+ #bar{left:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-bottom))}
+}
+@container (max-height:510px){
+ #bar{left:3.2%;right:3.2%}.chapter{font-size:13px}.right{gap:8px}
+ .dialogue{font-size:clamp(16px,4.2cqh,20px);width:min(86%,810px);bottom:3.4%;padding:1.1em 1.3em .8em;line-height:1.45}
+ .dialogue .person{font-size:.93em}
+ .dialogue .more{bottom:.25em}
+ .paper{font-size:15px}.popup{max-height:99%}.caption{min-width:260px}
+ .invitation{bottom:6%}
+ .sp3{right:calc(51% + 41cqh)}
+ .score,.score:disabled{min-height:54px}
+ .hot{min-height:37px;min-width:37px}
+}
+@container (max-height:350px){
+ .desk .grid button{font-size:14px;min-height:31px}.grid.guesses{grid-template-columns:repeat(3,1fr)}.grid.guesses button{font-size:13px}
+ .inset .twin{margin:0}.twin p{font-size:13px}.parallel h3{font-size:14px}
+ .years .inset h2{display:none}
+ .paper .doc{line-height:1.4}.doc em{font-size:1.7em}
+}
+</style><style>.paper{position:relative;width:min(100%,550px);max-height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;text-align:center;scrollbar-width:thin;animation:rise .33s both;padding:7px}
+.inset{padding:clamp(14px,2.9cqh,30px) clamp(12px,2.5cqw,35px);border:1.5px solid #945f32;border-radius:var(--radius)}
+.tag{letter-spacing:.16em;font-weight:700}.desk{width:min(100%,710px)}
+.document{width:min(100%,458px)}.document .inset{background:repeating-linear-gradient(transparent 0 35px,#95643a12 35px 36px)}
+.doc{position:relative;margin:1.1em auto 1.5em;border-top:3px double #815535;line-height:2.3em;font-size:1.1em}
+.doc div{display:flex;justify-content:space-between;padding:.24em 1em;border-bottom:1.5px dashed #87542e;align-items:center}
+em{font-family:Georgia,serif;color:var(--ox);font-weight:700;rotate:-6deg;display:inline-block;line-height:1.3;font-size:2.4em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1em 0 .45em}
+.single{grid-template-columns:1fr}.grid button:nth-child(3n+1){rotate:-.65deg}.grid button:nth-child(even){rotate:.8deg}
+.actions{display:flex;justify-content:center;gap:.65em;margin:.9em 0 .25em;flex-wrap:wrap;font-size:.93em}
+.actions button{padding:.56em .75em;flex:1 1 auto}
+.crumbs{margin-top:.5em;font-size:.88em;border-bottom:2px dashed #926744;padding-bottom:.62em}
+.folders,.objects{display:flex;justify-content:center;flex-wrap:wrap;margin:.8em 0}
+.filebtn{display:flex;flex-direction:column;align-items:center;width:33.33%;padding:.3em;line-height:1.25;font-size:.94em;color:var(--ink)}
+.filebtn .prop{width:clamp(58px,14cqh,112px);max-width:100%;transition:rotate .25s}
+.filebtn:nth-child(even) .prop{rotate:6deg;filter:hue-rotate(23deg) saturate(.6)}
+.filebtn:nth-child(3n) .prop{filter:sepia(.6)}
+.pair{display:flex;gap:5%;justify-content:center;margin:1.15em auto}
+.score,.score:disabled{width:39%;padding:2% 1%;cursor:default;background-color:#fff0cd;color:var(--ink);border:2px solid #5c3c26;border-radius:2px 6px 4px;display:grid;justify-items:center;box-shadow:1px 3px #885b36;rotate:-3deg;line-height:1.55;transition:.4s}
+.score:not(:disabled){cursor:pointer}.score:nth-child(2){rotate:3deg}
+.score small{font-size:.77em;border-bottom:1px solid;padding:.23em .4em}
+.score strong{font-size:1.06em;margin-top:.2em}.score em{font-size:clamp(36px,7.5cqh,72px)}
+.clues{font-size:.84em;color:#6d3727;line-height:1.7}
+.guesses button{font-size:.93em;min-height:52px}
+.guesses .no{color:#897764;border-color:#70513f}
+.seal{position:absolute;right:.27em;bottom:.16em;padding:.08em .4em;border:3px double var(--ox);border-radius:7px 2px 4px 3px;rotate:-13deg;color:var(--ox);font-family:var(--font);font-weight:900;letter-spacing:.06em;line-height:1.28;opacity:.87;animation:stamp .4s both;background:#f5dca649;box-shadow:inset 0 0 0 1px #ac4f2f}
+.doc .seal{bottom:-1.2em;right:22%;rotate:-13deg}
+.sand{display:flex;align-items:center;justify-content:center;text-align:left;gap:16px;border-block:2px dashed #a47c4b;padding:.7em 0}
+.sand .prop{width:4.6em;animation:bob 4s infinite}
+.sandline{background:#93714955;margin-top:7px}.sandline i{display:block;height:5px;background:var(--ox);transition:width .6s}
+.scrap{font-size:1.12em;max-width:21em;margin:1.1em auto}
+.objects{gap:3%;flex-wrap:nowrap}
+.objects button{flex:1;padding:1em .2em}
+.objects .icon{display:block;margin:0 auto .3em;width:2em;height:2em}
+.photo,.envelope,.register{margin:1.3em auto;padding:10px;position:relative;width:78%;max-width:265px;rotate:-4deg;background:#f8edcc;box-shadow:2px 4px 12px #381b1360;border:1px solid #896543}
+.photo>div{height:min(32cqh,230px);overflow:hidden;background:linear-gradient(145deg,#c0a379,#645c4d);filter:sepia(.58);text-align:center}
+.photo img{height:147%;margin:8% -1.9% 0}
+.envelope,.register{rotate:2deg;min-height:150px;display:grid;place-content:center}
+.envelope{background-color:#d0af77;border-top:18px double #ad8552}
+.register p{margin:.4em;border-bottom:1px solid #967952;letter-spacing:2px}
+.twin{display:grid;grid-template-columns:1fr 1fr;text-align:left;margin:1em auto .4em}
+.twin>div{padding:0 6%;border-left:2px solid #bc9263}.twin>div+div{border-left:2px dashed #a38660}
+.twin small{display:block}.twin p{font-size:.93em;line-height:1.55}
+.parallel h3,.red{color:var(--ox)}
+.threeLines{padding:0 5%;margin:10px auto}.threeLines i,.long i{display:block;height:2px;background:#a0583a;margin:4px auto}
+input[type=range]{display:block;width:100%;accent-color:var(--ox);margin:5px 0;cursor:pointer;min-height:28px}
+.slider{width:86%!important;margin:10px auto!important}
+.ticks{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.ticks button{padding:3px 0;min-width:0;font-size:.8em;min-height:40px;border-width:1.5px;box-shadow:none}
+.done:after{content:'';position:absolute;bottom:3px;left:47%;width:5px;height:5px;border-radius:50%;background:var(--ox)}
+#route{font-size:.87em;margin-top:.8em}
+#overlay{background:#2917089c;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:22;padding:calc(var(--top) + 6px) 4cqw calc(var(--safe) + 6px)}
+.popup{width:min(100%,660px);max-height:min(92%,870px);display:flex;flex-direction:column;padding:clamp(12px,2cqw,26px);overflow:hidden}
+header{display:grid;grid-template-columns:45px auto 45px;align-items:center;gap:6px;padding-bottom:12px;border-bottom:2px dashed #8c664a}
+header h2{font-size:1.42em;margin:0}
+.scroll{min-height:0;overflow:auto;padding:12px 5px 10px;overscroll-behavior:contain;scrollbar-width:thin}
+.scroll article,.logrow,.listAll div{text-align:left;margin:0;padding:.65em .25em;border-bottom:1px dashed #9c7045}
+.listAll div{display:flex;gap:12px}.listAll small{font:italic bold 1.1em Georgia;color:var(--ox)}
+.logrow b{color:#9f3b28;display:block;font-size:.86em}
+.settingsForm{text-align:left;padding:.7em 5%}.settingsForm label{display:block;margin:1.3em auto}
+.settingsForm output{float:right;color:var(--ox)}
+
+.archiveGrid{margin-top:.25em}.archiveGrid button{display:flex;align-items:center;padding:.5em;text-align:left;gap:.5em;font-size:.93em}.archiveGrid .prop{width:2.35em}
+.darkness,.duo,.date,.comparison,.ending,.freeze{position:absolute;inset:0;background:#211816;color:#f9eac8;display:grid;align-content:center;justify-items:center;font-size:1.32em;letter-spacing:.07em;text-align:center;animation:fade 1s}
+.darkness span{font:normal 28px Georgia;color:#f3bd78;animation:pulse 1.4s infinite}
+.date{background:#412719ab;gap:1em;animation:flip 1.1s both;font-size:1.65em}
+.duo{font:italic 12cqh Georgia;display:flex;align-items:center;justify-content:center;gap:10cqw}
+.duo span{display:block;height:12cqh;border-left:1px solid #f1e7d072}
+.night #light,.night #actors{background:#211918}.night .figure{display:none}
+.wall{position:absolute;inset:7% 0 0;pointer-events:none;overflow:hidden}
+.tiny{position:absolute;translate:-50% -50%!important;rotate:var(--r);border:1px solid #aa8358;border-radius:3px;width:clamp(98px,17cqw,270px);padding:.84em;font-size:.8em;box-shadow:1px 3px 9px #2f1b1670;animation:fly .8s both;line-height:1.6;pointer-events:auto}
+.tiny:nth-child(3n){background-color:#ecd7a9}.tiny:nth-child(4n){background-color:#f4e9d2}
+.tiny:hover{z-index:2}
+.focusnote{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;background:#25171247;pointer-events:none;padding:4cqw}
+.focusnote .actions{margin-top:1.9em;font-size:1em}
+.leaf{pointer-events:auto;width:min(86cqw,490px);padding:1.42em 1.1em;rotate:-2deg;font-size:clamp(21px,2.12cqw,28px);animation:rise .5s;border:1.6px solid #795137;border-radius:2px 5px 7px 2px;text-align:center;box-shadow:0 4px 19px #3116006e}
+.leaf small{font-size:.72em;display:block;margin-top:.65em}
+.still .tiny{animation:none;pointer-events:none!important}.still .focusnote{display:none}
+.freeze{z-index:5;background:#181312d6;line-height:2;pointer-events:auto}
+.comparison{padding:6cqw;align-content:center;text-align:left;justify-items:start;font-size:1.14em}
+.comparison p,.comparison small,.comparison h2,.comparison>div{margin:0 auto;width:min(100%,600px)}.comparison p{margin:2em auto 1.1em}.comparison small{color:#caa87d;margin-top:1em}.comparison .primary{margin-top:2.6em;color:var(--ink)}
+.axis{position:relative;height:1px;background:#af9e86}.dots i{position:absolute;background:#fbe097;width:4px;height:4px;border-radius:50%;opacity:.8;animation:fade 1.5s both}.long i{background:#f3d9a3;animation:stretch 3s both;transform-origin:left}
+.signed .score:first-child em,.signedBoth em,.submit em{color:#271d19;transition:color .72s}
+.signed .score:first-child em{animation:black 1.4s both}
+.signedBoth button+button .seal{animation-delay:.53s}.score.filed{opacity:.36;scale:.87;translate:0 15%}.score.choosing{background-color:#fff2ba;translate:0 -9%;box-shadow:0 0 0 4px var(--ox)}
+.post{font-size:1em;width:95%;border-top:9px solid var(--ink);background-color:#c4c49c}
+.printingPaper{animation:printout 1.95s linear both}
+.walking #light{background:#d6ad8266}.walking #actors{animation:walk 21s both ease-out}
+.movie{display:flex;align-items:flex-end;justify-content:center;color:#fff3dc;background:linear-gradient(transparent 28%,#241713ed)}
+.credits{font-size:clamp(21px,2.15cqw,32px);text-align:center;max-width:min(92%,860px);margin-bottom:11cqh;text-wrap:balance;line-height:1.85;text-shadow:0 2px 6px #211009;animation:fade 1s both}
+.credits b{display:block;color:#ffe3a2;font-size:.78em}
+.uniform{background:#2c231b;align-items:center;gap:6cqw;padding:6%}
+.evidence{position:relative;width:min(33cqw,51cqh);height:min(70cqh,47cqw);border:12px solid #d5be95;border-bottom-width:36px;background:#a59780;rotate:-5deg;filter:sepia(.6);box-shadow:5px 9px 16px #12090087}
+.oldfile{position:absolute;right:12%;top:10%;background:var(--grain),#d4bc8c;background-blend-mode:soft-light;width:95%;height:92%;padding:6%;border:5px double #644423;color:#4c281a;rotate:11deg;text-align:left}
+.evidence img{position:absolute;inset:auto 4% 0 auto;height:94%;width:90%;object-fit:cover;object-position:center top}
+.uniform .credits{width:47%;margin:0;text-align:left}
+.quote{align-items:center;background:#1a1613}.quote .credits{margin:0;letter-spacing:.09em}
+.ending{background:radial-gradient(ellipse,#37281f,#191413);font-size:clamp(19px,2cqw,28px);letter-spacing:.03em;line-height:2.1}
+.ending p{color:#f6d190}.ending small{color:#debf93;letter-spacing:.2em}.ending .actions{margin-top:7cqh;color:var(--ink);font-size:.78em}
+@keyframes blink{0%,69%,74%,80%,100%{opacity:.1}71%,78%{opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(17px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes enter{from{opacity:0;translate:0 2.6%}to{opacity:1;translate:0 0}}
+@keyframes float{from{translate:-18% 0}to{translate:19% 4%}}
+@keyframes bob{50%{translate:0 4px}}
+@keyframes pulse{50%{opacity:.56;scale:.87}}
+@keyframes step{from{scale:.7;opacity:0}50%{rotate:2deg}to{scale:1;opacity:1}}
+@keyframes leave{to{opacity:0;translate:-60% -15%;scale:.6}}
+@keyframes stamp{from{scale:1.85;opacity:0}75%{scale:.9;opacity:1}to{scale:1}}
+@keyframes flip{0%,100%{opacity:0;translate:0 5%}40%,70%{opacity:1;translate:0}}
+@keyframes fly{from{transform:translate(0,36cqh) rotate(-36deg);opacity:0}to{opacity:1;transform:none}}
+@keyframes stretch{from{scale:0 1}to{scale:1 1}}
+@keyframes black{from{color:#a03828}to{color:#211b19}}
+@keyframes printout{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes walk{0%{filter:none}to{filter:blur(8px) brightness(2);opacity:.1;scale:.58}}
+</style><style>@container (max-aspect-ratio: 7/5){
+ #stage{width:104cqw}#atmosphere{filter:blur(28px) brightness(.95)}
+ .aged{left:37%;height:42%;bottom:24%}
+ .sp3{right:74%}
+}
+@container (max-height:670px){
+ .inset{padding:12px 10px}.caption{bottom:max(3%,var(--safe));padding:.55em .8em}
+ .pair{margin:.65em auto}.grid{margin:.65em 0 .32em;gap:9px}
+ .inset p{margin:.4em 0}.twin{margin:.35em auto}.twin p{line-height:1.36}
+ .dialogue{font-size:17px;line-height:1.45}.actions{gap:8px}.action button{padding:.38em .58em}
+ .doc{line-height:1.8;margin:.5em auto 1em}
+}
+@container (max-height:510px){
+ body{font-size:15px}.chapter{font-size:13px}
+ .right .round{width:36px;height:36px}.caption{padding:5px 15px;font-size:14px;min-width:260px}
+ .caption .hint{display:none}.caption .link{min-height:27px}.micro{margin-top:2px}.micro button{min-height:32px}
+ #scene{padding:52px 12px 9px}.inset{padding:6px 12px}.paper h2{font-size:22px;margin:0 0 4px}.inset .tag{display:none}
+ .grid{gap:7px;margin-top:.45em}.grid button,button{min-height:36px;padding:.33em .6em}.doc{font-size:1em;line-height:1.5}.doc div{padding:.06em}
+ .folders{margin:0}.filebtn{width:20%;font-size:.89em}.filebtn .prop{max-width:58px}
+ .score,.score:disabled{padding:4px;width:42%;display:flex;justify-content:space-evenly;align-items:center}
+ .score small{display:none}.score em{font-size:2em}.pair{margin:.55em auto}.guesses button{min-height:35px}
+ .dialogue{bottom:3%;min-height:26%;padding:1.15em 1.4em .68em}.sp3{right:80%}
+ .twin p{font-size:14px}.parallel h3{font-size:1em}.twin small{display:inline-block;margin-left:1em}.threeLines{display:none}.slider{margin:0 auto!important}.ticks button{min-height:32px}#route{margin-top:.3em}
+ .credits{font-size:18px;margin-bottom:7cqh}.uniform .credits{margin:0}.comparison{padding:4cqh 12cqw;font-size:16px}.comparison p{margin:1.24em 0 .9em}.comparison .primary{margin-top:1em}
+ .leaf{padding:.8em;font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+</style><style>html,body,#game{overflow:clip}#game{contain:paint}
+button.hot:not(:disabled):is(:hover,:active),button.hot{translate:-50% -50%!important}
+button.hot span{pointer-events:none}
+.angel{mask-image:linear-gradient(black 72%,transparent 93%)}
+.old .hot span{top:0;bottom:auto;transform:translateY(-130%)}
+.old .hot:before{top:92%}
+.angry{color:var(--ox)}
+.ink #light,.together #light{background:#51392375}
+#actors .wang{transform-origin:center;animation:fade .6s both}
+#actors.close .lei,#actors.embrace .lei{rotate:0;transform:translateX(9%)}#actors.close .zhang,#actors.embrace .zhang{rotate:0;transform:translateX(-9%)}
+.aged{left:calc(50% - min(13.78cqw,23.37cqh))}
+#scene{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.storm .tiny,.still .tiny{padding:1em .75em}
+.storm .wall:not(.all) .tiny:only-child,.still .focusnote{display:none}
+#actors .figure{pointer-events:none}
+.caption .hint{letter-spacing:.05em}
+#light{transition:background-color .65s}
+@container (max-height:510px){
+ .desk .sand{padding:.15em 0;font-size:.88em}.sand .prop{width:3.4em}.desk p{font-size:.9em;margin:.3em auto}
+ .desk .grid{gap:6px}.inset .actions{margin:.53em auto 0}
+ .desk{max-width:90%}
+ .old .aged,.flee .aged{left:calc(50% - min(13.78cqw,23.37cqh))}
+ .wait .caption .hint{display:inline-block;margin:0 .4em .08em 0}.wait .caption .hint+div{display:inline}
+ .objects button{padding:.58em .1em}.scrap{margin:.65em auto;max-width:29em}
+ .envelope,.register,.photo{margin:.76em auto;padding:6px}
+ .picture .photo img,.opened .photo img{height:190%;margin:3% -1.7% 0}
+}
+@container (max-height:356px){
+ .deduce .desk .sand{line-height:1.1;padding:.13em 0}.sandline{margin-top:4px}.deduce .sand .prop{width:2.5em}
+ .deduce .inset p{margin:2px 0}.deduce .inset .actions{margin:.3em auto 0}.deduce .actions button{min-height:32px;padding:.22em .4em}
+ .deduce .desk .grid{margin:.2em auto .4em}.deduce .desk .grid button{min-height:30px}
+ .objects{margin:.55em auto}.objects button{padding:.45em .1em}.scrap{font-size:1em}
+ .envelope,.register{min-height:113px}.register p{margin:.12em auto}
+ .opened .photo>div{height:28cqh}.envelope,.register,.photo{margin:.58em auto;padding:4px}
+ .desk .inset,.opened .inset{padding-top:4px;padding-bottom:4px}
+ .wait .caption .hint{display:block}
+
+}
+
+.popup-about{height:min(52cqh,390px)}
+.popup-settings{width:min(85cqw,540px)}
+.popup-settings .scroll{padding:0}.popup-settings .settingsForm{padding:0 5%}
+.popup-settings .settingsForm label{margin:clamp(9px,2.3cqh,23px) auto}
+.popup-settings output{font-variant-numeric:tabular-nums}
+@container (max-height:410px){
+ .popup-settings{padding:8px 14px;max-height:100%}.popup-settings header{padding:0 0 6px}
+ .popup-settings .round{height:34px;width:34px}
+ .popup-settings input[type=range]{margin:0}
+}
+#game #actors,#game #actors .figure,#game .aged,#game .angel,#game .room,#game #stage{animation:none!important;transition:none!important}
+#game #actors .figure{transform:none!important;translate:none!important}
+#game.flee .aged{visibility:hidden}
+#stage{aspect-ratio:830/470}
+.room{clip-path:none}
+.angel{left:70.72289%;top:45.31915%;width:14.45783%;mask-image:none}
+#game #actors .figure.wang{left:50%;translate:-50% 0!important;top:7%;height:106%}
+#game #actors .figure{filter:drop-shadow(4px 5px 6px #421a112d)}
+#game #actors:is(.close,.embrace) .lei{right:46.7%}
+#game #actors:is(.close,.embrace) .zhang{left:46.7%}
+#game .aged{height:59%;bottom:14%}
+#game.window .hot span{bottom:92%}
+#game.take .hot span{bottom:182%}
+#game.wait .hot[data-a="see:2"] span{bottom:142%}
+</style><style>.menu #stage,.menu #light,.menu:before{display:none}
+.menu #atmosphere{background:var(--grain),#759793;filter:none;background-blend-mode:soft-light}
+.coverPages{width:clamp(140cqh,100%,225cqh);height:100%;position:absolute;inset:0 auto 0 50%;translate:-50% 0;background:url('assets/desktop-31a8ef2fd6b0.webp') center/100% 100% no-repeat;box-shadow:0 0 54px #30484566}
+.coverPages>h1,.inkmenu button span{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.coverPages:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 24%,#fff8cb14 49%,transparent 70%);animation:drift 17s ease-in-out infinite alternate}
+.inkmenu{position:absolute;left:34.28%;top:53.33%;width:32.29%;height:29.167%;display:grid;grid-template-rows:repeat(3,1fr);rotate:-5.5deg;transform-origin:50% 0}
+.inkmenu div{display:flex}
+.inkmenu button,.inkmenu button:not(:disabled):hover,.inkmenu button:disabled{width:100%;padding:0;display:block;min-height:0;height:100%;border:0;background:none;box-shadow:none;pointer-events:auto;border-radius:2px;translate:0}
+.coverPages:has(.playSaved:enabled):before{content:'';position:absolute;inset:0;pointer-events:none;background:url('assets/desktop-continue-d16f8c6eb349.webp') center/100% 100% no-repeat}
+.inkmenu button:after{content:'';position:absolute;inset:44% 17% 18%;rotate:-1deg;background:#f1c35955;clip-path:polygon(0 20%,98% 0,100% 91%,3% 98%);opacity:0;transition:opacity .15s}
+.inkmenu button:not(:disabled):is(:active,:hover,:focus-visible):after{opacity:1}
+.inkmenu button:not(:disabled):active{scale:1}
+@keyframes drift{from{opacity:.2;translate:-9%}to{opacity:.87;translate:10%}}
+@container (min-aspect-ratio:2/1){.inkmenu{rotate:-4.5deg}}
+</style><style>/* 游戏内的按钮、名框及文档排版一律水平。封面仅由纸页自身带入倾角。 */
+#game :is(button,.person,.paper,.ticket,.chapter,.caption,.seal,.prop,.score),#game .hot:after{rotate:0deg!important}
+#game :is(.invitation,.actions,.grid,.responses,.pager,.twoDocs,.waitPanel){rotate:0deg!important}
+#game button:not(.hot){transform:none!important}
+#game :is(.desk,.donkey,.refile,.take) .hot span,#game .hot.sheet span{bottom:140%;font-size:clamp(14px,1.35cqw,22px)}
+#game .hot.sheet:before{display:none}
+#game .hot.sheet:after{rotate:0deg!important;width:clamp(40px,4.8cqw,82px)}
+#game .dialogue{background:var(--paper);opacity:.969;border-width:2px;border-radius:9px;box-shadow:2px 3px 0 #372011,0 8px 24px #250f013d}
+#game .person{border-width:2px;border-radius:5px}
+#game .more{border-width:6px;border-top-width:9px}
+#game .dialogue #words{display:block;white-space:pre-line}
+#game .invitation button{background:var(--grain),#f7d496;border-radius:8px;border-width:2px;background-blend-mode:soft-light}
+#game:is(.intro,.bell,.darkBell,.end) #scene{padding:var(--safe);background:#130f0d}
+#game .blackText,#game .blackText:hover{position:absolute;inset:0;width:100%;height:100%;background:#0f0e0d;box-shadow:none;border:0;border-radius:0;padding:0 15%;color:#f7e9cd;font-size:clamp(19px,2.1cqw,32px);letter-spacing:.07em;line-height:2.1;font-weight:normal;translate:none;scale:1}
+.blackText #words{display:inline-block;max-width:34em;text-wrap:balance;animation:fade 1.05s both}
+.blackText .more{right:50%;bottom:13%;border-top-color:#d5b48b}
+.signboard{position:absolute;top:19%;left:50%;translate:-50%;padding:.38em .86em .27em 1em;letter-spacing:.14em;color:#67351f;font-size:clamp(27px,4.7cqw,72px);font-weight:bold;background:var(--grain),#efcca2;background-blend-mode:soft-light;outline:1px solid #c2844e;outline-offset:-7px;border:3px double #8c502b;box-shadow:0 5px 15px #49220942;animation:fade .65s both}
+.signboard small{font:normal .27em Georgia;letter-spacing:.29em;display:block;text-align:center;margin-bottom:.38em}
+.responses{width:min(88%,650px);display:flex;gap:clamp(12px,2.1cqh,22px);flex-direction:column;animation:fade .28s both}
+.responses button{padding:.84em 1.25em;background:var(--paper);background-blend-mode:soft-light,normal;border:2px solid #472615;box-shadow:0 3px #482818;border-radius:6px;font-size:clamp(17px,1.55cqw,23px)}
+.responses button:hover{background-color:#e8be77}
+#game .fileSheet,#game .finale,.memorySheet{border-radius:5px;border-width:2px}
+.fileSheet .inset,.finale .inset,.memorySheet .inset{border-radius:2px}
+.fileSheet h2,.finale h2{letter-spacing:.13em;margin:.23em auto}
+.fileSheet .doc{margin:.64em auto}
+.fileSheet .doc em{font-size:2em}
+.stack{box-shadow:-5px 5px 0 #caad83,-6px 6px 0 #543623,-10px 9px 0 #ebd8ae,-11px 10px 0 #4d2a17,0 11px 35px #32130065;overflow:visible}
+.thought{min-height:3.3em;line-height:1.4;font-weight:500;display:grid;place-content:center;color:#48321f}
+.pager{margin-top:.5em;display:flex;align-items:center;justify-content:space-between}
+.pager b{font:normal .94em Georgia;color:#8e623e}
+.pager button{min-width:6.3em;font-size:.96em}
+.waitPanel,.guessDesk,.endorse{display:grid;justify-items:center;align-items:center;gap:4.5cqh}
+.daybook{background:var(--paper);border:2.5px solid #452f1b;border-radius:7px;color:var(--ink);text-align:center;box-shadow:0 6px #c8b794,0 8px #503522,1px 12px 20px #200c0640;min-width:13em;overflow:hidden;position:relative}
+.daybook:before,.daybook:after{content:'';position:absolute;width:6%;height:7px;top:8%;background:#f2d49b;border-radius:5px;left:8%}
+.daybook:after{left:auto;right:8%}
+.daybook small{display:block;background:#a6462e;color:#fff2ce;padding:.51em .86em;font-size:.83em}
+.daybook strong{display:block;font-size:2em;min-height:2.8em;line-height:2.8;padding:0 .56em}
+.waitPanel button{min-width:10em;font-size:1.14em}
+.onWall{position:absolute;top:19%;font-size:clamp(12px,1.23cqw,20px)}
+.timeGap,.void,.sky,.epilogue,.rain,.scraps{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none!important}
+.timeGap{color:#fbeccc;background:#201917c4;font-size:1.38em;letter-spacing:.07em;animation:chapterFade 1.46s both}
+.date3 .timeGap{animation-duration:2.34s}.later .timeGap{animation-duration:1.84s}
+.void{background:#090807}
+#game:is(.quiet,.beat,.breath) #light{backdrop-filter:none}
+#game .aged{height:63%;bottom:12%}
+#game:is(.old,.shout) .aged{height:69%;bottom:14%}
+#game .old #light{backdrop-filter:none}
+#game:is(.old,.shout,.approach) #actors{z-index:3}
+#game .readLei,#game .readLei:hover{display:block;background:none;padding:0;box-shadow:none;border:none;color:var(--ink)}
+#game .readLei .ticket{border-color:#9f3a21;outline:2px solid #b5783e;outline-offset:4px}
+.readLei .icon{position:absolute;right:.7em;bottom:.65em;color:#a64525}
+#game .readLei .ticket span{padding-right:1.3em}
+.twoDocs,.shortPair{display:flex;gap:clamp(20px,3.2cqw,52px);align-items:center;justify-content:center}
+#game .ticket{position:relative;display:grid;justify-items:center;align-content:center;gap:.64em;padding:1.36em .8em;width:min(34cqw,285px);border-radius:4px;border:2px solid #553523;outline:1px solid #93613e;outline-offset:-8px;color:#4e3023;line-height:1.45;box-shadow:0 6px 22px #2e1d1755}
+#game .ticket small{letter-spacing:.15em;width:82%;border-bottom:2px double #af7957;padding-bottom:.7em}
+#game .ticket em{font-size:clamp(40px,9.5cqh,98px);font-weight:600;line-height:1.1}
+#game .ticket span{font-size:.85em;border-top:1px dashed #966343;padding:.68em 0 0}
+.stampmark{font-size:1.1em;position:absolute;right:8%;bottom:34%;font-style:normal;rotate:-12deg;color:#a52b19;letter-spacing:.1em;border:4px double;padding:.08em .22em;animation:sealHit .36s both}
+#game.stamp .ticket:nth-child(2){animation:fade 1s .84s both}
+#game.stamp .ticket em{color:#362820}
+#game.stamp .ticket:nth-child(2) .stampmark{animation-delay:1.2s}
+.shortPair{gap:2.5em}.shortPair span{padding:.36em 1.25em;background:var(--paper);border-radius:2px;border:1px solid #6c492e;color:#51290f}
+.shortPair em{font-size:1.6em;vertical-align:middle}
+.question{border:2px solid #482716;background:var(--paper);background-blend-mode:soft-light,normal;display:grid;justify-items:center;gap:1em;width:min(73cqw,435px);font-size:1.24em;border-radius:6px;box-shadow:3px 4px #3c200e;padding:1.3em 1em;animation:fade .45s both}
+.question small{font-size:.68em;letter-spacing:.1em;width:82%;border-bottom:1px dashed #985323;padding-bottom:.76em}
+.question .icon{position:absolute;right:.9em;bottom:1.3em}
+.tossed{animation:discard .61s ease-in both}
+.sandwatch{position:absolute;right:8%;top:32%;font-size:1.35em}
+#game:is(.beforeTruth,.truth,.numbers,.known,.burst,.wave,.disperse,.darkBell) #scene,#game[data-scene^="float"] #scene{background:#211917}
+.beforeTruth .twoDocs{animation:fade 1.5s both}
+.justNumbers{color:#efd4b1;text-shadow:0 0 34px #fdd69044;font:normal clamp(75px,17cqh,142px) Georgia;animation:fade 1.3s both}
+.known .justNumbers{position:absolute;top:27%}
+#game[data-scene^="record"] #scene,#game:is(.numbers,.burst,.wave,.disperse,.beforeTruth,.stamp,.sandEnd,.soup,.returnDocs) #scene{padding:var(--safe)}
+.memorySheet{width:min(78%,520px)}
+.regrow{display:flex;align-items:center;padding:1.06em 0;border-top:1px dashed #9c7045;gap:1.2em}
+.regrow:last-child{animation:fade 1.12s both}
+.record2 .memorySheet{animation:chapterFade 4.35s both}
+.dissolving{animation:chapterFade 2.35s both}
+.burst .ticket em{animation:paperDust 1.4s .9s both}
+.drifting{background:var(--paper);background-blend-mode:soft-light,normal;padding:1.15em 1.7em;text-align:center;font-size:clamp(20px,2cqw,32px);box-shadow:0 7px 26px #0c0302;z-index:2;position:absolute;animation:driftNote 3.15s both}
+.rain i,.scraps i{display:block;position:absolute;background:var(--paper);box-shadow:0 2px 6px #1509055c;width:14%;height:14%;rotate:var(--a);left:var(--x);top:var(--y);opacity:.75;animation:surge .72s var(--d) both}
+.scraps i{opacity:.3;left:17%;top:18%;rotate:-9deg;animation:driftNote 3.15s both}
+.scraps i:nth-child(2){left:62%;top:78%;rotate:9deg}.scraps i:nth-child(3){left:80%;top:16%;rotate:-29deg}
+.disperse .rain i{animation:none}.disperse .rain{animation:fade 1.6s reverse both}
+#game .rain{opacity:.7}
+#game.wave .dialogue{opacity:1}
+#game:is(.hand,.cover,.hug,.near) .invitation{bottom:10%}
+#game .offered .figure{height:144%;top:6%;left:calc(50% - min(13.78cqw,23.37cqh) - 31cqh)}
+#game .lastgrain{font-size:2em;position:relative;animation:chapterFade 2.55s both}
+.lastgrain i{display:block;width:4px;height:4px;border-radius:50%;background:#ffe08e;position:absolute;left:50%;top:45%;animation:lastdrop 1.35s .45s both}
+#game .sky{background:#e4b09d url('assets/cloud-0f64090f3af9.webp') center/cover;animation:skyMove 28s linear alternate infinite;filter:brightness(.92)}
+.clouds .sky{animation:fade 2s}
+#game .epilogue{background:#1b1614;color:#f4dfc8;text-shadow:0 3px 20px #93704f42}
+.epilogue img{position:absolute;left:8%;top:8%;height:158%;filter:sepia(.13)}
+.epilogue div{position:absolute;left:45%;width:46%;font-size:clamp(18px,2.04cqw,34px);line-height:1.92;text-align:left;animation:fade 1.4s both}
+.epilogue.e3{animation:lastFade 6.7s both}
+.finale .doc{margin:.55em auto}.finale .wish{color:var(--ox);margin:.5em auto}
+.endWord{letter-spacing:.1em;font:normal 1em Georgia;margin:.82em auto}
+#game .popup-pause .grid{margin:.55em auto .12em;gap:.52em}.popup-pause p{margin:.45em 0}
+@container (max-height:540px){
+ #game .dialogue{font-size:clamp(15px,2.1cqw,18px);line-height:1.48;padding:1.13em 1.48em .78em;min-height:25cqh}
+ #game .inset{padding:6px 12px}
+ .fileSheet .doc,.finale .doc{margin:.32em auto;line-height:1.46}
+ .fileSheet .doc em{font-size:1.6em}
+ .fileSheet .inset h2,.finale .inset h2{margin:0 0 2px}
+ .fileSheet .tag,.finale .tag{display:block}
+ .responses{gap:10px}.responses button{padding:.73em 1em}
+ .pager{margin-top:.25em}
+ #game .ticket{gap:.45em;padding:1em .65em}
+ #game .ticket small{padding-bottom:.33em}
+ .question{padding:.93em;width:min(69cqw,390px);gap:.7em}
+ .question .icon{bottom:.86em}
+ .regrow{padding:.68em 0}
+ .onWall{font-size:12px}
+ .timeGap{font-size:1.2em}
+ .finale .wish,.endWord{margin:.34em}
+ #game .popup-pause .grid{grid-template-columns:1fr 1fr}
+ .popup-pause .grid button:first-child{grid-column:span 2}
+}
+@container (max-height:360px){
+ #game .fileSheet{width:min(88%,414px);padding:5px}
+ #game .fileSheet .inset{padding:3px 12px}
+ .fileSheet .tag{font-size:.74em}.fileSheet .doc{margin:.2em auto}
+ .fileSheet .doc div{padding:.02em .5em}
+ .thought{min-height:2.84em;line-height:1.31}
+ .pager{margin:1px 0}
+ #game .ticket{font-size:.88em}
+ .finale .doc{line-height:1.29}
+ .responses button{padding:.63em}
+ #game .readLei .ticket span{padding-right:2em}
+ .popup-pause .grid{gap:4px}
+}
+#game .daybook,#game .shortPair span,#game .rain i,#game .scraps i{background-blend-mode:soft-light,normal}
+#game .hot.sheet span{pointer-events:auto}
+#game.settled .rain i{animation:none}
+.dissolving{position:relative}
+.scatter{position:absolute;inset:0;pointer-events:none}
+.scatter i{position:absolute;top:49%;left:47%;width:1.4em;height:.82em;background:#f4e6c4;box-shadow:1px 1px 4px #36180780;animation:scatterPiece 1.28s 1s both}
+.stampmark{right:6%;bottom:40%;font-size:.84em}
+#game .ticket:has(.stampmark) em{translate:-.34em 0}
+#game .ticket:has(.stampmark) .stampmark{right:4%;bottom:30%}
+.invitation{pointer-events:auto}
+@keyframes scatterPiece{0%{opacity:0;scale:.3}12%{opacity:1}100%{opacity:.4;rotate:var(--deg);translate:var(--u) var(--v)}}
+@keyframes lastdrop{from{translate:0 0}to{translate:0 20px;opacity:0}}
+@keyframes sealHit{from{scale:2;opacity:0}to{scale:1;opacity:1}}
+@keyframes discard{to{translate:90vw -45vh;opacity:0}}
+@keyframes chapterFade{0%,100%{opacity:0}21%,78%{opacity:1}}
+@keyframes lastFade{0%,79%{opacity:1}100%{opacity:0}}
+@keyframes skyMove{0%{background-position:50% 43%}100%{background-position:50% 70%}}
+@keyframes driftNote{0%{translate:-15cqw 16cqh;opacity:0;rotate:-4deg}18%,80%{opacity:1}100%{translate:15cqw -15cqh;opacity:0;rotate:3deg}}
+@keyframes surge{0%{translate:calc(50cqw - var(--x)) calc(50cqh - var(--y));scale:.12;opacity:0}100%{translate:0;scale:1}}
+@keyframes paperDust{to{opacity:0;letter-spacing:.4em;filter:blur(8px)}}
+@media(prefers-reduced-motion:reduce){#game .daybook,#game .timeGap,#game .memorySheet,#game .drifting,#game .epilogue,#game .lastgrain,#game .dissolving{opacity:1;animation:none!important}}
+
+</style><style>/* 同一机位。对白、场景按钮与立绘分别定位，文字不会挤动舞台。 */
+html:fullscreen{background:#241811}
+#toast{white-space:normal;max-width:min(90%,34em)}
+@container(max-height:540px){
+ #game .popup-settings .settingsForm label{display:grid;align-items:center;grid-template-columns:5.8em minmax(0,1fr) 6.5em;gap:.35em;margin:.45em 0}
+ #game .popup-settings .settingsForm input{grid-area:1/2;margin:0;min-width:0;height:32px}
+ #game .popup-settings .settingsForm output{grid-area:1/3;text-align:right}
+ #game .popup-settings .settingsForm{padding:0 2%}
+ #game .popup-pause .grid button{min-height:36px;padding:.32em .5em}
+ #game .popup-pause .grid{gap:.4em}
+ #game .popup-pause .scroll{padding-block:.1em .25em}
+}
+@container(max-height:375px){
+ #game .popup-pause{max-height:100%;padding:8px 14px}
+ #game .popup-pause header{padding-bottom:5px}
+ #game .popup-pause p{margin:.25em auto}
+}
+#game{display:block;width:100%;height:100%;border:0;padding:0;margin:0;text-align:initial}
+#game #stage{aspect-ratio:1668/943;top:50%;left:50%;width:min(112cqw,190cqh);transform:translate(-50%,-50%)}
+#game #light{backdrop-filter:none;transition:none;background:none}
+#game .blackText #words{display:grid;place-content:center;min-height:52cqh;margin:auto;text-wrap:wrap}
+#game:is(.falling,.clouds,.overClouds) #light,#game:is(.falling,.clouds,.overClouds) #scene .void,#game .epilogue,#game.darkBell #scene{background:#000;filter:none}
+#game:is(.falling,.clouds,.overClouds):before{display:none}
+#game .epilogue div{position:static;text-align:center;width:min(76cqw,34em);text-wrap:balance;line-height:1.95}
+#game.truth #scene{background:none}
+#game.truth #light{background:#211917}
+#game :is(.question,.readLei,.dialogue):is(:hover,:active){scale:1}
+#game .hot.sheet span{bottom:70%;padding:.29em .72em;line-height:1.5}
+#game .hot.sheet:after{filter:drop-shadow(0 2px 3px #42201455)}
+#game .question .icon{bottom:auto;top:50%;translate:0 -50%}
+#game .blackText.reportIntro,#game .blackText.reportIntro:hover{padding:0 4cqw;font-size:min(2.91cqw,clamp(19px,2.1cqw,32px));letter-spacing:.035em}
+#game .blackText.reportIntro #words{display:block;min-height:4.2em;width:100%;max-width:none;white-space:pre-line;text-align:center}
+#game .logrow{white-space:pre-line}
+/* 成绩单的外框、栏位与红笔数字共用一个版式。操作放在整张纸之外。 */
+#game{--sheetW:clamp(184px,min(33cqw,58cqh),428px);--sheetFont:clamp(13px,min(2.2cqw,3.85cqh),22px);--sheetGap:clamp(14px,2.35cqw,36px)}
+#game .fileSheet{
+ box-sizing:border-box;position:relative;width:var(--sheetW);height:auto;max-height:none;
+ font-size:var(--sheetFont);text-align:center;padding:.33em;overflow:visible;border:2px solid #4a2a1b;animation:none;
+ font-weight:500;line-height:1.35;color:#3d261e;box-shadow:1px 3px 0 #68401b,0 6px 18px #361e1933
+}
+#game .fileSheet .inset{display:block;padding:.6em .9em;border:1px solid #9c693b;background:none}
+#game .fileSheet .tag{display:block;line-height:1.2;font-size:.8em;letter-spacing:.22em}
+#game .fileSheet h2{font-size:1.42em;line-height:1.22;margin:.21em auto .34em;letter-spacing:.1em}
+#game .fileSheet .doc{font-size:1em;margin:0;line-height:1.4;text-align:left}
+#game .fileSheet .doc div{padding:.22em .15em;white-space:nowrap}
+#game .fileSheet .doc b{font-weight:600}
+#game .fileSheet .doc em{display:block;font:italic bold 2.05em/1.05 Georgia,serif;color:#ae291a}
+#game .fileSheet.stack{box-shadow:-4px 4px #ddc19b,-5px 5px #563422,-8px 8px #f4deb2,-9px 9px #482916,1px 8px 19px #3e211433}
+/* 双单共用同一定位点，状态行仅向下扩展。立绘在纸张和对白之间。 */
+#game .twoDocs{
+ position:absolute;left:50%;top:clamp(12cqh,calc(37cqh - 5.8 * var(--sheetFont)),23cqh);
+ translate:-50% 0;display:grid;grid-template-columns:repeat(2,var(--sheetW));align-items:start;gap:var(--sheetGap);
+ margin:0;z-index:1
+}
+#game:is(.truth,.confirmWords,.soupTalk,.handIn,.branch10) #scene{z-index:auto}
+#game:is(.truth,.confirmWords,.soupTalk,.handIn,.branch10) .dialogue{z-index:4}
+#game .leiOnly .fileSheet{grid-column:2}
+#game[data-scene^="record"] #scene{background:#160f0cdb}
+#game .memoryLines{
+ display:grid;align-self:stretch;grid-template-rows:repeat(3,1fr);margin-right:.5em;
+ text-align:center;align-items:center;color:#f7ecd7;font-size:var(--sheetFont);letter-spacing:.05em
+}
+#game .memoryLines p{margin:0;line-height:1.65}
+#game .memoryLines p:last-child{animation:fade 1.1s both}
+#game.record2 .remembered{animation:memoryOut 4.35s both}
+@keyframes memoryOut{0%,79%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #game .memoryLines p:last-child,#game.record2 .remembered{animation:none}
+}
+#game.confirm [data-a="stamp"]{position:absolute;bottom:8cqh}
+#game .readLei,#game .readLei:hover{width:var(--sheetW);min-height:0;translate:0}
+/* 右侧成绩单和提示共用一个点击区域，不改动两份成绩单的尺寸和基线。 */
+#game.pick .twoDocs{margin-top:clamp(0px,calc(45px - 8.8cqh),20px)}
+#game.pick .readLei{--rim:clamp(3px,.6cqh,6px);position:relative;overflow:visible;filter:none}
+#game.pick .readLei .fileSheet{
+ outline:var(--rim) solid #993721;outline-offset:1px;
+ box-shadow:0 0 0 calc(var(--rim) + 3px) #ffe8ad,0 0 0 calc(var(--rim) + 5px) #5f321e,0 calc(var(--rim) + 9px) #733e26;
+}
+#game.pick .readLei .scoreHint{
+ position:absolute;inset:calc(100% + max(17px,3.5cqh)) 0 auto;display:grid;place-items:center;
+ min-height:clamp(38px,9cqh,68px);font-size:clamp(15px,min(2.65cqw,4.1cqh),30px);line-height:1.3;letter-spacing:.035em;
+ background:#8f321f;color:#fff6d9;clip-path:var(--stair);padding:.45em .1em;white-space:nowrap;
+ box-shadow:inset 0 0 0 var(--rim) #522c1d,inset 0 0 0 calc(var(--rim) + 1px) #ffd687
+}
+#game.pick .readLei:is(:hover,:focus-visible) .scoreHint{background:#6e2118}
+#game.pick .readLei:active .scoreHint{background:#53341f}
+#game.pick .readLei:focus-visible{outline-offset:calc(var(--rim) + 6px)}
+#game .leafView{position:absolute;left:66%;top:35%;translate:-50% -50%;width:var(--sheetW)}
+#game .pager{margin:clamp(11px,2.2cqh,18px) 0 0;gap:10px;display:flex}
+#game .pager button{min-width:0;flex:1;white-space:nowrap;padding:.32em .3em;min-height:clamp(34px,8cqh,48px);font-size:clamp(14px,3.65cqh,20px)}
+#game .endorse{gap:3cqh}
+#game .stateLine{border-top:none;padding-top:.55em;font-size:.93em;font-weight:600;text-align:left}
+#game .stampmark{font-size:.85em;right:8%;bottom:.9em;line-height:1.18;rotate:-6deg;pointer-events:none}
+#game:is(.handIn,.stampLei) .fileSheet:first-child .stampmark{animation:none}
+#game:is(.stamp,.handIn,.stampLei) .fileSheet:first-child em,#game.stampLei .fileSheet em{color:#3d261e}
+#game.burst .fileSheet em{animation:paperDust 1.4s .9s both}
+#game .dissolving{position:relative}
+/* 等候时一直挂在同一位置。掀开的是旧页，新日期在下层。 */
+#game .waitPanel{display:contents}
+#game .wallCal{position:absolute;top:28%;left:50%;translate:-50% -50%;pointer-events:none}
+#game .daybook{
+ width:clamp(94px,min(14cqw,24cqh),212px);min-width:0;font-size:clamp(13px,min(1.8cqw,3.4cqh),24px);
+ border:2px solid #563929;border-radius:4px;box-shadow:0 3px #c8b794,0 5px #503522,1px 7px 10px #491d153f
+}
+#game .daybook small{font-size:.8em;line-height:1.35;padding:.35em 0}
+#game .daybook:before,#game .daybook:after{height:4px}
+#game .pageFace{position:relative;perspective:340px;height:3.1em}
+#game .daybook strong,#game .daybook .peel{display:grid;place-items:center;position:absolute;inset:0;background:var(--paper);background-blend-mode:soft-light,normal;min-height:0;padding:0;font-size:1em;line-height:1.22;font-weight:bold;font-style:normal}
+#game .daybook .peel{transform-origin:50% 0;backface-visibility:hidden;animation:peelUp .86s cubic-bezier(.4,0,.3,1) forwards}
+#game .quick .peel{animation-duration:.23s}
+#game .daybook.vanish{opacity:0;transition:opacity .28s}
+@keyframes peelUp{0%{transform:rotateX(0)}35%{filter:brightness(.89);box-shadow:0 6px 7px #3e201945}100%{transform:rotateX(127deg);filter:brightness(.77);opacity:0}}
+@container(max-height:540px){
+ #game .fileSheet .inset{padding:.36em .66em}
+ #game .fileSheet h2{margin:.12em auto .2em}
+ #game .fileSheet .doc div{padding:.14em .1em}
+ #game .fileSheet .doc em{font-size:1.8em}
+ #game .leafView{top:34%}
+}
+@container(max-height:366px){
+ #game .fileSheet .inset{padding:.28em .54em}
+ #game .fileSheet h2{font-size:1.28em}
+ #game .fileSheet .doc div{padding:.08em .08em}
+ #game .fileSheet{padding:.29em}
+ #game .leafView{top:34%}
+}
+@container(max-width:760px){
+ #game .leafView{left:min(65cqw,calc(96cqw - 132px - var(--sheetW) / 2))}
+}
+@container(max-aspect-ratio: 3/2){
+ #game .leafView{left:61%}
+ #game.deck #bar .right{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ #game .daybook .peel{display:none}
+ #game #actors.togetherNow .portrait{animation:none;transform:translateX(var(--delta))}
+}
+</style><style>/* 只用黑底和文字。保持与主游戏同一个横屏容器以及安全区。 */
+#cinema{
+ position:absolute;inset:0;z-index:30;isolation:isolate;overflow:hidden;touch-action:manipulation;
+ contain:layout paint style;color:#f4ebd8;line-height:1.4;font-weight:400;text-align:center;
+ font-family:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun","宋体",serif;
+}
+#cinema>div{position:absolute;inset:0;pointer-events:none;opacity:0}
+#cinema .blackout{background:#000}
+#cinema .regrets span{
+ position:absolute;translate:-50% -50%;white-space:nowrap;line-height:1.2;opacity:0;
+ text-shadow:0 0 .28em #000,0 0 .19em #000;pointer-events:none;
+}
+#cinema .regrets .stress{font-weight:600;color:#fff3db;text-shadow:0 0 .21em #000,0 .03em .42em #000,0 0 .16em #000}
+#cinema .largeNumber,#cinema .finalThought,#cinema .lastNarration{
+ display:flex;align-items:center;justify-content:center;flex-direction:column;letter-spacing:.09em;padding:0 6cqw;
+}
+#cinema .largeNumber{font-family:"Times New Roman","Noto Serif SC",serif;letter-spacing:.012em;font-size:min(24cqh,15cqw);font-weight:500;color:#ed3027;font-variant-numeric:lining-nums}
+#cinema .finalThought{font-size:min(3.46cqw,7.2cqh,65px);letter-spacing:.064em;line-height:2.05;white-space:nowrap}
+#cinema .lastNarration{font-size:min(3.12cqw,6.2cqh,52px);line-height:1.8;white-space:nowrap}
+.cinemaControls{
+ position:absolute;right:max(1.45cqw,env(safe-area-inset-right));bottom:max(.7cqh,env(safe-area-inset-bottom));
+ display:flex;align-items:center;gap:.36em;color:#eee6da;font-family:var(--font);font-size:clamp(13px,1.18cqw,19px);
+ opacity:0;transition:opacity .4s;pointer-events:none
+}
+.cinemaControls.show,.cinemaControls:has(button:focus-visible){opacity:1;pointer-events:auto}
+.cinemaControls button,.cinemaControls button:enabled:is(:active,:hover,:focus-visible){
+ background:none;box-shadow:none;text-shadow:0 1px 4px #000,0 0 5px #000;border:0;min-height:42px;min-width:42px;
+ padding:.25em .57em;font-weight:400;scale:1;translate:none;transition:opacity .22s
+}
+.cinemaControls button{opacity:.53}
+.cinemaControls button:enabled:is(:active,:hover,:focus-visible){opacity:1}
+.cinemaControls .icon{vertical-align:middle;filter:drop-shadow(0 0 3px black)}
+.cinemaControls button:focus-visible{outline:1px solid #eadcba8c;outline-offset:-3px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){.cinemaControls{transition:none}}
+</style><style>/* 片尾沿用原有横屏容器。文字透明边缘随屏幕高度缩放。 */
+#game.end #scene{background:#000;overflow:clip}
+#game.end #scene>.creditView{
+ position:absolute;inset:0;z-index:8;overflow:hidden;pointer-events:auto;
+ color:#f4ecda;text-align:center;font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
+}
+.creditMask{
+ position:absolute;inset:0;overflow:hidden;pointer-events:none;
+ --falloff:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);
+ -webkit-mask-image:var(--falloff);mask-image:var(--falloff)
+}
+.creditTrack{
+ position:absolute;top:0;left:0;width:100%;will-change:transform;
+ font-size:min(3.45cqw,clamp(15px,4.12cqh,3.15cqw));line-height:2.05;
+ letter-spacing:.07em;white-space:nowrap;font-weight:400;
+ -webkit-font-smoothing:antialiased
+}
+.creditBlock{position:relative}
+.creditBlock+.creditBlock{margin-top:17cqh}
+.creditBlock:first-child{font-size:1.5em;letter-spacing:.12em;line-height:1.65}
+.creditBlock:first-child .creditLine:last-child{
+ margin-top:1.5cqh;font:400 .5em/1.5 Georgia,"Times New Roman",serif;
+ letter-spacing:.37em;color:#ceaf82;padding-left:.37em
+}
+.creditBlock:nth-child(2){margin-top:9cqh;display:grid;justify-content:center;row-gap:1cqh}
+.creditBy{display:flex;text-align:left;align-items:baseline}
+.creditRole{font-size:.84em;letter-spacing:.15em;color:#d8b88a}
+.creditNames{margin-left:.65em}
+.creditBlock:nth-child(3){margin-top:26cqh}
+.creditBlock:nth-child(3) .creditLine:first-child{margin-bottom:5cqh}
+.creditMask .creditBlock:last-child{margin-top:45cqh;font-size:1.13em;line-height:2.25;letter-spacing:.14em}
+.creditMask .creditBlock:last-child .creditLine{font-size:inherit;color:inherit}
+.creditTrack.creditStill{height:100%;transform:none}
+.creditMask .creditStill .creditBlock{position:absolute;inset:0;display:grid;align-content:center;justify-content:center;margin:0}
+#game.end .creditView button{
+ background:none;box-shadow:none;min-height:40px;min-width:44px;
+ padding:.48em .72em;border:none;letter-spacing:.12em;color:inherit;
+ font-family:var(--font);font-size:clamp(13px,3.5cqh,20px);font-weight:400;
+ translate:none;scale:1;transition:color .25s;filter:none
+}
+#game.end .creditView button:focus-visible{outline:1px solid #e6d4b6;outline-offset:-2px}
+#game.end .creditView button:hover{color:#fff8e8}
+#game.end .creditView .rollHome{
+ position:absolute;bottom:max(10cqh,var(--safe));left:50%;translate:-50% 0;
+ padding:.57em 1.35em;border:1px solid #ae906578;border-radius:4px;
+ color:#e9d8b9;animation:creditReturn 1.3s ease both
+}
+@keyframes creditReturn{from{opacity:0}to{opacity:1}}
+#game.end .creditView button[data-a=playCredits]{animation:none;bottom:22cqh}
+.rollTools{
+ position:absolute;right:max(1.8cqw,env(safe-area-inset-right));bottom:max(1cqh,env(safe-area-inset-bottom));
+ color:#eddab8;opacity:0;transition:opacity .32s;visibility:hidden
+}
+.rollTools.visible,.rollTools:has(:focus-visible){opacity:.8;visibility:visible}
+#game.end .rollTools:not(.visible):not(:has(:focus-visible)) button{pointer-events:none}
+@container (max-aspect-ratio: 3/2){
+ .creditTrack{font-size:3.35cqw}
+}
+@media(prefers-reduced-motion:reduce){.rollTools{transition:none}}
+</style><style>/* 正式版与试景共用 1280 × 720 设计坐标。只有大厅使用网点，立绘保留原图颜色和抗锯齿。 */
+@font-face{font-family:"Exchange Dot";font-weight:400;font-style:normal;font-display:swap;src:url('assets/exchange-dot-018b1da6aa4d.woff') format('woff')}
+:root{
+ --dotfont:"Exchange Dot","Songti SC","Noto Serif CJK SC",serif;
+ --pixelpaper:#fff3d5; --pixeledge:#523e30; --pixelink:#49372d; --moss:#4b6051;
+ --deskpattern:radial-gradient(#bf875873 .9px,transparent 1.2px) 0 0/4px 4px,#f6deb0;
+}
+body{background:var(--deskpattern)}
+body:has(#game:is(.intro,.bell,.overClouds,.darkBell,.falling,.clouds,.end,.farewell,[data-scene^=film],.beforeTruth,.truth,.numbers)),body:has(#cinema){background:#000}
+#screen{transform-origin:50% 50%;width:min(100dvw,177.777778dvh);height:min(100dvh,56.25dvw);inset:50% auto auto 50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #7a4d3355}
+@media(orientation:portrait){
+ #screen{width:min(100dvh,177.777778dvw);height:min(100dvw,56.25dvh);transform:translate(-50%,-50%) rotate(90deg)}
+}
+#game{--u:.138889cqh;--step:max(1px,calc(4 * var(--u)));--ink:var(--pixelink);--font:var(--dotfont);--radius:0;--paper:linear-gradient(var(--pixelpaper),var(--pixelpaper));font-family:var(--dotfont);font-synthesis:none}
+#game:before{display:none}
+#game:not(.menu) #atmosphere{background:#ebcf99;filter:none;transform:none}
+#game #stage{width:95.625%;height:92.22222%;top:3.88889%;left:2.1875%;aspect-ratio:auto;transform:none;overflow:visible;box-shadow:0 0 0 calc(3 * var(--u)) #fff2d3,0 0 0 calc(6 * var(--u)) var(--pixeledge)}
+#game #stage .room{image-rendering:pixelated;clip-path:none}
+#game #bar{top:max(5.8cqh,env(safe-area-inset-top));right:max(3.5cqw,env(safe-area-inset-right));left:3.5cqw}
+#game #bar .right{gap:clamp(5px,1.35cqh,18px)}
+#game .round{width:clamp(32px,7cqh,62px);height:clamp(32px,7cqh,62px);border:0;border-radius:0;min-height:0;background:var(--pixelpaper);color:var(--moss);box-shadow:inset 0 0 0 max(2px,.45cqh) var(--pixeledge),inset 0 0 0 max(3px,.72cqh) #ebce93;clip-path:var(--stair)}
+#game .round .icon{width:55%;height:55%;stroke-linecap:square;stroke-linejoin:miter;stroke-width:2.1}
+#game{--stair:polygon(0 var(--step),var(--step) var(--step),var(--step) 0,calc(100% - var(--step)) 0,calc(100% - var(--step)) var(--step),100% var(--step),100% calc(100% - var(--step)),calc(100% - var(--step)) calc(100% - var(--step)),calc(100% - var(--step)) 100%,var(--step) 100%,var(--step) calc(100% - var(--step)),0 calc(100% - var(--step)))}
+
+/* 门框为原大厅图的 x 189–275、y 115–266。沿原中心缝向两侧各收进 38 像素。 */
+#game .lobbyDoors{
+ display:none;position:absolute;inset:0;pointer-events:none;clip-path:inset(34.63855% 55.06536% 19.87952% 30.88235%);
+}
+#game:is(.openLift,.stranger,.recognition,.old,.namePause,.knownElder,.approach,.shout,.startle,.flee) .lobbyDoors{display:block}
+.lobbyDoors::before{
+ content:'';position:absolute;inset:34.4% 54.95% 19.75% 30.8%;
+ background:linear-gradient(90deg,#421d12a8 0 10%,#713916cd 10% 12%,transparent 12% 88%,#713916cd 88% 90%,#421d12a8 90%),
+ linear-gradient(#552512cc,#9d4f2473 20%,#8948266b 89%,#6f321bbb 89% 92%,#c17c506b 92%),var(--bg) 51.9% 37%/1423.26% 219.87%;
+}
+.lobbyDoors i,.lobbyDoors b{position:absolute;inset:0;image-rendering:pixelated;background:var(--bg) 50%/100% 100%;transform:translateX(var(--slide))}
+.lobbyDoors i{clip-path:inset(0 62.0915% 0 0);--slide:-6.20915%}
+.lobbyDoors b{clip-path:inset(0 0 0 37.9085%);--slide:6.20915%}
+#game.openLift .lobbyDoors :is(i,b){animation:partDoors 1.1s ease-in-out both}
+#game.flee .lobbyDoors :is(i,b){animation:partDoors .78s ease-in-out reverse both}
+@keyframes partDoors{from{transform:translateX(0)}to{transform:translateX(var(--slide))}}
+@media(prefers-reduced-motion:reduce){
+ #game:is(.openLift,.flee) .lobbyDoors :is(i,b){animation:none}
+ #game.flee .lobbyDoors{display:none}
+}
+/* 立绘与对白框独立定位。只在明确的亲近动作中沿水平方向移动。 */
+#game #actors{position:absolute;inset:0;width:100%;height:100%;transform:none;translate:none;rotate:none;mask-image:none}
+#game #actors .portrait{
+ display:block;position:absolute;aspect-ratio:1;height:50.2cqh;width:auto;top:27.2cqh;left:83.5%;translate:-50% 0;
+ overflow:hidden;rotate:0deg;transform:none;pointer-events:none;filter:none;
+}
+#game #actors .portrait img{display:block;position:absolute;max-width:none;height:auto}
+#game #actors.zhang .portrait{left:16.5%}
+#game #actors.angel .portrait{left:83.5%;height:48.8cqh;top:27.9cqh}
+#game #actors .blinkFrame{opacity:0;pointer-events:none;transition:none}
+#game #actors .blinkFrame.shut{opacity:1}
+#game #actors .angelFrame,#game #actors [data-expression] .blinkFrame{width:125%;left:-8.4%;top:-13.3%}
+#game.dialog #actors{clip-path:inset(0 0 26cqh)}
+#game:not(.dialog) #actors .portrait{mask-image:linear-gradient(black 78%,transparent 100%)}
+/* 认出故人。焦点与透明度改变，立绘坐标和大小始终不变。 */
+#game:is(.openLift,.stranger) #actors.elder .portrait{filter:blur(.55cqh);opacity:.6}
+#game.openLift #actors.elder .portrait{animation:appearOld 1.1s ease both}
+#game.recognition #actors.elder .portrait{animation:recogniseOld 1.55s ease-in-out both}
+@keyframes appearOld{0%,28%{opacity:0}100%{opacity:.6}}
+@keyframes recogniseOld{from{filter:blur(.55cqh);opacity:.6}to{filter:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ #game:is(.openLift,.stranger,.recognition) #actors.elder .portrait{animation:none;filter:none;opacity:1}
+}
+#game #actors.togetherNow .portrait{animation:joinHands 1.95s ease-in-out both}
+#game #actors.togetherNow .portrait:first-child{left:16.5%;--delta:calc(33.5cqw - 9.6cqh)}
+#game #actors.togetherNow .portrait:last-child{left:83.5%;--delta:calc(9.6cqh - 33.5cqw)}
+@keyframes joinHands{0%,100%{transform:translateX(0)}36%,62%{transform:translateX(var(--delta))}}
+@media(prefers-reduced-motion:reduce){
+ #game #actors.togetherNow .portrait{animation:none;transform:translateX(var(--delta))}
+}
+
+/* 空间尺寸与像素试景一致。长段落在第一字出现前就确定字号，舞台不随打字移动。 */
+#game .dialogue,#game .dialogue:hover,#game .dialogue:active{
+ position:absolute;left:2.03125%;width:95.9375%;height:23.88889cqh;bottom:3.61111cqh;
+ font-family:var(--dotfont);font-weight:400;min-height:0;font-size:4.55cqh;line-height:1.42;letter-spacing:.025em;
+ padding:3.8cqh 3.1cqw 1.3cqh;translate:0 0!important;scale:1;opacity:1;transition:none;animation:none;filter:none;
+ border-radius:0;border:0;background:none;box-shadow:none;color:var(--pixelink);z-index:4
+}
+#game .dialogue::before,#game .dialogue::after{position:absolute;inset:0;content:"";pointer-events:none;clip-path:var(--stair);z-index:-1}
+#game .dialogue::before{background:var(--pixeledge)}
+#game .dialogue::after{inset:var(--step);background:var(--pixelpaper);box-shadow:inset 0 0 0 calc(6 * var(--u)) var(--pixelpaper),inset 0 0 0 calc(8 * var(--u)) #d4af79}
+#game .dialogue #words{display:block;width:100%;font-weight:400;overflow-wrap:anywhere;line-break:strict;white-space:pre-line}
+#game .dialogue.longText{font-size:4.04cqh;line-height:1.38}
+#game .dialogue .person{
+ display:grid;place-content:center;position:absolute;top:0;left:2.12%;right:auto;translate:0 -98%;
+ width:14.66%;height:8.61cqh;padding:0;letter-spacing:.04em;line-height:1;font:400 4.68cqh/1 var(--dotfont);
+ background:var(--moss);color:#ffefd3;border:0;border-radius:0;clip-path:var(--stair);box-shadow:inset 0 0 0 var(--step) var(--pixeledge)
+}
+#game .dialogue .person[data-side=left]{width:9.12%}
+#game .dialogue .person[data-side=right]{left:auto;right:2.12%}
+#game .dialogue .more{
+ display:block;position:absolute;left:3.35%;bottom:4.05cqh;right:auto;width:4.16cqh;height:2.78cqh;
+ background:var(--moss);border:0;animation:none;clip-path:polygon(0 0,100% 0,100% 20%,90% 20%,90% 40%,80% 40%,80% 60%,70% 60%,70% 80%,60% 80%,60% 100%,40% 100%,40% 80%,30% 80%,30% 60%,20% 60%,20% 40%,10% 40%,10% 20%,0 20%)
+}
+#game .dialogue.longText .more{left:auto;right:1.65%;bottom:2.45cqh;width:2.65cqh;height:1.75cqh}
+/* 选项、日历、成绩单与确认按钮共用米色纸张和墨绿选中态。 */
+#game :is(.paper,.paper .inset,.fileSheet,.tag,.daybook,.question,.signboard,.hot span,.pager button,.popup button,.responses button,.invitation button,.waitPanel button,.primary,.stampmark){border-radius:0}
+#game :is(.paper,.fileSheet,.daybook,.pageFace,.question,.signboard,.hot span,.responses button,.popup .grid button,.pager button:not(.primary)){background:var(--pixelpaper);color:var(--pixelink);border-color:var(--pixeledge)}
+#game :is(.paper,.fileSheet,.question,.daybook,.signboard):not(.stack){box-shadow:0 var(--step) #aa7647,0 calc(1.55 * var(--step)) var(--pixeledge)}
+#game :is(.responses button,.invitation button,.waitPanel button,.primary,.pager button,.popup .grid button,.fullControl,.question,.hot span){font-weight:400;clip-path:var(--stair);border:0;box-shadow:inset 0 0 0 max(2px,.5cqh) var(--pixeledge),inset 0 0 0 max(3px,.8cqh) #d6ae72}
+#game :is(.invitation button,.waitPanel button,.primary){background:var(--moss);color:var(--pixelpaper)}
+#game :is(.responses button,.invitation button,.waitPanel button,.primary,.pager button,.popup button,.question,.hot span,.round){translate:0;scale:1;transition:background .12s,color .12s}
+#game .hot span{translate:-50% -12px;padding:.52em .94em}
+#game :is(.responses button,.invitation button,.waitPanel button,.primary,.pager button,.popup button,.question,.round):enabled:is(:hover,:focus-visible){background:#fae1a5;color:var(--pixelink);filter:none}
+#game :is(.responses button,.invitation button,.waitPanel button,.primary,.pager button,.popup button,.question,.round):enabled:active{background:#d8c593;color:#36281c}
+#game .pager button:disabled{background:#e5d8bd;color:#927a60}
+#game .fileSheet .doc em{font-family:var(--dotfont);font-style:normal}
+#game :is(.daybook,.fileSheet) strong,#game :is(.fileSheet,.popup) :is(h2,b){font-weight:400}
+#game .signboard{font-weight:400;outline-color:#b8905a}
+#game .question .icon{color:var(--moss)}
+#game .popup .scroll{line-height:1.68}
+#game .popup .round{height:36px;width:36px}
+#game .stampmark{border-style:double}
+#game .fileSheet .doc b{white-space:nowrap}
+#game .blackText,#game .epilogue,#game .timeGap,#game .finale{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}
+@container (max-height:450px){
+ #game .dialogue{letter-spacing:0}
+ #game .responses button{font-size:clamp(14px,4.35cqh,18px)}
+ #game #bar .round{width:32px;height:32px}
+}
+
+/* 封面前的全屏选择，尺寸随横屏可用高度缩放。 */
+#game #overlay .screenOffer{
+  width:min(88cqw,clamp(318px,70cqh,560px));padding:clamp(16px,4.5cqh,36px) clamp(18px,5.25cqh,44px);
+  border:0;clip-path:var(--stair);color:var(--pixelink);background:var(--pixelpaper);
+  box-shadow:inset 0 0 0 var(--step) var(--pixeledge),inset 0 0 0 calc(2 * var(--step)) #f9e5ba,inset 0 0 0 calc(2.5 * var(--step)) #c99c62;
+  text-align:center;font:400 clamp(15px,3.1cqh,23px)/1.45 var(--dotfont)
+}
+#game .screenOffer h2{display:flex;align-items:center;justify-content:center;gap:.42em;margin:0;color:var(--moss);font-weight:400;font-size:1.33em;letter-spacing:.03em}
+#game .screenOffer .icon{width:1.05em;height:1.05em;stroke-linecap:square;stroke-linejoin:miter}
+#game .screenOffer p{margin:.68em auto 1.08em;max-width:15em;line-height:1.65;text-wrap:balance;line-break:strict}
+#game .screenOffer>div{display:grid;grid-template-columns:1fr 1fr;gap:.78em}
+#game .screenOffer button{
+  font:inherit;white-space:nowrap;letter-spacing:.045em;min-height:42px;border:0;border-radius:0;
+  padding:.53em .3em;clip-path:var(--stair);color:var(--pixelink);background:#f6deb0;
+  box-shadow:inset 0 0 0 max(2px,.44cqh) var(--pixeledge),inset 0 0 0 max(3px,.74cqh) #d8b478;
+  translate:0;scale:1
+}
+#game .screenOffer button.primary{background:var(--moss);color:#fff8e5}
+#game .screenOffer button:is(:hover,:focus-visible){filter:brightness(1.1);outline:2px dashed currentColor;outline-offset:-.39em}
+#game .screenOffer button:active{filter:brightness(.95)}
+</style><style>/* 电梯内的独立景层只覆盖序章，不修改大厅电梯。 */
+#ascent{display:none;position:absolute;inset:3.88889% 2.1875%;z-index:1;overflow:hidden;pointer-events:none;isolation:isolate;background:#ffcb8c;box-shadow:0 0 0 calc(3 * var(--u)) #fff2d3,0 0 0 calc(6 * var(--u)) var(--pixeledge)}
+#game:is([data-ascent="city"],[data-ascent="heaven"]) #ascent{display:block}
+#ascent>canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#game[data-ascent=city] #ascent{animation:ascIn .85s ease-out both}
+#game[data-ascent] #ascent .as-harbour{animation:ascRise 22s steps(32) both}
+#game[data-ascent] #ascent .as-near{animation:ascRecede 17s steps(74) both}
+#game[data-ascent=heaven] #ascent :is(.as-near,.as-harbour){animation-play-state:paused}
+#game[data-ascent=heaven] #ascent .as-frame{animation:ascOpen 1.5s .7s ease-in-out both}
+@keyframes ascOpen{from{clip-path:polygon(0% 0%,100% 0%,100% 100%,50% 100%,50% 11%,50% 3.5%,50% 3.5%,50% 11%,50% 100%,0 100%)}to{clip-path:polygon(0% 0%,100% 0%,100% 100%,93% 100%,93% 11%,89% 3.5%,11% 3.5%,7% 11%,7% 100%,0 100%)}}
+#game[data-ascent=city] #ascent :is(.as-heaven,.as-bank){opacity:0}
+#game[data-ascent=heaven] #ascent :is(.as-heaven,.as-bank){animation:ascIn 1.3s ease-in-out both}
+#game[data-ascent=heaven] #ascent .as-bank{width:108%;animation:ascIn 1.25s ease-out both,ascCloud 29s ease-in-out infinite alternate}
+@keyframes ascIn{from{opacity:0}to{opacity:1}}
+@keyframes ascRise{from{transform:translateY(0)}to{transform:translateY(11.111%)}}
+@keyframes ascRecede{from{transform:translateY(0)}to{transform:translateY(25.69%)}}
+@keyframes ascCloud{0%{transform:translateX(0)}100%{transform:translateX(-7%)}}
+@media(prefers-reduced-motion:reduce){
+ #game[data-ascent] #ascent,#game[data-ascent] #ascent>canvas[class]{animation:none!important}
+}
+/* 黑场退去时不能提前露出尚未抵达的大厅。 */
+#game:is([data-ascent="city"],[data-ascent="heaven"]) #stage{visibility:hidden}
+#game:is([data-ascent="city"],[data-ascent="heaven"]) #atmosphere{background:#ebcf99}
+#game[data-ascent=city] #atmosphere:after{content:"";position:absolute;inset:3.88889% 2.1875%;background:#000}
+#game[data-ascent]:has(#overlay:not([hidden])) #ascent>canvas[class]{animation-play-state:paused}
+</style><style>/* 在同一机位上展示木座和沙漏。点击区域覆盖玻璃和文字，标签始终水平。 */
+#game #scene .hg{
+ --hg-height:53cqh;position:absolute;inset:0;pointer-events:none;isolation:isolate;
+ background:radial-gradient(ellipse at 50% 41%,#fff7c770 0,#f8c99056 30%,#77462824 69%,#3619073d 100%)
+}
+#game #scene .hg-flow{--hg-height:21cqh;background:none}
+#game #scene .hg .hg-hit{
+ display:block;position:absolute;top:10%;height:80%;width:45cqh;left:50%;
+ translate:-50% 0;scale:1;box-shadow:none;border:0;padding:0;background:none;filter:none;
+ color:var(--pixelpaper);outline:0;transition:none;cursor:pointer
+}
+#game .hg-glass,#game .hg-plinth{
+ display:block;position:absolute;left:50%;translate:-50% 0;width:auto;
+ pointer-events:none;overflow:visible;bottom:34%
+}
+#game .hg-glass{height:var(--hg-height);transform-origin:center}
+#game .hg-plinth{height:calc(.22 * var(--hg-height));margin-bottom:calc(-.135 * var(--hg-height))}
+#game .hg-hit .hg-glass,#game .hg-hit .hg-plinth{bottom:30%}
+#game .hg-hit .hg-plinth{pointer-events:auto}
+#game .hg-flow :is(.hg-glass,.hg-plinth){bottom:29%}
+#game .hg-hit .hg-label{
+ position:absolute;left:50%;bottom:1%;translate:-50% 0;white-space:nowrap;
+ display:flex;align-items:center;justify-content:center;gap:.44em;
+ padding:.6em 1.2em;min-width:33cqh;letter-spacing:.075em;
+ background:var(--moss);clip-path:var(--stair);font:400 4.2cqh/1.32 var(--dotfont);
+ box-shadow:inset 0 0 0 max(2px,.5cqh) var(--pixeledge),inset 0 0 0 max(3px,.8cqh) #d6ae72
+}
+#game .hg-label svg{height:1em;width:1em}
+#game .hg-hit:is(:hover,:focus-visible) .hg-label{background:#ffedb7;color:#463329}
+#game .hg-hit:active .hg-label{background:#efcd89;color:#463329}
+#game .hg-stream{animation:hgPour .36s steps(7,end) infinite}
+#game .hg-specks{animation:hgFleck .44s steps(4,end) infinite}
+#game .hg-turn .hg-glass{animation:hgTurn 1.02s cubic-bezier(.47,.03,.28,.99) both}
+#game .hg-turn .hg-old{animation:hgEmpty .405s steps(1,end) both}
+#game .hg-turn .hg-new{animation:hgFill .405s steps(1,end) both}
+@keyframes hgTurn{
+ 0%{transform:translateY(0) rotate(-180deg)}
+ 32%{transform:translateY(-10%) rotate(-127deg)}
+ 66%{transform:translateY(-10%) rotate(-40deg)}
+ 100%{transform:translateY(0) rotate(0)}
+}
+@keyframes hgEmpty{from{opacity:1}to{opacity:0}}
+@keyframes hgFill{from{opacity:0}to{opacity:1}}
+@keyframes hgPour{to{stroke-dashoffset:-7}}
+@keyframes hgFleck{0%{transform:translateY(-2px)}100%{transform:translateY(2px)}}
+#game:has(#overlay:not([hidden])) .hg *{animation-play-state:paused}
+#game .hg-still *{animation:none!important}
+#game .hg-still .hg-old{display:none}
+@media(prefers-reduced-motion:reduce){
+ #game .hg *{animation:none!important}
+ #game .hg .hg-old{display:none}
+}
+</style><style>/* 背景纹理来自 TrudiJ 的 Clouds and Blue Sky，CC0 1.0。 */
+#sky{display:none;position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none;background:#8dcee6}
+#game:is([data-sky="rim"],[data-sky="fall"],[data-sky="feathers"],[data-sky="fade"]) #sky{display:block}
+#sky .skySprite,#sky .skySight,#sky .skyRays,#sky .skyPlumes,#sky::after{display:block;position:absolute;inset:0}
+#sky .skySprite{image-rendering:pixelated;background-image:url('assets/heaven-7e8508a304d3.webp');background-repeat:no-repeat;background-size:100% 500%}
+#sky .azure{background-position:0 0}
+#sky .bank1{background-position:0 25%;animation:mistFlow 38s ease-in-out infinite alternate}
+#sky .bank2{background-position:0 50%;animation:mistFlow 28s ease-in-out infinite alternate-reverse}
+#sky .bank3{background-position:0 75%;animation:mistFlow 17s ease-in-out infinite alternate}
+#sky .skyRays{background:linear-gradient(123deg,transparent 36%,#fff8db23 36.1%,transparent 46%),linear-gradient(103deg,transparent 53%,#fff7e628 53.1%,transparent 58%),linear-gradient(75deg,transparent 59%,#fffbdd33 59.1%,transparent 68%);opacity:.74}
+#sky .terrace{background-position:0 100%;transition:transform 2.1s cubic-bezier(.42,0,.62,1),opacity 1.65s ease;transform-origin:50% 61%}
+#sky .skySight{transition:transform 3.5s ease-in-out;transform-origin:50% 69%}
+#game:not([data-sky="rim"]) #sky .terrace{transform:scale(1.62) translateY(-59%);opacity:0}
+#game:not([data-sky="rim"]) #sky .skySight{transform:scale(1.15) translateY(-6%)}
+#sky .skyPlumes{opacity:0;background:linear-gradient(0deg,#e2f4fe96,#d0eafa72,transparent);transition:opacity 2.3s}
+#game:is([data-sky="feathers"],[data-sky="fade"]) #sky .skyPlumes{opacity:1}
+#sky .skyPlumes i{display:none;position:absolute;left:var(--x);top:100%;width:var(--w);opacity:0;animation:plumeRise var(--time) linear var(--lag) infinite}
+#game:is([data-sky="feathers"],[data-sky="fade"]) #sky .skyPlumes i{display:block}
+#sky .skyPlumes svg{display:block;width:100%;height:auto;animation:plumeSpin calc(var(--time) * .35) ease-in-out var(--lag) alternate infinite;shape-rendering:crispEdges}
+#sky::after{content:"";opacity:0;background:#000;transition:opacity 1.6s ease-in-out}
+#game[data-sky="fade"] #sky::after{opacity:1}
+#game[data-sky="fade"] #actors{opacity:0}
+#game[data-sky="fall"] #scene .void{display:none}
+body:has(#game:is([data-sky="fall"],[data-sky="rim"],[data-sky="feathers"])){background:var(--deskpattern)}
+body:has(#game[data-sky="fade"]){background:#000}
+@keyframes mistFlow{
+ from{transform:translate(-5%,1.8%) scale(1.13)}
+ to{transform:translate(5%,-2.7%) scale(1.13)}
+}
+@keyframes plumeRise{
+ 0%{transform:translate(0,10cqh);opacity:0}
+ 20%{opacity:.97}
+ 90%{opacity:.96}
+ 100%{transform:translate(calc(7cqw * var(--lean)),-116cqh);opacity:0}
+}
+@keyframes plumeSpin{
+ 0%{transform:translateX(-18%) scaleX(var(--lean)) rotate(-60deg)}
+ 50%{transform:translateX(18%) scaleX(var(--lean)) rotate(13deg) scaleY(.77)}
+ 100%{transform:translateX(-18%) scaleX(var(--lean)) rotate(96deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ #sky .skySprite,#sky .skyPlumes svg,#sky .skyPlumes i{animation-play-state:paused}
+ #game #sky .skySight,#game #sky .terrace{transform:none;transition:opacity .7s}
+}
+#sky .bank1,#sky .bank2,#sky .bank3{transition:opacity 2.4s ease-in}
+#game:is([data-sky="feathers"],[data-sky="fade"]) #sky .bank1{opacity:.28}
+#game:is([data-sky="feathers"],[data-sky="fade"]) #sky .bank2{opacity:.3}
+#game:is([data-sky="feathers"],[data-sky="fade"]) #sky .bank3{opacity:.35}
+/* 同步消除非整数像素屏宽时画框边缘的细线。 */
+#screen:has(#game[data-sky="fade"]){opacity:0;transition:opacity .42s linear 1.17s}
+</style><style>/* 两次乘梯和天井共用原对白的固定舞台。 */
+#game:is(.intro,.ride,.darkBell,.end,[data-scene^=film]) #scene{background:#000;padding:0}
+#game:is(.ride,.darkBell,[data-scene^=film]) .void{background:#000}
+#game.bell #scene{background:none}
+#game[data-sky]:not([data-sky=""]) #light{background:none}
+body:has(#game:is(.ride,.fadeSky)){background:#000}
+body:has(#game:is(.falling,.clouds,.overClouds,.feathers,.door,.hand)){background:var(--deskpattern)}
+#game:is(.satisfied,.scoreThree,.guessLead,.three,.myGrade,.blame) #scene{z-index:auto}
+#game #scene .dialogue.narration{cursor:pointer}
+#game.record2 .remembered{animation:none}
+#game:is(.blame,.hideRecords) #light{background:#160f0cdb}
+#game:is(.blame,.hideRecords) .memoryLines p{animation:none}
+#game.hideRecords .remembered{animation:recede 1.12s ease both}
+@keyframes recede{to{opacity:0}}
+#game.mine .invitation{bottom:10cqh}
+#game .epilogue{animation:none;background:#000;color:#f9edd9}
+#game .epilogue div{
+ font-size:min(var(--fit),clamp(14px,4.25cqh,40px));line-height:1.83;width:92cqw;max-width:none;letter-spacing:.045em;
+ animation:quietText var(--length) linear both;white-space:nowrap;text-wrap:nowrap;overflow-wrap:normal
+}
+@keyframes quietText{0%,100%{opacity:0}18%,82%{opacity:1}}
+#game .dialogue #words{word-break:normal}
+#game:is(.standTurn,.angelTurn,.toyTurn,.glassHalf,.sandStand,.sandToy) #scene{padding:0}
+#game:is(.standTurn,.angelTurn,.toyTurn,.glassHalf,.sandStand,.sandToy) #scene button{pointer-events:auto}
+#game:is(.stamp,.handIn,.stampLei) .fileSheet .doc em{color:#ae291a}
+#game .dialogue.longText #words{width:97%}
+#game .dialogue.longText{font-size:3.95cqh;line-height:1.36}
+#game[data-scene^="film"] #bar{display:none}
+#game:has(#overlay:not([hidden])) #bar{visibility:hidden}
+#game #bar .quickFull .icon{width:61%;height:61%}
+@media(prefers-reduced-motion:reduce){
+ #game .epilogue div,#game.hideRecords .remembered{animation:none}
+}
+/* 独立的剧情动作共用舞台中心。成绩单与物件自身的按钮仍跟随原物件。 */
+#game #scene .storyAction,#game #scene .waitPanel button{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:max-content;display:grid;place-items:center}
+#game .storyAction button,#game #scene .waitPanel button{font-size:clamp(14px,3.65cqh,30px);white-space:nowrap;padding:.62em 1.15em}
+/* 小横屏给成绩单上沿和工具按钮之间留出间距。 */
+#game:has(.twoDocs) #bar{top:max(env(safe-area-inset-top),clamp(1cqh,calc(13cqh - 33px),5.8cqh))}
+</style><style>#game #actors .shirtInk{display:none;position:absolute;height:auto;pointer-events:none}
+#game[data-uniform="arrival"] #actors .clothReady+.shirtInk{display:block}
+/* 用成绩所在行的留白承接指印。点击前后成绩单与姓名栏的坐标不变。 */
+#game .pairedSheet .inset{display:grid;grid-template-columns:100%}
+#game .pairedSheet .doc,#game .pairedSheet .printRow{grid-column:1;grid-row:3}
+#game .pairedSheet .stateLine{grid-column:1;grid-row:4}
+#game .pairedSheet .printRow{
+ display:grid;place-items:center;position:relative;align-self:end;height:calc(2.59em + 1px);
+ pointer-events:none;line-height:1;z-index:1
+}
+#game .pairedSheet .printRow button{
+ display:flex;align-items:center;justify-content:center;gap:.24em;position:relative;bottom:auto;
+ border:1px solid #912e1d;box-shadow:inset 0 0 0 2px #fff0cc;background:#f6d8ad;color:#84281d;
+ font:400 1em/1 var(--dotfont);border-radius:0;white-space:nowrap;min-height:0;height:89%;padding:0 .56em;
+ scale:1;translate:0;pointer-events:auto
+}
+#game .pairedSheet .printRow button:before{
+ content:"";position:absolute;left:0;right:0;top:50%;translate:0 -50%;height:max(44px,100%)
+}
+#game .pairedSheet .printRow button:is(:hover,:focus-visible,:active){color:#fff3d5;background:#973025;box-shadow:inset 0 0 0 2px #c67355;filter:none}
+#game .pairedSheet .printRow svg{display:block;height:89%;width:1.5em;flex:none;aspect-ratio:72/86;pointer-events:none}
+#game .pairedSheet .fingerMark{display:block;color:#b62d1b;rotate:-11deg;opacity:.96;width:1.85em;height:2.2em;min-width:0;min-height:0}
+#game .pairedSheet .fingerMark svg{height:100%;width:100%}
+#game.stamp .pairedSheet:first-child .fingerMark,#game.stampLei .pairedSheet:last-child .fingerMark{animation:pressInk .3s ease-out both}
+@keyframes pressInk{0%{opacity:.22;scale:1.12}65%{opacity:1;scale:.94}100%{opacity:.96;scale:1}}
+@container(max-height:540px){
+ #game .pairedSheet .printRow{height:calc(2.17em + 1px)}
+ #game .pairedSheet .fingerMark{width:1.55em;height:1.84em}
+ #game .pairedSheet .printRow button{padding-inline:.36em}
+ #game .pairedSheet .stampmark{bottom:.85em;font-size:.8em}
+}
+@container(max-height:366px){
+ #game .pairedSheet .printRow{height:calc(2.05em + 1px)}
+ #game .pairedSheet .printRow button{font-size:.96em}
+ #game .pairedSheet .stampmark{bottom:.88em;font-size:.75em;right:6%}
+}
+@media(prefers-reduced-motion:reduce){
+ #game .pairedSheet .printRow .fingerMark{animation:none!important}
+}
+</style></head>
+<body>
+<audio id="early" preload="none" loop playsinline src="audio/early-e7d78bec6187.m4a"></audio>
+<audio id="ending" preload="none" playsinline src="audio/ending-5a3cd49555c9.m4a"></audio>
+<div id="screen"><main id="game" class="menu">
+<div id="atmosphere"></div>
+<div id="stage">
+ <div class="room"></div>
+ <div id="points"></div>
+</div>
+<div id="light"></div><div id="ascent" aria-hidden="true"></div><div id="sky" aria-hidden="true"></div><div id="actors"></div><div id="scene"></div>
+<div id="bar"></div><div id="overlay" hidden></div><div id="toast" role="status"></div>
+</main></div>
+<script>
+const portraitURLs={"assets/props.webp":"assets/props-452d36da0b69.webp","media/angel-open.jpg":"assets/angel-open-cfe7f65beb41.jpg","media/angel-closed.jpg":"assets/angel-closed-62609ce3f699.jpg","media/zhang.jpg":"assets/zhang-a997820fb630.jpg","media/lei.jpg":"assets/lei-48a3dfeb03bc.jpg","media/elder.jpg":"assets/elder-72ff4f815f22.jpg","media/zhang-closed.jpg":"assets/zhang-closed-b0189741d742.jpg","media/lei-closed.jpg":"assets/lei-closed-1ecce1717e46.jpg","media/elder-closed.jpg":"assets/elder-closed-732c02f91a0d.jpg","media/hall-pixel.png":"assets/hall-pixel-25b18717f899.png"},cueURL="audio/cue-2d8ee8058fb6.mp3";
+// 剧情顺序与档案。末尾独白只在黑屏播出。
+const chapters=['人生交换处','原则上不可以','再等等','故人','天堂海龟汤','八十二与三','来生','往前一步，就是人间','那一身警服']
+const chapterStart=['intro','desk','wait0','arrive','windowTalk','answer','angelEnd','door','film0']
+const who={张:'你',雷:'雷淞然',天:'天使','*':'',心:''}
+const papers=[
+ ["刘思维","前九龙分局局长",750,["刘思维？","怎么还是前局长？","七百五？","不是，满分多少啊？！"]],
+ ["邓帅","李荣浩（？）",7,["李荣浩是身份吗？？？"]],
+ ["胡博","水果摊摊主",4,["卖水果的。","不认识，下一张。"]],
+ ["李明磊","高尔夫爱好者",358,["爱好也能算身份啊？"]],
+ ["高海宝","教师",146,["看来老师也得考试。"]],
+ ["雷淞然","现任九龙分局局长",3,[]]
+]
+const mine=['张呈','九龙分局警员',82],donkey=['不详','河北保定某头驴',5]
+const years=['第八年','第十年','第二十年','第四十五年']
+const guesses=['做过的坏事','谈恋爱的次数','人生评分','这一生恨过的人']
+const memories=['后悔遇见你。','后悔没有阻止你。','后悔没有陪着你。']
+const ending=[
+ ["其实，天使另有私心一份。",3450],
+ ["在两人离去之前，他悄悄让丘比特为他们系上了来生的缘分。",5300],
+ ["绝对不是在嗑CP。",3350],
+ ["只是这个小警员至少陪他上了几十年班，就当是送给他们的礼物好了。",6450],
+ ["惟愿有情人终成眷属。",4200],
+ ["而雷淞然，也有一件没有告诉张呈的事。",4550],
+ ["他没有说，换那一身警服和抓过头的造型，是三十岁那年，终于扳倒局长刘思维、让师父落马、铲除洪兴帮在警局内部渗透的黑色势力，让真相水落石出那一天。",11500],
+ ["是他得以实现张呈遗志那一天。",4300],
+ ["是他自认为终于、终于，对离去两年的同僚、搭档、兄弟、爱人有所交代的那一天，所穿的警服。",8200],
+ ["此生从来不必辉煌时刻。",4400],
+ ["唯与你有关的一切，值得我在多年之后依旧流连。",6200]
+]
+// 片尾原文。段落与署名空格保留，显示时按标点换行。
+const creditText=`《人生交换处调查录》
+LIFE EXCHANGE
+
+文案｜沈渝　沈观复
+制作｜沈观复
+立绘｜伯那个鸥
+
+感谢每一位来到人生交换处的旅人。
+人生并非一场以分数论成败的考试，其实哪怕是遗憾也不应成为丈量一生的尺度。未竟的理想、未赴的约定、未曾说出口的爱，皆是我们曾经认真活过的凭证。
+
+愿心怀公理之人，能够得以亲见天光。
+愿世间有情之人，不必借来生求圆满。
+
+故事至此落幕，而此刻仍在人间的你我，
+尚有爱可诉，有憾可补，有来日可期。
+
+莫待来生，珍重今生。
+感谢游玩，愿君平安。`
+
+</script><script>
+// 选项首句由你说出，余下各句自动接回本组主线。
+const choices=[
+ ["buddy","z",["哦哦哦，那就是可以。\n天我可什么都没说啊。","那原则是谁定的？\n天你是来投胎的还是来调查我的？","咱俩商量商量呗。\n天你先说说你想干嘛。"]],
+ ["satisfied","z",["这小子给香港炸了啊？\n*炸了香港应该不至于，否则他就该下地狱了。\n*你默默否掉这个漫无边际的脑洞。","雷局长，你也有今天啊。\n*你已经开始期待他亲眼看见这张成绩单时的表情了。","是不是少印了两个零？\n*你把成绩单翻过来又翻过去，纸面干干净净，确确实实就一个3。\n张那更好笑了。"]],
+ ["laugh","z",["不着急不着急，我要等个人。\n天等谁啊？","我搭档还没来呢。\n天人家在人间活得好好的，你就不能盼人家点好吗？\n张我又没说让他现在来。","你们这儿等人收费吗？\n天不收费，也不管饭。\n张那正好，反正我也不用吃饭了。"]],
+ ["watchDoor","z",["为啥啊这是？\n*你看看天使，天使摊了摊手。","我脸上有什么东西吗？\n*你抬手摸摸脸，确信脸上没有其他东西。\n天你俩之间的事情不要问我。","诶！怎么还能回去啊！\n天放心吧，人间是回不去了，他就是进了个电梯。\n张那他进去干嘛？\n*天使摊手，一副无可奉告的样子。"]],
+ ["temple","both",["天使，他这不犯法吗？\n天你们人间的法律也管不着天堂啊。\n雷你还告上状了？","我等你几十年，你就跟我说这个？\n雷你真在这儿等了我几十年？\n张不然呢？","你刚刚是回去抓头发了啊？\n雷张呈，你能不能关注一下重点？\n张挺帅的啊。\n雷……"]],
+ ["noLove","both",["你停，先不说我，你还背着我谈了俩？！\n雷我这不是猜呢吗？","雷淞然，你展开说说另外两个是谁。\n雷这是重点吗？","那我这八十二个怎么解释？\n雷张呈，我以前怎么不知道你这么有本事呢？\n张……诶不是。"]],
+ ["tired","both",["那你之前不说！！！\n天这，就是，在天使面前谈恋爱的惩罚。\n张那你就是滥用职权啊。","进畜生道还能一起吗？\n天怎么，你俩还想去河北保定一起拉磨啊？\n张谁跟你说我要去拉磨了！","能不能申请延长答题时间？\n天不能。\n张你们这儿有没有投诉电话？\n天也没有。"]],
+ ["firstRegret","both",["我又惹你难过了？\n雷不是你的问题，张呈。","……你是在怪我吗？\n雷我没有怪过你。\n雷一次都没有。","可是我还挺高兴能遇见你的。\n*雷淞然看了你很久。\n雷我也是。"]]
+]
+
+</script><script>
+// 每个节点依次为下一幕、场景类型和带说话人标记的台词。章名与舞台说明不进入对白。
+const story={
+ intro:['ride','black',`*你叫张呈，警员编号9527，生前在香港九龙分局任职。
+*你有一个师兄，也是你的搭档，叫雷淞然。
+*为了调查警局内部与黑社会勾结的案件，你递交了一封举报信。
+*可惜，你没能亲眼看到这封信的下文。
+*关于人间的最后一点记忆，是一声枪响。`],
+ awake:['bell','empty',`*再次睁开眼睛的时候，你发现自己站在一部全透明的电梯里。
+*熟悉的街道、林立的高楼大厦、五彩缤纷的霓虹灯牌，都在脚下渐渐远去。
+*远离尘世就远离喧嚣，远离喧嚣就远离苦厄。
+*或许真有菩提海，尝过人间百态，方能渡至往生岸。
+*第一次死——当然，这种事情大概也很难一生体验两次。
+*你兴奋过了头，看着熟悉的香港在脚下渐渐微缩。
+张天堂如今已经这么高科技了吗？比香港都要先进好多！`],
+ welcome:['uniform','empty',`*周围光线明朗，云翻似浪，目之所及，漫卷温柔，如梦似幻。
+*这是全香港都不会有的好景。
+*香港容纳千万种成功与沉沦，唯独不会有这样旷达温柔。
+天欢迎光临天堂，您可以选择人生最辉煌的时刻作为您的形象。
+张啊？还能定制造型啊？
+天当然。
+*还可以造型定制！
+*从未有过人性化如此，这不比人间爽？`],
+ graduate:['sign','both',`*心念所动，踏出电梯一步，你便变回了那个二十出头、初出茅庐的愣头青。
+*警服胸口处的血迹消失无踪，春风拂面，意气风发。
+张真的变回我警校刚毕业的样子了！
+*你抬头环顾四周。
+*这里没有牛头马面，没有黑白无常，也没有传说中的奈何桥。
+*甚至装修得还挺像那么回事儿。`],
+ sign:['call','empty',`*人生交换处。
+*看来死了也得办手续。
+*你刚刚踏出两步，就被天使拦了下来。`],
+ call:['take','empty',`天张呈，对吧？
+张诶，在呢。
+天这是你的人生分数。
+张啊？死了还要考试啊？
+天不考试，直接出成绩。`],
+ myGrade:['mine','both',`*从没有想过活着的时候要被评分，死后竟然还有人生分数。
+*这该死的优绩主义的世界。
+张82分，那我这一生，过得还算可以吧！
+*毕竟也是做了大事情，没有90是不是因为没有看到结局？
+*不过没关系，再怎么样也是从始至终坚定了自己的理想。`],
+ deskTalk:['beat','both',`天成绩单收好，办理完轮回手续还要交回来归档。
+*你站在原地，步子都未挪动半寸。
+天你有事没事？没事就上一边子去，想好了再来找我办理轮回。
+*你眼珠一转，看到天使桌上厚厚的一沓纸。
+张有啊，我有事。
+张诶，我可不可以看看别人的分数？
+天看什么看？看别人的分数算什么事？
+天不可以。
+天……`],
+ rule:['ask0','both',`天原则上不可以。`],
+ buddy:['ringPhone','both',`*原则上不可以，那就是还有商量的余地。
+*你的理解能力一向强悍，也一向勇于挑战原则，否则活着的时候也不会干出举报上司一事。
+张我想看看我搭档我同僚我兄弟的分数，他叫雷淞然，你知道吗？`],
+ leftFiles:['desk','both',`*恰好不远处的电话铃不合时宜地响起，打断了话题。
+*天使看了你一眼，干脆转头就走。
+*留下厚厚一沓分数单，放置桌上。
+*这都不看就有点不礼貌了。`],
+ three:['glance','both',`*看来天使的工作管辖范围也按片儿分，俗称划片。
+*你没能搞懂这种类似香港警察分区管理的天堂行政规划，不过这倒是方便了你寻找雷淞然的名字。
+张现任九龙分局局长？
+张这小子什么时候当上的局长？
+*来不及细想，你的目光已经往下一移。`],
+ scoreThree:['ask1','both',`张三分？
+张会不会有点太优秀了？`],
+ satisfied:['hurt','both',`*摸出自己的分数，同雷淞然的放在一处，便是79分的天堑。
+*愈看愈觉得满意。
+*生前死后都要压雷淞然一头，身高意义上的、体位意义上的，还有人格意义上的。
+张风雪压我两三年，我压雷淞然一辈子。
+*那风雪压就压吧。
+*压吧压吧，反正都已经上天堂了。
+*想得开一向是你自诩的强项。
+*其实在决定交举报信的时候，你就已经想开了。
+*生生死死，二字在口语里往往比邻而居，人生故事再多，最后都是要死的。
+*谁都想生死不应从于天，可谁又能把命运真正握入手中？
+*既然早死晚死都得死，为什么不趁人生在世，多做点力所能及的事？
+*那可是黑社会，你在为香港社会长治久安做贡献，大功一件，要不怎么能得82分？`],
+ hurt:['refile','both',`*虽然子弹贯穿身体的时候，真的有点痛。`],
+ returned:['ask2','both',`*看过感慨过，不可大喇喇地把证据捏在手中。
+*于是你将雷淞然的分数单又囫囵塞回那一摞分数里。
+*做贼心虚地抬起头，就见天使掐好时间一般恰好回来。
+天看完了？
+张嘿嘿。
+张不过，我刚才看到雷淞然的成绩单了。
+张他人呢？
+天还没来呢。
+张人都没来，怎么连成绩单都有了？上面还写着他是局长。
+天这里的档案记的是你们的一生，又不是人间此时此刻的事情。
+天人生命中冥冥有定数，不管你相信与否，有些数字便是早就定好的。
+张所以雷淞然现在还活着？
+天活着呢。
+*那就好。
+*天使低头整理了一下被你翻得零零落落的成绩单。
+天没办完轮回的档案才放在这儿，办完的都要归档。你可别给我翻乱了。
+张好嘞。
+*你把自己的成绩单折好，收回胸前，并拢两腿坐在一旁，双手放在膝头。
+天诶？
+天你怎么还坐下了？不办轮回手续啊？`],
+ laugh:['wait0','both',`张我要等雷淞然上来，好好嘲笑一下这个三分人。
+天……
+天行吧，你慢慢等。`],
+ year0:['wait1','both',`*你已经在这里等了八年。
+*自从踏出那部电梯，便再也没有望见过人间。
+*八年，也不知道香港如今是个什么样子。
+张雷淞然，你现在混得怎么样啊？`],
+ year1:['wait2','both',`*天堂待得久了，连天使的工作职责你都快要全部背熟，却还未见到要等的人。
+天你还等啊？
+张怎么，天堂也收房租吗？
+天有没有一种可能，他已经转世了呢？
+张不会的，他分数单还在这儿呢。
+张你不是说办完轮回的都要归档吗？
+天……
+天那你就是又翻我分数单了。
+*天使一根手指直直戳向你的脑门。
+天再翻我东西，我现在就送你进畜生道。
+张知道了知道了。
+*下次还翻。`],
+ year2:['donkey','both',`*身边飘荡的魂魄来来去去，红尘人间走过一遭又一遭。
+*过得快的，譬如投胎入畜生道变成河北保定一头驴的灵魂，都已经快转世八百轮了。
+*这不，刚刚又回来一个。
+张诶，它这回多少分啊？
+天五分。
+张驴也要考试吗？！
+天我都跟你说了多少遍了，这不叫考试。`],
+ seeDonkey:['wait3','both',`*连驴都比雷淞然多两分。
+*可周围的魂魄都不知道转世多少回了，却竟还未见到雷淞然。
+*这臭鼠难不成真要活到寿终正寝？
+*居然一点也不想你吗？`],
+ year3:['sandToy','both',`*百无聊赖。
+*实在是百无聊赖。
+*天使身旁的桌上放着一个沙漏，其中沙粒细碎，不断落下。
+*反正闲着也是闲着。`],
+ scold:['waitingYears','both',`天张呈！！！
+天你再翻我沙漏你就给我进畜生道！
+*天使怒气冲冲，西装外套扯到褶皱，大跨步奔来。
+*你百无聊赖地放下已经倒置过的沙漏，缩缩肩膀蜷到旁边，无恐惧亦不抱歉。
+*天使倒也没有把沙漏翻回去的意思。
+天祸祸我这些东西几十年了，你什么时候舍得转世去？
+张不要急，来，不要急。
+张我要等人哒。
+张反正都在这里这么多年了，天使，你是大好人啊，再让我等一等呗。
+天……`],
+ waitingYears:['arrive','both',`*已经不知道过去了多少年。
+*最初你还会时常被电梯铃响惊动，总想着看看乘梯而来的灵魂是不是他。
+*可电梯门开了关了，形态各异的灵魂来了又走，唯独那个在记忆里最熟悉的人，你从来都未曾得见。
+*不过仔细想想，他来得越晚，不就说明他在人间活得越久吗？
+*算了，活久一点也挺好的。`],
+ hearLift:['openLift','both',`*又有人来了。
+*电梯门铃又响，而你已失了兴致，只是照例抬头望了一眼。`],
+ stranger:['recognition','both',`*这回来的是一位老人，白发苍苍，眼尾耷拉，步履蹒跚。
+*你原本已经打算收回目光，却又鬼使神差地多观察了片刻。
+*奇怪。
+*怎么有些眼熟呢？`],
+ old:['namePause','both',`*几十年过去，时光在故人脸上刻下沟壑痕迹，苍老的面容早已不似年轻时候。
+*可偏生眉眼熟悉，心里描摹千遍百遍的人，又怎么可能真的无法辨认？
+*你忽然站了起来。
+张……雷淞然？`],
+ knownElder:['approach','both',`张胆小鬼雷淞然，果然活到长命百岁。
+张雷淞然你是人啊你！我等你这老些年，你是不是长命百岁子孙满堂幸福美满一生平安，现在才上来……
+*哎。
+*不过。
+*长命百岁，子孙满堂，幸福美满，一生平安。
+*想到最后，你又觉得开心了。
+*如果雷淞然真的过完了这样的一生，那也很好。
+*不必多余耽误了他。
+*他如果可以过得圆满，那就比你自己活到一百岁都幸福了。`],
+ shout:['startle','both',`张雷淞——`],
+ gone:['ask3','both',`*然字没能说出口。
+*雷淞然抬脚方踏出电梯半步，惊鸿一瞥，同你对上了眼神。
+*于是表情肉眼可见地变得震惊，而后竟迅速将身一转，快速蹒跚返回了电梯。
+张？`],
+ watchDoor:['later','both',`*等了这么多年，倒也不差这一会儿。
+*只有初入天堂的人有资格重新进入电梯，你在这里待了几十年，追也追不上。
+*只好站在原地，盯着那扇紧闭的电梯门。`],
+ smoke:['lift2','both',`*大门哗啦啦分开，烟雾无端端生起，漫卷弥散。
+*狭小空间里走出来个风光靓丽雷sir，抓过头而显得好精神，一身香港八十年代板正警服。`],
+ young:['ask4','both',`雷你有病啊张呈。
+张……
+张回去一趟就是为了换个造型吗！！！
+*独守天堂四五十年，等到蘑菇长了满脑袋，好不容易等到故人登天，相见第一面就是挨骂。
+*这合适吗？
+*这个开头好像不太对吧？
+*能不能来个人给他抓起来？`],
+ temple:['wang','both',`张不是，你倒是说说，我怎么你了？
+*雷淞然面无表情。
+雷我以为你早就转世投胎下辈子了，去庙里求签祈福，大师都说你过得衣食无忧幸福美满。
+雷合着你搁这天堂上衣食无忧呢？
+张那你就是遇到骗子了啊你啊。
+*话出口，转念一想，其实说得却也没错。
+*灵魂不必吃饭亦不必买衣服，那可不衣食无忧吗？
+张大师高啊。
+张这大师是王继续吧？
+*王继续是谁？`],
+ wang:['breath','both',`*不知道，就是冥冥之中觉得此人很适合当大师。`],
+ reunion:['counter','both',`*故人相见，很幸福吧。
+*幸福到可以忽略很多对方身上的改变。
+*雷淞然是走过一生的雷淞然了，而你永远停留在二十几岁。
+*尽管见面还是插科打诨，却总觉得他有哪里和从前不一样了。
+*雷淞然看着你，看着你，又移开了眼睛。
+*你忽然想起了几十年前看到的那张成绩单。
+*好不容易把人等上来了，计划了几十年的事情，怎么能忘呢？
+张诶，雷局长。
+雷嗯？
+雷你怎么知道我后来当了局长？
+张嘿嘿。
+张来来来，我给你看个好东西。`],
+ push:['windowTalk','both',`*你忙不迭推着雷淞然往办事窗口走，一脸坏水藏都藏不住。
+雷你憋着什么坏呢？
+张这么明显啊？
+雷就你这点演技，什么事能藏得住啊？
+张那你以前还不照样上我的当？
+*雷淞然看了你一眼。
+雷我当年怎么就被你这张脸骗到了呢？
+雷该死的资本主义的标准化外貌陷阱。`],
+ windowTalk:['soup','both',`天哟，等到了？
+张可不嘛。
+张他成绩单呢？快给他看看。
+天急什么，新来的先领一下自己的成绩单。`],
+ soupTalk:['angelTurn','both',`张哈哈哈哈哈哈哈哈！
+张雷局长，三分！
+*你迫不及待地把自己那张八十二分的成绩单拿了出来。
+雷……
+雷所以你等了我这么多年，就为了给我看这个？
+张那当然不是。
+张就是想笑你一下子。
+天行了行了。
+天人也等到了，成绩也看了，现在总可以办轮回手续了吧？
+张我俩能一起走吗？
+天可以一起办理。
+张怎么样，小雷？
+雷行。
+张那就办呗。
+天不过，唯有真心承认分数，才可以转世成功哦。`],
+ guessLead:['guess0','both',`张来你等一下，我来的时候你怎么不跟我说呢？
+天你来的时候一脸没打算转世的样子我急啥呢。
+张你这叫玩忽职守！
+天我这叫资源合理分配，你滚一边子去。
+*你同天使有一句没一句地瞎扯，雷淞然看着手里猩红刺目的一个数字3良久，忽然很荒唐地笑了。
+雷你们天堂怎么也玩优绩主义这套了？
+*天使伸出一根手指摇了摇。
+天No no no。
+张说起来，我在这儿待了这么多年，还不知道这分数到底是什么意思呢。
+张你光叫我们承认，又不告诉我们这是什么，怎么承认？
+天数字的含义都在你们自己心里。
+张那你直接告诉我们不行吗？
+天我告诉你们答案，和你们自己想明白，可是两回事。
+天这样吧，你们先猜猜看，我告诉你们是或者不是。
+张……
+张死了还得做阅读理解。
+*你把自己的成绩单摊开，雷淞然也将他的放在旁边。
+*82和3，差距未免有点太明显。
+*究竟是什么东西，你会拥有82，而雷淞然却只有3呢？
+雷难道是我做的坏事的数量？`],
+ bad:['drop0','both',`*你举着自己的82，在边上给了他一下。
+张你有病啊？
+天非也非也。`],
+ love:['guess1','both',`*雷淞然又看了看自己的成绩单。
+雷那是我谈恋爱的次数？`],
+ noLove:['drop1','both',`*天使分毫不受你们二人影响，维持微笑。
+天不是。`],
+ tiredGuess:['guess2','both',`张我们可以不玩海龟汤、了、吗——？
+天再想想呢。
+*答案千千万万种，没有提示亦没有线索，这样揣测就算是天才也要猜一万年。
+*雷淞然吸气，叹气。
+雷也不一定非得是哪件事的数量吧？
+雷那这就是人生评分呀，还能有什么？
+雷看看这一辈子到底过得怎么样。`],
+ rating:['sad','both',`张你给香港岛炸了是怎么的？
+张谁家好人辛辛苦苦一辈子最后拿3分？上回来那保定的驴都有5分！
+*说来说去，最后其实都是为他感到不平。
+*你拧着眉，语气好冲。`],
+ sad:['catchBreath','both',`*雷淞然抬手，宽慰般拍了拍你的肩膀。
+*手掌贴上肩章的时候，他的身子却忽然一颤。
+张怎么了？
+*他收回手，低头看着自己的成绩单。
+雷这样的人生，竟然还有三分吗？
+张……啊？
+雷你还记不记得，我们以前说过，要是谁先走了，剩下的那个人，就带着对方的一部分活下去。
+张……记得。
+雷你倒是会给我出难题。
+*你本以为他又要同你开玩笑，他却没有笑。
+雷后来那么多年，我都不知道自己是怎么过来的。
+*他停顿了一会儿，又低头看向那个鲜红的数字。
+雷我是十恶不赦，间接害死你的是我，为了达成目的跟黑帮社团同流合污的也是我。
+雷这三分拿着不算偏颇。
+*你们在一瞬间安静下来。
+*你看不出雷淞然在想些什么。
+*他面色惨白，你却看不见他的眼泪，魂魄是不会掉眼泪的。
+*其实你从来都没有说过，雷淞然好好站直的时候很好看。
+*冷脸立正很有威慑力，宁折不弯一棵白杨木。
+*只是因为相处那几年，雷淞然在你面前总是没型没款。
+*在一起久了，你居然都忘了自己最开始爱上雷淞然，就是因为第一次看见他立正的模样。
+*可是为什么今天的雷淞然分明也站得板正，却散发出浑身无力的、腐朽的、苍老的气息？
+*雷淞然一锤定音，三两句话给自己定了一辈子的罪行。
+*说完却好像松了一口气。
+雷有些话在心里千回百转几十年，说出口原来也没那么难。
+*你因这番话瞬间错愕，看着他很久才找回自己的声音。
+张怎么会这样想呢，雷淞然，你怎么能这样说自己？
+张后来发生的事情我都不知道，可当年那封举报信，是我自己决定要交的。
+张路是我自己选的，怎么会跟你有关系呢？
+张黑帮盘踞香港多年，早就是这片土地上最恶毒的蛀虫。
+张只要是尚存正义的警察，都会无法冷眼旁观。
+张这话不是你告诉我的吗？
+张是我冲动，是我没有考虑过后果，是我不听你的话再等一等，非要逞这个英雄。`],
+ lastSight:['near','both',`张那天后来……你见到我了吗？
+雷见到了。
+张让你看到我死时的样子，应该……不太好看吧？
+张我真的很抱歉，后来这么多年都没能再陪着你。`],
+ close:['stillness','both',`*你紧紧握住他的手，低垂下头颅，抵住雷淞然的眉心。
+*额头抵着额头也不会再有生者的体温，两个虚无缥缈的灵魂依偎在一起，如何可以取暖？
+*即便是从前最最亲昵的动作，这么多年过去，再做也已经生疏。
+雷……还是这么凉。
+张什么？
+雷二十八岁那年，抱着你那张遗像的时候，也是这么凉的。
+*你一时不知道该说什么。`],
+ interruptGuess:['drop2','both',`天那个……
+天不是人生评分哦。`],
+ hateLead:['guess3','both',`*你这才想起，差点忘了正事，你们是在猜测分数的含义。
+张听见没？根本就不是那么回事儿。
+张再说了，就算真是人生评分，你过得好不好，也不是这一张纸能决定的。
+*你轻轻拍了拍雷淞然的肩膀。
+张别自己给自己定罪啊。
+*雷淞然看了你一会儿，轻轻点了点头。
+*你松开他的手，他重新拿起了桌上的成绩单。
+雷如果真要让我数一数……
+雷那些害你离去的人……
+*他忽然福至心灵一般，转向天使。
+雷是不是这一生恨过的人？`],
+ hate:['kindness','both',`*你再次举起自己的分数单。
+张会不会显得我太小气了？
+张你能说点好话吗雷淞然？
+*雷淞然认真地摇了摇头。
+雷不是的。
+雷不是的，张呈。
+雷你很有底线，从来都爱憎分明，这也是我一直一直一直都爱你的地方。
+雷你有没有记得师父说过你过刚易折？
+雷你一直都是这样的人，和黑暗水火不容，所以交举报信一事我才犹豫。
+雷而你不会，你永远不会。
+雷我没有在骂你，张呈。`],
+ goodCop:['drop3','both',`雷我是说，你是一个好警察。
+*你是一个好警察。
+*要做一个好警察。
+*你差一点就要热泪盈眶，要不是已经不能哭，现在就可以水淹香港。
+*天使在一旁做了半天大灯泡子，总算忍无可忍，但仍要保持天使素养。
+天不是哦。`],
+ sand:['glassHalf','both',`天你俩要不动动脑子，别在我面前谈恋爱了呢？
+*天使又指指桌上落沙如落雨的沙漏，状似好心地提醒。
+天对了，这个沙漏已经漏了一半，时间到之前没整明白就进畜生道了哦。`],
+ tired:['sandStand','both',`*先前的规则里可没有这一条。
+*你在天堂死皮赖脸待了几十年，竟然从未得知这个沙漏原来还有这种用途。
+*雷淞然倒没有什么表示，目光停在沙漏上，看着沙粒一点一点落下。
+*你却荒谬地生出几分焦灼。
+*你可以无所谓下辈子轮回到哪条生物体系中去，却不愿意让雷淞然因为自己，再受一次委屈。
+*好不容易才等到他，好不容易才又见到他。
+*怎么可以连下一辈子，都由别人这样轻飘飘地决定？
+*愈想愈觉得荒唐，愈看沙漏愈感到愤怒。
+*世道耍你一回，难道天堂也要耍你一回？`],
+ standUp:['beforeTruth','both',`*你咬咬牙，竟当着天使的面将臂一伸，抓住桌上的沙漏，翻了过来。
+*沙粒重新落下，时间仿佛于停滞一瞬之后重启。
+天诶！！！
+*你不肯放开手，声音低哑坚定。
+张你不能这样。
+张解答的权利在我们，下一辈子怎么样又不会被这一个分数决定。
+张就算你是天使，就算我不回答你，你也没资格随随便便把我们投入畜生道！
+雷……张呈。
+*天使瞪着被强行翻了个个儿的沙漏，一时间接不上话茬。
+*沉默了片刻，方不耐烦地摆了摆手。
+天哎，麻烦麻烦。
+天我还能真凭这个破沙漏决定你们下辈子是什么啊？
+天吓唬你们的。
+天一个人能在我这儿待上几十年，我KPI都完不成了，烦死你们这群拖延症了。
+*你这才松开手。
+*天使将沙漏拿了回去。
+天原本是不应该告诉你们的，数字的含义都在你们自己心里。
+天不过既然你们都猜不出来，那我就大发慈悲地告诉你们。`],
+ truth:['numbers','both',`天其实数字，是你们这一生后悔的次数。`],
+ handsOff:['answer','both',`天还有，不许再玩我沙漏了！
+天你这个臭人类。`],
+ answer:['pick','both',`张哦，后悔次数吗？
+*你们对视一眼。
+雷那你年纪轻轻，心事挺多啊？
+张那你一把年纪，挺没良心啊。
+*玩笑是如此，可最可怖是玩笑过后的安静。
+*你低头看着自己的82分。
+*原来如此。
+*有些事情，你其实一直不太愿意去想，自以为这样就可以不被悲伤裹挟。
+*可雷淞然呢？
+*明明刚才还说，有些事情在心里千回百转几十年，却为什么只有三次后悔？`],
+ askWhy:['ask7','both',`*最后还是你最先开了口，至少雷淞然的三件事，比起你的82要好梳理得多。
+张诶，小雷。
+张你这三分，认啊？
+*雷淞然没有否认数字，捏住手中白纸，拇指轻轻摩挲着纸面上鲜红的笔画。
+雷对啊，我后悔。
+张后悔什么？
+雷后悔遇见你。
+*你从未想过会从雷淞然嘴里听到这样的后悔。
+*忽地怔住，半晌方很勉强地牵了牵嘴角。`],
+ firstRegret:['record0','both',`雷我只是觉得，我大你一届，九龙分局也是我要你跟我一起来的。
+雷如果最早没有遇见你，你就不会跟我一起来到九龙分局。
+雷就不会有后来的所有事情。`],
+ secondRegret:['record1','both',`*缘由荒唐，答案也荒唐。
+*你又想起从前天使说过的，冥冥之中自有定数。
+*或许所谓定数，并非人生中具体的某一件事，而是那些无论如何都要经过的节点。
+*爱怨憾恨，皆是要经过的事情。
+*即便没有遇见雷淞然，你也依旧会是你。
+*看着他，一瞬间竟只觉得失笑。
+张你说什么呢雷淞然。
+张就算没来九龙，你怎么知道在其他地方我不会做一样的事情？
+张怎么总把责任往自己身上揽啊？
+*雷淞然不答你的话。
+*表情分明没有多少变化，你却仿佛在他身上嗅到一阵浓烈的悲伤。
+*悲伤足够汇成一场末日海啸，淹没世界上所有孤岛。
+*一时不敢再讲，只好轻轻揭过这个话题。
+张那其他呢？
+*雷淞然干脆把话一股脑倒了出来，全无保留。
+雷交举报信的时候我就该阻止你，可我还是让你去了。
+雷不心怀那点侥幸，你就不会被洪兴帮的人盯上。`],
+ lastRegret:['record2','both',`张……
+雷还有，你出事那天我就应该陪着你。
+雷这样或许死的就不会是你。
+雷或许你都不用死。`],
+ blame:['hideRecords','both',`*原来是这三件事。
+张所以……这么多年，你一直都在想这三件事？
+雷嗯。
+雷有时候会想，要是当初再多做一点什么就好了。
+雷都是我的错。`],
+ palms:['farewell','both',`*到最后雷淞然说出都是我的错的时候，你终于忍无可忍，抬手捂住了他的嘴。
+*止住话音之后，另一只手也跟着攀上来，捧住他和二十几岁那年一样柔软的脸颊。
+张刚刚不是还说不要再怪自己了吗？
+张如果早知道会害你悲伤一辈子，我一定会更珍惜生命一些。
+张对不起，小雷。
+张对不起。
+张是我不敢承认，在枪响的那一瞬间我就后悔了。
+张没有听你的话，让你一直一直难过，都是我不对。
+*82件后悔的事，要从哪里开始说起呢？
+*是之前答应了雷淞然陪他去太平山顶看日出，却到最后都没有实现？
+*还是那一次忘记给他带他爱喝的冻柠茶？
+*又或者是跟雷淞然唯一吵过一次架，却一直都没有和他道歉？
+*没有听他的话再等一等？
+*明明说好在一起一辈子，最后却留低他一人？
+*一时间数不清。
+*一时间真的数不清。
+*可是数不清的这些，在好多年前，子弹贯穿的那个瞬间，却竟如同洪水海啸般，在一时间全数疯狂地砸到了你的身上。
+*你终于想起来了。`],
+ held:['heldQuiet','both',`*你抱住他的时候好用力，仿佛很多很多很多年前，也曾这样用力地抱住他。
+雷……张呈。
+张嗯？
+雷我不是想听你道歉的。
+雷你从来都不必同我道歉。
+*雷淞然也抬手抱住了你，很久都没有松开。
+*82次后悔，82种琐碎，算不清说不尽，都只需要一瞬间就会铺天盖地。
+*后悔3次，却用一生都无法走脱。`],
+ afterHug:['sunrisePause','both',`*松开他以后，才发现自己的手指还攥得紧紧的。
+*手背忽然覆上熟悉的触感。
+*低眼望去，原是雷淞然安安静静，一根一根掰开了你紧握的手指。
+雷这儿是天堂，张呈，我们已经不在九龙分局了。
+雷那些事情，再坏都已经过去了。
+*你低头看着他握住你的手。
+*那些事情……已经过去了吗？
+*四五十年过去，你对自己离开以后的人间，几乎一无所知。
+张小雷。
+张咱们当年查的那些事儿，还有那封举报信，后来怎么样了？
+雷查清楚了。
+雷刘思维落马了，师父也被抓了。
+张……真的啊？
+雷真的。
+雷你没能做完的事情，后来我都有接替你完成。
+雷九龙分局里的蛀虫，我都替你一个一个揪了出来。
+*你看着他，忽然不知道应该说些什么。
+张那就好。
+张那就好啊。
+*原来你没能亲眼见到的那个明天，终究还是来了。
+张可惜没能跟你一起看看。
+雷是啊。
+雷要是你也在就好了。`],
+ sunrise:['warm','both',`雷不过，太平山顶的日出，我带着你的一份一起去看了。
+雷剩下的这一生，你留给我的一切都陪着我一起走过来了。
+雷我从来没有想过还有天堂，这辈子还可以跟你相见。
+雷现在的一切对我来说都已经很满足了。
+雷我们真的没有必要，再被困在以前的噩梦里了。
+*你又想起刚才第一次见到他时，那满头的白发。
+张雷淞然。
+张你能活这么久，我真的特别高兴。
+张我在这儿等你，又不是等你来跟我道歉的。
+张我就是想再见你一面。
+*雷淞然握紧了你的手。
+张那你也别再怪自己了，好不好？`],
+ promise:['angelEnd','both',`雷好。
+雷你也一样。
+*你们相视许久。
+*可惜都不会再落泪。
+*还好都不会再落泪。`],
+ angelEnd:['returnDocs','both',`天你看，这不是说开了？
+*你这才想起来，旁边还站着一个天使。
+*象征时间的沙漏在他手里翻来覆去地把玩。
+*这一次，他的笑容里似乎终于多了几分真心。
+天现在知道为什么要你们自己承认分数了吧？
+天人啊，是不能带着遗憾进轮回的。
+天遗憾是诅咒，不可带进来生，只有解了遗憾，下辈子才会健康顺遂平安。
+天我这是在帮你们啊。
+张所以你才一直没让我转世？
+*天使抬手指了指你。
+天不然呢？
+天你小子在天堂滞留这么多年，你以为你每次玩我的沙漏、看别人的分数，我都不知道？
+天那是因为你执念遗憾未消。
+天扮得再豁达再乐观也没有用，皮相都是幻相，你们灵魂里的那些东西，骗不过我们天使的。
+天像你这样的笨蛋，就算转世成动物也会痛苦千百次，有什么必要？
+*你指指自己。
+张啊？要痛苦很多次吗？
+天对，河北保定的驴，越南的黑猪，你随便选哪个咱俩都可以天天打招呼。
+天我又没有工资，天天接待同一批人也是很烦的。
+张嘿嘿。
+张天使，你果然是个大好人。
+天少来。
+*原来你一直以为，是自己不愿意离开天堂。
+*却没想到，天使也在等你，等你终于愿意面对自己的那82次后悔。
+*天使拍拍手掌，将两张成绩单放回你们面前。
+天好了，想明白了就赶紧确认，滚去轮回吧，别在天使面前谈恋爱了。
+张诶，等等。
+张我那八十二件事，不用一件一件说出来吗？
+天自己心里明白就好了，我还得坐这儿听你数八十二遍啊？
+天我又不是让你们把那些事忘了。
+天别再拿那些事情折磨自己就行了。
+*原来，原来一切都是这么简单。
+*天使一面说着，一面从不知哪里翻出鲜红印泥一份，放在你们面前。`],
+ confirmWords:['confirm','both',`*你看了那张成绩单很久。
+*82分。
+*原来承认它们，也没有想象中那么难。`],
+ handIn:['stampLei','both',`*你把成绩单递回给天使。
+*雷淞然也在自己的成绩单上印下了指纹。`],
+ processed:['door','both',`天行了，手续办完了。
+天从那里的天井跳下去，你们就可以转世了。
+*你笑着回头，看了一眼自己坐了四五十年的地方。
+*从今往后，大概再也不用坐在那里，听着一遍又一遍的电梯铃声，等一个不知道什么时候才会来的人了。
+张天使，我走了啊。
+天走吧走吧。
+张这回真走了啊。
+天不然呢？还想在我这儿坐几十年？
+张那倒不用了。`],
+ door:['hand','both',`*你们双双站在天井边侧，往下低头望去，脚底是翻翻卷卷的云绦，蔚蔚明明的蓝天。
+*在天堂上望不见人间悲欢喜乐。
+*千万种爱欲愁绪，酸甜苦辣，都只有亲身体验，方可感悟其中深意，得其圆满。
+*站在天井旁沿，你看着脚下白云，没头没尾地开口。
+张雷淞然，下辈子你想当什么样的人？
+雷反正不当警察了。
+张哎！一点也不从一而终吗！
+雷当一辈子还嫌不够啊？我下辈子要当个演员，就演这辈子的事。
+张会不会有点太地狱了！！！
+雷说什么呢，我们这不是在天堂吗？
+*雷淞然也很有把你搞到无语的天分。
+*你无奈斜觑他一眼。
+张那行吧，那我也要做个演员，还得我来演我自己。
+雷行啊。
+张不对，那咱俩的肠粉店怎么办？
+雷你还惦记着呢？
+张以前不是说好了，以后不做警察了，就回湛江开个肠粉店吗？
+雷那等不演戏了再开呗。
+雷不过，你会做肠粉啊？
+张那不是还有你吗？
+雷合着下辈子我还得伺候你。
+张我负责收钱呗。
+*雷淞然笑了。
+*你也便跟着笑。
+*真奇怪，明明两个人都已经死了，居然还能这样兴致勃勃地商量着以后的日子。
+*这一次，好像真的又有来日方长了。
+雷走吧，张呈。
+*雷淞然朝你伸出了手。`],
+ falling:['clouds','both',`*往前再一步，就是人间。`],
+ overClouds:['feathers','empty',`张诶，雷淞然。
+雷干嘛？
+张为什么第二次从电梯里出来穿得那么帅？
+张是因为见到我吗？
+雷你还是少自恋为妙。
+*话是这样说，眼睛却没有舍得离开。
+*你咧开嘴同他傻笑，很乐观地自以为是了。
+*雷sir多怕麻烦一个人呀，回到电梯更换造型却是在看到你之后，怎么不能是因为你？
+*反手握住雷淞然的手掌，同他十指相扣。
+张这次再也不要分开。
+*雷淞然握紧了你的手。`],
+ feathers:['fadeSky','empty',`*轻轻柔柔，剥离了皮相幻象的警服，托着两个干干净净的灵魂缓缓落下。
+*都结束了。
+*不要分开，一辈子不要分开。
+*其实谁也不会知道跳下去要面对什么。
+*可身旁是阔别数十载、逆旅来归的爱人。
+*所以即使坠落，也都可以坦然。`],
+}
+choices.forEach(([next,cast,list],j)=>list.forEach((branch,i)=>story['branch'+j+i]=[next,cast,'张'+branch]))
+for(const entry of Object.values(story))entry[2]=entry[2].split('\n')
+
+</script><script>
+// 两张原始 1280×1280 JPG 共用一个显示窗口，不处理原图或重新编码。
+// 以对白节点选表情，避免翻历史、读档或重绘时无意中换脸。
+const angelPortrait=(()=>{
+ const closed={
+  welcome:[5],call:[2],rule:[0],deskTalk:[0],returned:[0,11,14],laugh:[2],year1:[3],
+  windowTalk:[0],soupTalk:[7,10,14],guessLead:[7,13],bad:[2],noLove:[1],goodCop:[5],
+  sand:[2],standUp:[12],angelEnd:[0,7,17,28],processed:[1,5],
+  branch00:[1],branch02:[1],branch22:[1],branch40:[1],branch60:[1],branch61:[1],branch62:[3]
+ }
+ const frame=(id,index)=>closed[id]?.includes(index)?'angel-closed':'angel-open'
+ // 留出细白边，不裁掉发梢、羽饰和衣领。坐标仅用于运行时裁切。
+ const edge=[
+  [144,1047],[150,1005],[187,822],[209,790],[213,741],[237,712],[290,681],[370,644],
+  [435,620],[468,612],[512,567],[531,554],[530,540],[515,508],[490,500],[470,477],
+  [460,447],[459,402],[448,382],[440,354],[430,347],[430,322],[423,318],[441,279],
+  [416,263],[421,241],[439,240],[430,226],[444,225],[443,204],[454,186],[469,196],
+  [490,208],[522,194],[551,191],[567,195],[582,175],[606,158],[634,151],[660,155],
+  [669,164],[698,167],[744,185],[777,177],[797,196],[782,215],[789,222],[788,235],
+  [822,256],[814,279],[837,296],[817,309],[795,314],[803,346],[790,360],[783,391],
+  [775,400],[780,418],[769,469],[755,487],[744,524],[724,558],[740,578],[769,610],
+  [814,628],[915,678],[987,716],[1010,744],[1034,855],[1045,936],[1041,991],
+  [1050,1005],[1053,1118],[966,1137],[813,1148],[663,1178],[337,1174],[167,1140],[166,1102]
+ ]
+ const clip='polygon('+edge.map(([x,y])=>x/12.8+'% '+y/12.8+'%').join(',')+')'
+ return {frame,edge,clip}
+})()
+
+</script><script>
+// 坐标与原画像素一一对应。使用浏览器裁切外圈白纸，脸、服装和画笔痕迹均保留。
+const officerArt={
+ zhang:{w:1529,h:2048,cx:724,top:119,view:1180,
+  path:`M248 1430 Q240 1386 292 1250 Q304 1215 292 1161 Q284 1127 368 877
+  Q396 805 451 791 L551 730 Q570 721 619 727 Q640 714 644 692 L649 665
+  L654 651 Q608 621 582 555 Q548 528 548 476 L551 463
+  Q508 447 503 412 Q474 370 503 332 L521 304 L500 319 L488 306
+  Q537 224 595 226 C609 149 683 136 760 163 Q808 166 847 199
+  Q887 201 917 186 L903 216 Q929 220 942 242 L952 250
+  Q949 268 920 279 Q973 326 951 344 L944 348 L936 410
+  Q945 434 925 452 Q938 510 906 536 L901 568 Q903 581 923 598
+  Q923 612 899 616 L922 623 L932 666 L950 686 L974 692 L1013 716
+  Q1152 732 1185 768 Q1248 781 1250 819 Q1323 961 1366 1114 L1361 1139
+  Q1382 1161 1409 1347 L1383 1398 L1347 1413 L1332 1450 L1280 1516
+  L1246 1606 L1224 1600 L1119 1762 L759 1810 L449 1777 L461 1727
+  L422 1664 L401 1659 L360 1591 L363 1532 L325 1527 Q309 1468 248 1430 Z`},
+ elder:{w:1529,h:2048,cx:747,top:181,view:1130,
+  path:`M130 1444 Q126 1418 164 1349 Q126 1250 150 1220 Q221 1082 299 859
+  Q326 793 391 774 Q496 755 550 727 L581 725 L622 683 L636 651
+  L615 606 Q570 600 553 542 Q545 520 560 482 L537 470
+  Q527 455 541 414 L538 372 Q555 288 630 251 Q691 216 714 246
+  Q734 225 766 223 Q800 203 845 229 Q887 248 907 300
+  Q944 334 946 373 Q972 452 930 465 L916 489 Q936 552 875 604
+  L846 662 L868 696 L899 725 L929 726 L991 768 Q1114 788 1132 828
+  Q1187 840 1266 1150 L1243 1221 Q1279 1244 1269 1276 L1275 1296
+  L1261 1321 Q1285 1354 1251 1387 Q1284 1437 1247 1466
+  L1225 1486 L1163 1623 L1120 1628 L1063 1680 L1081 1755 L870 1785
+  L342 1770 L375 1688 L329 1638 L285 1638 L267 1571 L211 1523
+  L206 1501 Q137 1483 130 1444 Z`}
+}
+// 两个年龄的雷淞然共用同一构图，保持两次到达时的站位和画幅一致。
+officerArt.lei={...officerArt.elder}
+const masks=Object.entries(officerArt).map(([key,{w,h,path}])=>
+ '<clipPath id="paper-'+key+'" clipPathUnits="objectBoundingBox"><path transform="scale('+(1/w)+' '+(1/h)+')" d="'+path+'"/></clipPath>').join('')
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs>'+masks+'</defs></svg>')
+function officerMarkup(key,src,label){
+ const {w,cx,top,view}=officerArt[key]
+ const ratio=1.2,span=view*ratio // 横向多留袖口，头部可见高度和中心不变
+ const pos='width:'+w/span*100+'%;left:'+(50-100*cx/span)+'%;top:'+(-100*top/view)+'%;'
+ const stains=key==='zhang'&&typeof arrivalInk==='function'?arrivalInk(pos):''
+ return '<span class="portrait officer" style="aspect-ratio:'+ratio+'" data-art="'+key+'"><img alt="'+label+'" style="'+pos+'clip-path:url(#paper-'+key+')" src="'+src+'">'+stains+blinkLayer(key,pos)+'</span>'
+}
+
+</script>
+<script>
+// 两首配乐使用独立通道。停留在同一段内时保留播放位置，结尾只播放一次。
+const sound=(()=>{
+ let ac,main,music,effects,mode='',subdued=false,beat=0,loop,noise,fade;
+ // 动作音效沿用玩家保存的滑块位置。
+ const fxBoost=10**(5/20)
+ const fxLevel=()=>fxBoost*cfg.fx/100
+ function connectOutput(){
+  // 先为重叠的声源留出余量，再只对超过 0.86 的峰值做平滑限幅。
+  const headroom=ac.createGain(),guard=ac.createWaveShaper()
+  headroom.gain.value=.25
+  guard.curve=Float32Array.from({length:8193},(_,i)=>{
+   const x=(i-4096)/1024,a=Math.abs(x)
+   return a<=.86?x:Math.sign(x)*(.86+.12*Math.tanh((a-.86)/.12))
+  })
+  main.connect(headroom).connect(guard).connect(ac.destination)
+ }
+ const tracks=['early','ending'].map(id=>({id,el:document.getElementById(id),gain:null,stop:0,blocked:false})).filter(t=>t.el)
+ function play(track){
+  track.blocked=false
+  track.el.play()?.catch(err=>{if(err.name==='NotAllowedError')track.blocked=true})
+ }
+ // 源码通过本地文件直接打开时，不走音频总线，也沿用原播放位置渐变。
+ function glide(t,target){
+  clearInterval(t.ramp)
+  const start=t.el.volume,begin=performance.now()
+  if(t.el.paused||!start||(!target&&!guessUnderscore())||Math.abs(target-start)<.001){t.el.volume=target;return}
+  t.ramp=setInterval(()=>{
+   const u=Math.min(1,(performance.now()-begin)/1500)
+   t.el.volume=start+(target-start)*u*(2-u)
+   if(u===1)clearInterval(t.ramp)
+  },40)
+ }
+ function mix(){
+  for(const t of tracks){
+   const on=mode===t.id,level=on?cfg.music/100*(t.id==='early'?(subdued?.20:.66):.85):0
+   if(t.gain){
+    const v=t.gain.gain
+    v.cancelScheduledValues(ac.currentTime)
+    v.setTargetAtTime(level,ac.currentTime,on?(subdued?.52:.32):(t.id==='early'&&guessUnderscore()?.42:.18))
+   }else{
+    t.el.muted=cfg.mute||document.hidden
+    glide(t,.78*level)
+   }
+  }
+ }
+ function transition(){
+  for(const t of tracks){
+   clearTimeout(t.stop)
+   if(mode===t.id)play(t)
+   else if(!t.el.paused||t.el.ended){
+    const handoff=t.id==='early'&&guessUnderscore()
+    t.stop=setTimeout(()=>{if(mode!==t.id){t.el.pause();if(t.id==='ending'||home)t.el.currentTime=0}},handoff?1850:850)
+   }else if(home&&t.el.readyState)t.el.currentTime=0
+  }
+ }
+ function wake(){
+  try{
+   if(!ac){
+    ac=new (window.AudioContext||window.webkitAudioContext)()
+    main=ac.createGain();connectOutput()
+    music=ac.createGain();effects=ac.createGain();music.connect(main);effects.connect(main)
+    effects.gain.value=fxLevel()
+    noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate)
+    const data=noise.getChannelData(0);for(let n=0;n<data.length;n++)data[n]=Math.random()*2-1
+    for(const t of tracks){
+     // 双击源码时独立文件使用浏览器音量。单文件、站点使用混音总线。
+     if(location.protocol!=='file:'||typeof portraitURLs!=='undefined'){
+      t.gain=ac.createGain();t.gain.gain.value=0
+      ac.createMediaElementSource(t.el).connect(t.gain).connect(main)
+     }
+    }
+    adjust();tick()
+   }
+   if(ac.state==='suspended')ac.resume().catch(()=>{})
+   for(const t of tracks)if(t.blocked&&mode===t.id)play(t)
+  }catch{}
+ }
+ function adjust(){
+  mix();if(!ac)return
+  let t=ac.currentTime
+  main.gain.setTargetAtTime((cfg.mute||document.hidden)?0:.78,t,.02)
+  effects.gain.setTargetAtTime(fxLevel(),t,.015)
+  music.gain.cancelScheduledValues(t)
+  music.gain.setTargetAtTime(mode==='piano'?cfg.music/100:0,t,mode==='piano'?.23:mode==='cinema'?.55:.13)
+ }
+ // 只在这轮猜测延长钢琴余音。保持后续原节拍，不重启琴句。
+ const guessScenes=new Set(['sad','catchBreath','lastSight','near','close','stillness','interruptGuess','drop2','hateLead','guess3','hate','kindness','goodCop','drop3'])
+ const guessUnderscore=()=>mode==='piano'&&!home&&guessScenes.has(s.at)
+ function tone(f,len,vol,at=0,type='sine',end=0,bus=effects,sustain=false){
+  if(!ac)return
+  let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+  o.type=type;o.frequency.setValueAtTime(f,t);if(end)o.frequency.exponentialRampToValueAtTime(end,t+len)
+  g.gain.setValueAtTime(.00001,t)
+  g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.014,len/6))
+  if(sustain){
+   g.gain.exponentialRampToValueAtTime(vol*.48,t+.52)
+   g.gain.exponentialRampToValueAtTime(vol*.09,t+len*.86)
+  }
+  g.gain.exponentialRampToValueAtTime(.00001,t+len)
+  o.connect(g);g.connect(bus);o.start(t);o.stop(t+len+.02)
+ }
+ function rustle(t,len,hz,v){
+  let n=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter(),a=ac.currentTime+t;
+  n.buffer=noise;n.loop=true;f.type='bandpass';f.frequency.value=hz;g.gain.setValueAtTime(0,a)
+  g.gain.linearRampToValueAtTime(v,a+len*.29);g.gain.linearRampToValueAtTime(0,a+len)
+  n.connect(f);f.connect(g);g.connect(effects);n.start(a);n.stop(a+len)
+ }
+ // 牵手后只触发一次。两层过滤风声先掠过再沉下去，末尾留给片尾曲。
+ function fallingAir(){
+  const t=ac.currentTime
+  for(const [delay,low,crest,tail,volume,duration] of [[0,590,1880,245,.198,2.04],[.055,280,590,106,.445,2.86]]){
+   const n=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter(),a=t+delay
+   n.buffer=noise;n.loop=true;f.type='bandpass';f.Q.value=.68
+   f.frequency.setValueAtTime(low,a)
+   f.frequency.exponentialRampToValueAtTime(crest,a+.29)
+   f.frequency.exponentialRampToValueAtTime(tail,a+duration)
+   g.gain.setValueAtTime(0,a)
+   g.gain.linearRampToValueAtTime(volume*.56,a+.1)
+   g.gain.linearRampToValueAtTime(volume,a+.34)
+   g.gain.exponentialRampToValueAtTime(volume*.28,a+duration*.6)
+   g.gain.exponentialRampToValueAtTime(.00001,a+duration)
+   n.connect(f);f.connect(g);g.connect(effects);n.start(a);n.stop(a+duration+.01)
+  }
+ }
+ function fx(k){
+  if(!ac||cfg.mute)return
+  switch(k){
+   case 'ding':tone(988,1.9,.23);tone(1976,.87,.04);tone(784,2.2,.21,.32);break
+   case 'call':tone(660,.59,.13);tone(880,.62,.14,.22);tone(1108,.6,.1,.44);break
+   case 'liftRide':
+    rustle(0,4.9,136,.129);rustle(.35,4.6,365,.036)
+    tone(75,4.75,.044,.10,'sine',147);tone(157,4.10,.012,.45,'sine',246)
+    break
+   case 'sandFlip':
+    tone(186,.25,.049,0,'sine',118);tone(896,.22,.013,.43)
+    rustle(.28,.54,2340,.028);rustle(.47,.85,3970,.016)
+    tone(225,.18,.061,.86,'sine',99);rustle(.83,.19,543,.064)
+    break
+   case 'drive':rustle(0,1.7,180,.12);tone(57,1.6,.11,0,'sine',134);break
+   case 'door':rustle(0,1.15,540,.11);tone(148,1,.055,0,'sine',78);tone(89,.3,.13,.82);break
+   case 'paper':rustle(0,.2,2700,.066);rustle(.1,.24,1280,.062);break
+   case 'file':rustle(0,.5,770,.12);rustle(.19,.4,3150,.07);tone(110,.23,.08,.38);break
+   case 'stamp':tone(129,.36,.43,0,'sine',43);rustle(0,.15,430,.34);rustle(.14,.06,2810,.07);break
+   case 'print':for(let i=0;i<15;i++){rustle(.084*i,.05,1700,.072);tone(304,.068,.025,.084*i,'triangle',256)}rustle(1.35,.32,800,.1);break
+   case 'fall':fallingAir();break
+   case 'oops':tone(247,.21,.11,0,'triangle',223);tone(185,.23,.09,.12,'triangle');break
+   case 'three':tone(440,.22,.12,0,'triangle',660);tone(349,.4,.13,.13,'triangle',121);tone(98,.42,.12,.37);break
+   case 'stop':tone(494,2.2,.078);break
+   case 'air':rustle(0,5,420,.075);tone(523,4,.04,.6);tone(784,4,.028,1.1);break
+   case 'bell':for(const [f,a] of [[1260,.16],[2525,.054],[3382,.036],[1255,.04]])tone(f,2.3,a);rustle(0,.047,2100,.084);break
+   case 'phone':for(let k=0;k<2;k++)for(let j=0;j<6;j++){let dt=k*.67+.063*j;tone(851+160*(j%2),.25,.057,dt,'triangle');tone(1640,.18,.046,dt)}break
+   case 'buzz':for(let i=0;i<3;i++)tone(404,.19,.05,.135*i,'triangle');break
+   case 'page':rustle(0,.46,1830,.14);rustle(.24,.23,660,.08);tone(490,.47,.06,.36);break
+   case 'clock':for(let j=0;j<3;j++)tone(630-80*(j%2),.11,.07,j*.4,'triangle');break
+   case 'step':rustle(0,.24,216,.06);rustle(.32,.21,205,.083);break
+   case 'pencil':for(let i=0;i<5;i++)rustle(i*.115,.088,1900+i*310,.06);break
+   case 'light':rustle(0,.31,1740,.027);break
+   case 'tap':tone(710,.045,.017,0,'sine',476);break
+   case 'click':tone(548,.07,.046,0,'sine',305);break
+  }
+ }
+ function key(n,delay,d,v){
+  if(n==null)return
+  const f=440*Math.pow(2,(n-69)/12),sustain=guessUnderscore()
+  tone(f,sustain?d*1.6:d,sustain?v*1.5:v,delay,'sine',0,music,sustain)
+  tone(f*2,d*.6,v*.15,delay,'sine',0,music)
+  tone(f*3,d*.24,v*.05,delay,'sine',0,music)
+ }
+ const phrases={
+ piano:[72,,,,67,,,64,,,,69,,,,,65,,,,64,,,60,,,,,,,]
+ }
+ function tick(){
+  clearTimeout(loop);const tune=phrases[mode],soft=mode==='piano',j=beat%32
+  if(tune&&!document.hidden&&!cfg.mute){
+   let root=(soft?[45,41,48,43]:[48,45,41,43])[Math.floor(j/8)]
+   if(j%8===0){key(root,0,soft?3.9:1.4,.085);key(root+7,.06,2,.035)}
+   if(!soft&&j%4===2){key(root+16,0,.76,.034);key(root+19,.045,.9,.03)}
+   key(tune[j],j%2?.048:0,soft?3.7:1.36,soft?.054:.078);beat++
+  }
+  loop=setTimeout(tick,soft?610:mode==='warm'?390:312)
+ }
+ function set(name,soft=false){
+  const changed=subdued!==soft
+  subdued=soft
+  if(name===mode){if(changed)mix();return}
+  mode=name;beat=0
+  if(ac){adjust();transition();tick()}
+ }
+ document.addEventListener('visibilitychange',()=>{
+   adjust()
+   for(const t of tracks)if(t.id===mode&&!t.el.ended){
+    if(document.hidden)t.el.pause()
+    else play(t)
+   }
+ })
+ function prepare(id){
+  const track=tracks.find(t=>t.id===id)
+  if(!track||track.el.preload==='auto'||cfg.mute||!cfg.music)return
+  track.el.preload='auto'
+  if(id==='early'&&mode!==id){
+   track.el.muted=true
+   track.el.play()?.then(()=>{if(mode!==id)track.el.pause()}).catch(()=>{}).finally(()=>{track.el.muted=false;mix()})
+  }
+ }
+ return {wake,fx,fxLevel,adjust,set,prepare,channels:()=>({ac,main})}
+})()
+
+</script><script>
+const icons={
+ expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+ shrink:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+ menu:'M3 5h18M3 12h18M3 19h18',
+ sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16',
+ mute:'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6',
+ log:'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0zM12 6v14',
+ folder:'M2 6V4h8l2 3h10v13H2zM2 10h20M9 14h6',
+ settings:'M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4M10 17v4',
+ info:'M12 7v.4M10 11h2v6h2M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20',
+ close:'M5 5l14 14M5 19 19 5',back:'M14 5l-7 7 7 7',arrow:'M4 12h16m-6-6 6 6-6 6',
+ clock:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6v6l4 2',
+ page:'M5 2h10l4 4v16H5zM15 2v5h4M8 11h8M8 15h6',
+ calendar:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2',
+ mail:'M2 5h20v14H2zM2 5l10 8L22 5M2 19l7-8m13 8-7-8',
+ lift:'M4 21V7h16v14H4M12 7v14M7 4l2-2 2 2m2-2 2 2 2-2',
+ photo:'M3 3h18v18H3zM3 17l6-7 5 6 3-3 4 5M15 6a1.7 1.7 0 1 0 .1 0',
+ sand:'M5 2h14M5 22h14M7 2q-1 7 5 10-6 4-5 10m10 0q1-6-5-10 6-3 5-10M8 7h8m-7 12 3-3 3 3',
+ check:'M4 12l5 5L20 6',lamp:'M3 11h18L18 4H6zM12 11v9m-5 0h10M16 11v5'
+};
+const icon=k=>`<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+function asset(name){
+ const path=name==='hall'?'media/hall-pixel.png':(name.startsWith('angel-')||officerArt[name.replace(/-closed$/,'')])?'media/'+name+'.jpg':'assets/'+name+'.webp'
+ return typeof portraitURLs==='undefined'?path:portraitURLs[path]
+}
+// 读档和正常游玩走同一条预取路径。只保留已请求的图，失败时允许重试。
+const cachedArt=new Map()
+function warmArt(...names){
+ for(const name of names.flatMap(k=>k==='angel'?['angel-open','angel-closed']:officerArt[k]?[k,k+'-closed']:k)){
+  if(cachedArt.has(name))continue
+  const img=new Image()
+  cachedArt.set(name,img)
+  img.decoding='async'
+  img.onerror=()=>cachedArt.delete(name)
+  img.src=asset(name)
+  if(img.decode)img.decode().catch(()=>{})
+ }
+}
+const speakerArt={张:'zhang',天:'angel',雷:'lei'}
+const altText={zhang:'张呈',lei:'雷淞然',angel:'天使',elder:'白发老人'}
+function actorMarkup(name){
+ if(name==='togetherNow')return actorMarkup('zhang')+actorMarkup('lei')
+ if(name==='angel-open'||name==='angel-closed'){
+  return '<span class="portrait" data-expression="'+name+'"><img class="angelFrame" src="'+asset(name)+'" style="clip-path:'+angelPortrait.clip+'" alt="天使">'+(name==='angel-open'?blinkLayer('angel'):'')+'</span>'
+ }
+ return name?officerMarkup(name,asset(name),altText[name]):''
+}
+
+// 闭眼层与睁眼原图共享坐标，只在眼睛周围显示。保留原图、不重采样素材。
+const eyeWindows={
+ zhang:[591,427,814,495],lei:[645,482,855,524],elder:[645,482,855,524],angel:[548,401,737,442]
+}
+function blinkLayer(key,pos=''){
+ const [l,t,r,b]=eyeWindows[key],{w,h}=officerArt[key]||{w:1280,h:1280}
+ const crop='inset('+[100*t/h,100-100*r/w,100-100*b/h,100*l/w].join('% ')+'%)'
+ return '<img class="blinkFrame" alt="" aria-hidden="true" data-eye="'+key+'" style="'+pos+'clip-path:'+crop+'" src="'+asset(key+'-closed')+'">'
+}
+
+// 每组立绘只用一个时钟。换人、切后台立即撤掉旧帧；同人连续说话不重启。
+const syncBlinks=(()=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const between=(min,max)=>min+Math.random()*(max-min)
+ let clock,closed
+ function open(){
+  closed?.classList.remove('shut')
+  closed=null
+ }
+ function sync(){
+  clearTimeout(clock)
+  open()
+  if(document.hidden||(cfg.reduce??motion.matches))return
+  const layers=document.querySelectorAll('#actors .blinkFrame')
+  if(!layers.length)return
+  let turn=layers.length===2&&Math.random()<.5?1:0
+  function blink(){
+   if(document.hidden||(cfg.reduce??motion.matches))return
+   const layer=layers[turn]
+   if(home||modal||$('game').inert||!layer.complete||!layer.naturalWidth){
+    clock=setTimeout(blink,650)
+    return
+   }
+   closed=layer
+   closed.classList.add('shut')
+   turn=(turn+1)%layers.length
+   clock=setTimeout(()=>{
+    open()
+    clock=setTimeout(blink,layers.length>1?between(850,2200):between(2700,5300))
+   },layer.dataset.eye==='elder'?between(165,205):between(120,160))
+  }
+  clock=setTimeout(blink,layers.length>1?between(450,650):between(780,1190))
+ }
+ document.addEventListener('visibilitychange',sync)
+ motion.addEventListener?.('change',sync)
+ return sync
+})()
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id),toHTML=(id,h)=>$(id).innerHTML=h
+const mem={},prefix='life.survey.2.'
+let localOK=true
+function read(k,fb=null){try{return JSON.parse(localStorage.getItem(prefix+k))??fb}catch{localOK=false;return mem[k]??fb}}
+function save(k,v){mem[k]=JSON.parse(JSON.stringify(v));try{localStorage.setItem(prefix+k,JSON.stringify(v))}catch{localOK=false}}
+const cfg=read('options',{music:45,fx:74,mute:false,speed:58})
+let s,home=true,modal='',timer,typist,lineText='',shownCast='?'
+const fx=k=>sound.fx(k),num=n=>String(n).padStart(2,'0')
+const btn=(a,t,c='',off=false,more='')=>`<button class="${c}" data-a="${a}" ${off?'disabled':''} ${more}>${t}</button>`
+const prop=i=>`<i class="prop p${i}" aria-hidden="true"></i>`
+const card=(title,body,kind='',tag='人生交换处')=>`<section class="paper ${kind}"><div class="inset"><div class="tag">${tag}</div><h2>${title}</h2>${body}</div></section>`
+const buttonRow=(...items)=>'<div class="actions">'+items.join('')+'</div>'
+const primary=(a,t)=>btn(a,t,'primary')
+const grid=(rows,id,cl='')=>'<div class="grid '+cl+'">'+rows.map((x,i)=>btn(id+':'+i,x)).join('')+'</div>'
+function fresh(){return {edition:3,at:'intro',i:0,ch:0,page:0,log:[]}}
+function flush(){if(!home&&s)save('run',s)}
+function start(){closePanel(false);s=fresh();home=false;go('intro')}
+function resume(){
+ const data=read('run');if(!data)return
+ closePanel(false);home=false;s=data
+ if(!s.edition){
+  // 新版拆分了开场和结尾，旧进度保留原章，避免把旧的行号直接套在新台词上。
+  const moved={bell:'ride',mine:'myGrade',myGrade:'deskTalk',film0:'film0',film1:'film0',film2:'film0',film3:'film0'}
+  if(moved[s.at])s.at=moved[s.at]
+  if(s.at==='farewell')s.filmTime=0
+  if(s.at==='door'||s.at==='hand'||s.at==='falling'||s.at==='clouds'||s.at==='overClouds')s.at='door'
+  s.i=0;s.edition=3
+  if(chapterStart.includes(s.at))s.ch=chapterStart.indexOf(s.at)
+ }
+ // 已在旧版重逢段存档的玩家，按原句衔接。新剧情中的停顿和翻页可正常续播。
+ if(s.at==='quiet'){s.at='arrive';s.ch=3;s.i=0}
+ if(s.at==='year3'&&s.log.at(-1)===story.waitingYears[2][0]){
+  s.log.pop();s.i=0;s.log.push(story.year3[2][0])
+ }
+ if(s.at==='year3'&&s.log.at(-1)?.startsWith('*天使桌上有个沙漏'))s.log[s.log.length-1]=story.year3[2][2]
+ if(s.at==='scold'&&s.i>=story.scold[2].length){s.at='waitingYears';s.i=0}
+ if(s.at==='old'&&!story.old[2].includes(s.log.at(-1))){
+  if(story.knownElder[2].includes(s.log.at(-1)))s.at='knownElder'
+  else{s.at='stranger';s.i=0;s.log.push(story.stranger[2][0])}
+ }
+ if(s.at==='sandEnd'){s.at='door';s.i=0}
+ if(s.at==='known'){s.at='answer';s.i=0}
+ s.log=s.log.map(v=>v.startsWith('*为了调查警局内部')?story.intro[2][2]:v)
+ // 旧存档以台词匹配当前位置，去掉本版已删去的旁白。
+ if(/^(burst|float\d+|wave|disperse)$/.test(s.at)){s.at='farewell';s.i=0}
+ if(!story[s.at]&&!cues[s.at]&&!actions[s.at]&&!/^(ask[0-7]|guess[0-3]|wait[0-3]|desk|take|mine|donkey|donkeySheet|deck|refile|pick|confirm|sandToy|sandStand|farewell|end)$/.test(s.at)){
+  s.at=chapterStart[s.ch]||'intro';s.i=0
+ }
+ const lines=story[s.at]?.[2],last=s.log.at(-1)
+ // 仅当旧档正好停在被改写或删掉的句子上时，校准当前句和历史末条。
+ // 等候段末两句已合并，评分段原第 6 句已删，原第 16 句前移。
+ if(lines&&last&&!lines.includes(last)){
+  const revised={intro:[4],branch10:[0],returned:[15],year1:[2],waitingYears:[1,2,3],hearLift:[1],stranger:[1],knownElder:[7,8],watchDoor:[1],guessLead:[17,18,19],sad:[5,15],hateLead:[0]}
+  if(revised[s.at]?.includes(s.i)){
+   if((s.at==='waitingYears'&&s.i===3)||(s.at==='sad'&&s.i===15))s.i--
+   s.log[s.log.length-1]=lines[s.i]
+  }
+ }
+ if(lines){const index=lines.indexOf(last);s.i=lines[s.i]===last?s.i:index>=0?index:Math.min(s.i,lines.length-1)}
+ if(s.at==='deck')s.i=Math.min(s.i,Math.max(0,papers[s.page][3].length-1))
+ const keep=new Set(Object.values(story).flatMap(v=>v[2]).concat(ending.map(v=>'*'+v[0]),'*'+regrets[81],farewellLines.map(v=>'*'+v),papers.flatMap(v=>v[3].map(t=>'张'+t))))
+ s.log=s.log.filter(row=>keep.has(row)||row.includes('　'))
+ draw()
+}
+function toHome(){flush();closePanel(false);home=true;draw()}
+function enter(){
+ if(story[s.at])s.log.push(story[s.at][2][s.i])
+
+ if(s.at==='deck'){
+  let f=papers[s.page]
+  if(!s.i){fx('paper');s.log.push('*'+f.slice(0,3).join('　'))}
+  if(f[3][s.i])s.log.push('张'+f[3][s.i])
+ }
+ if(s.at==='donkeySheet'){fx('paper');s.log.push('*'+donkey.join('　'))}
+ if(s.at==='myGrade'&&!s.i){fx('paper');s.log.push('*'+mine.join('　'))}
+ if(/^film\d+$/.test(s.at))s.log.push('*'+ending[Number(s.at.slice(4))][0])
+ draw()
+}
+function go(id){
+ if(id==='farewell')s.filmTime=0
+ let ch=chapterStart.indexOf(id);if(ch>=0)s.ch=ch
+ s.at=id;s.i=0;enter()
+}
+function showLine(){clearInterval(typist);if($('words'))$('words').textContent=lineText}
+function advance(){
+ if(!$('words'))return
+ if($('words').textContent!==lineText){showLine();return}
+ if(s.at==='deck'){turnSheet();return}
+ let d=story[s.at];if(!d)return
+ if(s.i+1<d[2].length){s.i++;enter()}else go(d[0])
+}
+function turnSheet(){
+ if(s.page>=papers.length-1)return
+ if(s.i+1<papers[s.page][3].length){s.i++;enter();return}
+ s.page++;go('deck')
+}
+function music(){
+ if(home)return 'silent'
+ const id=s.at
+ if(id==='farewell')return 'cinema'
+ if(['hug','held','heldQuiet','ride','intro','awake','bell','breath','standTurn','beforeTruth','truth','numbers'].includes(id))return 'silent'
+ if(['falling','clouds','overClouds','feathers','fadeSky','darkBell','end'].includes(id)||id.startsWith('film'))return 'ending'
+ if(s.ch<3)return 'early'
+ if(s.ch===3)return ['reunion','counter','push'].includes(id)?'piano':'early'
+ if(s.ch===4){
+  if(['windowTalk','soup','soupTalk','angelTurn','guessLead','guess0','bad','drop0','guess1','love','ask5','noLove','drop1','tiredGuess','guess2','rating'].includes(id)||id.startsWith('branch5'))return 'early'
+  // 从“人生评分”后的对白到第四次猜测，和随后沙漏段落共用同一段钢琴。
+  return 'piano'
+ }
+ if(s.ch===5)return ['palms','afterHug','sunrisePause','sunrise','warm','promise'].includes(id)?'piano':'silent'
+ return 'piano'
+}
+function backdrops(id){
+ const game=$('game')
+ const ascent=id==='awake'?'city':['bell','welcome','uniform','cleanLook'].includes(id)?'heaven':''
+ const sky=({door:'rim',hand:'rim',falling:'rim',clouds:'fall',overClouds:'fall',feathers:'feathers',fadeSky:'fade'})[id]||''
+ if((id==='ride'||ascent)&&!$('ascent').innerHTML)toHTML('ascent',ascentBackdrop())
+ if(sky&&!$('sky').innerHTML)toHTML('sky',skyBackdrop())
+ game.dataset.ascent=ascent
+ game.dataset.sky=sky
+ game.dataset.uniform=(id==='awake'||id==='welcome'||id==='uniform')?'arrival':'clean'
+}
+function actors(key='',voice=''){
+ const frame=key==='angel'?angelPortrait.frame(s.at,s.i):key
+ if(frame!==shownCast){shownCast=frame;toHTML('actors',actorMarkup(frame));syncBlinks()}
+ $('actors').className=key;$('actors').dataset.voice=voice
+ $('game').dataset.speaker=key
+}
+function hot(a,label,x,y,w,h,kind='target'){
+ $('points').insertAdjacentHTML('beforeend',btn(a,`<span>${label}</span>`,'hot '+kind,false,`aria-label="${label}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"`))
+}
+function titlePage(){
+ const control=(a,t,cl,off=false)=>btn(a,'<span>'+t+'</span>',cl,off,'aria-label="'+t+'"')
+ return '<div class="coverPages"><h1>人生交换处调查录</h1><section class="inkmenu">'+control('start','开始游戏','playNew')+control('continue','继续游戏','playSaved',!read('run'))+control('settings','游戏设置','prefs')+'</section></div>'
+}
+function toolbar(){
+ const hide=!home&&(isAuto()||['cover','hand','truth','hug','intro','end'].includes(s.at))
+ const ib=(a,k,t)=>btn(a,icon(k),'round',false,`title="${t}" aria-label="${t}"`)
+ const screen=gameDisplay.quickButton()
+ const controls=hide?'':home?screen:ib('history','log','对话历史')+ib('mute',cfg.mute?'mute':'sound',cfg.mute?'开启声音':'静音')+screen+ib('pause','menu','菜单')
+ $('bar').hidden=!controls
+ toHTML('bar',controls?'<div class="right">'+controls+'</div>':'')
+}
+function talk(){
+ let id=s.at,row=story[id][2][s.i]
+ return dialogue(row)
+}
+function dialogue(row){
+ const id=s.at,name=who[row[0]]
+ lineText=row.slice(1)
+ const gesture=['close','palms','held'].includes(id)&&s.i===0
+ const elder=id==='stranger'||(id==='old'&&row[0]==='*')
+ actors(id==='overClouds'?'':gesture?'togetherNow':elder?'elder':speakerArt[row[0]]||'',row[0]);$('game').classList.add('dialog')
+ let n=cfg.speed===0?lineText.length:0
+ if(cfg.speed>0)typist=setInterval(()=>{let el=$('words');if(!el||n>=lineText.length){clearInterval(typist);return}el.textContent=lineText.slice(0,++n)},cfg.speed)
+ const words=`<span id="words">${lineText.slice(0,n)}</span><i class="more"></i>`
+ if(id==='intro')return btn('next',words,lineText.includes('\n')?'blackText reportIntro':'blackText')
+ const badge=name?`<span class="person" data-side="${row[0]==='张'?'left':'right'}">${name}</span>`:''
+ return talkProps(id)+btn('next',badge+words,'dialogue '+(!name?'narration ':'')+(lineText.length>54?'longText':''))
+}
+function after(ms,fun){clearTimeout(timer);timer=setTimeout(()=>{if(!modal&&!home)fun()},ms)}
+function timed(next,ms,sfx,html=''){if(sfx)fx(sfx);after(ms,()=>go(next));return html}
+function draw(){
+ clearInterval(typist);clearTimeout(timer)
+ endRoll.stop()
+ const id=home?'menu':s.at
+ if(!home){
+  if(s.ch===0){
+   warmArt('hall','angel','zhang')
+   if(id==='intro')sound.prepare('early')
+  }
+  if(s.ch===1||s.ch===2)warmArt('props','zhang','angel')
+  if(id==='wait2'||id==='wait3'||s.ch===3)warmArt('elder','lei')
+  if(s.ch===4||s.ch===5)warmArt('lei','zhang','angel')
+  if((s.ch===4&&['sad','near','close','hate','sand'].includes(id))||(s.ch===5&& !['held','promise','warm','hug'].includes(id)))cinema.load()
+  if(id==='promise'||s.ch===6||s.ch===7){
+   warmArt('angel','zhang','lei')
+   sound.prepare('ending')
+  }
+ }
+ if(id==='farewell'){cinema.start();return}
+ if(cinema.active)cinema.stop()
+ $('game').className=id;$('game').dataset.scene=id;$('game').dataset.chapter=home?-1:s.ch
+ backdrops(id)
+ $('points').innerHTML='';sound.set(music(),['recognition','old','namePause','knownElder','approach','shout','startle'].includes(id));toolbar()
+ if(!story[id]&&id!=='deck'&&!actions[id]&&!['openLift','recognition','namePause','lift2','startle','cleanLook'].includes(id))actors()
+ if(id==='deck'&&s.page===5)actors()
+ let html=home?titlePage():story[id]?talk():render(id)
+ toHTML('scene',html||'')
+ if(id==='end')endRoll.start()
+ if(!home)flush()
+}
+
+</script><script>
+// 只在序章首次乘梯时绘制。原生像素坐标，斜线、圆弧和光晕共用一套网格。
+// 香港远景、近楼、玻璃框和云海分别成层，换对白不重建，也不重置运动。
+function ascentBackdrop(){
+ const W=512,H=288
+ let seed=9527,g
+ const r=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ const ri=(a,b)=>Math.floor(a+r()*(b-a+1))
+ const pick=a=>a[Math.floor(r()*a.length)]
+ const rect=(x,y,w,h,t)=>{g.fillStyle=t;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+ const line=(x,y,u,v,col,w=1)=>{
+  const steps=Math.max(1,Math.abs(x-u),Math.abs(y-v))
+  for(let k=0;k<=steps;k++)rect(x+(u-x)*k/steps,y+(v-y)*k/steps,w,w,col)
+ }
+ const oval=(x,y,w,h,col)=>{
+  for(let i=-h;i<=h;i++){
+   const d=Math.round(w*Math.sqrt(1-(i/(h+.22))**2))
+   rect(x-d,y+i,2*d+1,1,col)
+  }
+ }
+ const gradient=(y,h,colors)=>{
+  const b=g.createLinearGradient(0,y,0,y+h)
+  colors.forEach(([p,t])=>b.addColorStop(p,t));rect(0,y,W,h,b)
+ }
+ const glow=(x,y,radius,col)=>{
+  const z=g.createRadialGradient(x,y,0,x,y,radius)
+  z.addColorStop(0,col);z.addColorStop(1,col.slice(0,7)+'00')
+  rect(x-radius,y-radius,radius*2,radius*2,z)
+ }
+ const star=(x,y,col,L=2)=>{
+  rect(x,y-L,1,2*L+1,col);rect(x-L,y,2*L+1,1,col);rect(x,y,1,1,'#fffff1')
+ }
+ const layer=(canvas,draw)=>{
+  g=canvas.getContext('2d',{willReadFrequently:true})
+  draw()
+  if(draw!==frame){
+   const img=g.getImageData(0,0,W,H),data=img.data
+   for(let i=0;i<data.length;i+=4){
+    if(!data[i+3])continue
+    const delta=(((i>>2)^(i>>11))&1?4:-4)+r()*6-3
+    for(let j=0;j<3;j++)data[i+j]=Math.round((data[i+j]+delta)/6)*6
+   }
+   g.putImageData(img,0,0)
+  }
+ }
+ const wisp=(x,y,w,h,col,shade)=>{
+  const p=[]
+  for(let i=0;i<14;i++){
+   const dx=ri(-w,w),a=(1-Math.abs(dx)/w)
+   p.push([x+dx,y-ri(0,Math.ceil(h*a*.5)),ri(4,Math.max(5,w/2)),Math.max(1,Math.round((a*.8+.2)*h*r()))])
+  }
+  for(const t of p)oval(...t,col)
+  for(const [X,Y,a,b] of p)oval(X,Y+1,a,Math.max(1,b-1),shade)
+  for(let j=0;j<6;j++)rect(ri(x-w,x+w),y+ri(1,h),ri(5,w),1,col)
+ }
+ function mountain(points,col){
+  for(let i=1;i<points.length;i++){
+   const [x,y]=points[i-1],[u,v]=points[i]
+   for(let j=x;j<=u;j++){
+    const top=Math.round(y+(v-y)*(j-x)/(u-x)+Math.sin(j*.43)+Math.cos(j*.22)+r())
+    rect(j,top,1,H-top,col)
+   }
+  }
+ }
+ function dusk(){
+  gradient(0,H,[[0,'#615384'],[.13,'#bf7f9b'],[.21,'#f59280'],[.32,'#ffbf80'],[.47,'#ffe99c'],[1,'#f68166']])
+  glow(269,79,123,'#ffda87b8')
+  for(let j=0;j<27;j++){
+   const x=ri(0,512),y=ri(0,95)
+   if(Math.abs(x-269)>55||y<22)wisp(x,y,ri(12,47),ri(3,13),y<47?'#ffad9090':'#ffde8aa8',y<47?'#a963845a':'#ec6c6f57')
+  }
+  glow(269,77,45,'#fff6a2dc');oval(269,77,18,18,'#ffdd93');oval(269,77,17,17,'#fffbd2')
+  for(let i=0;i<18;i++)rect(ri(208,301),ri(80,104),ri(6,35),1,'#ffd18ca6')
+  for(const [x,y,k] of [[203,41,2],[212,38,3],[220,33,2],[208,32,1],[300,65,1],[304,63,2]]){
+   line(x-k,y-1,x,y+1,'#825369');line(x,y+1,x+k,y-1,'#825369')
+  }
+  mountain([[0,83],[97,99],[120,91],[167,98],[196,107],[213,105],[254,117],[291,106],[317,108],[356,84],[385,78],[421,88],[512,109]],'#e88b7e')
+  mountain([[0,107],[65,103],[104,87],[114,90],[145,71],[162,81],[186,90],[239,115],[269,121],[308,116],[343,102],[369,91],[399,101],[512,102]],'#bf717b')
+  for(let x=141;x<152;x+=3){const y=ri(61,69);line(x,y,x,75,'#bf717b');rect(x,y,1,1,'#fff4ad')}
+  mountain([[0,117],[65,122],[92,106],[125,98],[137,99],[152,94],[188,107],[209,110],[256,126],[322,116],[351,110],[366,112],[399,94],[448,103],[512,111]],'#965e77')
+ }
+ function building(x,y,w,base,pal,lit=false){
+  const [wall,shade,glass,edge]=pal
+  const side=Math.max(2,Math.round(w*.28)),facing=x>269
+  const a=x+(facing?side:0),b=x+(facing?0:w-side)
+  rect(x,y,w,base-y,wall);rect(b,y,side,base-y,shade)
+  rect(facing?x:x+w-1,y,1,base-y,edge)
+  rect(x,y,w,1,edge)
+  const step=w>=20?4:3
+  for(let v=y+3;v<base-1;v+=step){
+   for(let u=a+1;u<a+w-side-1;u+=step-1){
+    const clr=r()<.27?pick(['#ffc679','#ffe6a0',lit?'#69d7d2':'#eb9475']):glass
+    rect(u,v,step-2,step-2,clr)
+   }
+   if(w>10)rect(b+1,v,side-2,step-2,r()>.63?'#ffb376':wall)
+  }
+  if(w>4){
+   rect(x+1,y-ri(1,3),w-3,3,wall)
+   if(r()>.34){let h=ri(3,9);rect(x+2,y-h,1,h,shade);rect(x+2,y-h,1,1,'#ffbaa1')}
+  }
+ }
+ function harbour(){
+  const a=['#965674','#b66d78','#814e69','#f7a374']
+  const b=['#654e70','#a65b71','#453e64','#f89773']
+  const c=['#3d4263','#704a66','#32375b','#df7668']
+  for(let x=0;x<W;){let k=ri(3,10);building(x,ri(110,130),k,141,a);x+=k+ri(0,2)}
+  for(let x=0;x<W;){
+   const k=ri(6,15),mx=Math.abs(x-260)
+   building(x,ri(mx<29?120:mx<50?103:87,133),k,142,r()<.55?a:b);x+=k+ri(0,3)
+  }
+  // 海旁几座轮廓不同的写字楼和塔顶桅杆
+  building(137,85,17,142,b,true)
+  rect(144,79,2,7,'#5d405c');rect(143,77,5,3,'#f99774')
+  building(182,69,16,142,b,true)
+  for(let v=69;v<139;v+=14){
+   line(183,v,197,v+14,'#ffbc7d')
+   line(183,v+14,197,v,'#ffbc7d')
+  }
+  rect(182,62,1,75,'#fab38a');rect(197,58,1,78,'#ffbf8b')
+  line(182,68,197,50,'#613955');rect(197,40,1,30,'#86576e');rect(193,47,1,22,'#86576e')
+  for(let x=183;x<197;x++){const d=x-181;rect(x,69-d,1,d,'#764867')}
+  rect(197,40,1,1,'#ffdea1')
+  building(204,107,23,142,c,true)
+  for(let y=107;y<138;y+=8)rect(203,y,25,2,'#ff956c')
+  building(331,82,21,142,b,true)
+  for(let x=333;x<351;x+=5)rect(x,83,1,55,'#d27471')
+  rect(335,79,13,2,'#ffc993');rect(338,73,7,6,'#6b4669')
+  building(363,63,14,142,b,true)
+  for(let j=0;j<4;j++)rect(364+j,61-2*j,12-j*2,3,'#754666')
+  rect(369,48,1,12,'#724569')
+  for(let x=0;x<W;){const k=ri(5,15);building(x,ri(126,139),k,144,pick([a,b,c]),true);x+=k}
+  rect(0,143,W,2,'#514462')
+  // 海面随天色变化，碎亮点来自太阳、城市的倒影
+  gradient(145,143,[[0,'#9a6680'],[.15,'#b57487'],[.4,'#67688f'],[.7,'#484e7a'],[1,'#343b63']])
+  for(let x=0;x<W;x+=3){
+   rect(x,143,ri(1,4),1,pick(['#ffdf9c','#866681','#ef8472']))
+   if(r()>.52)for(let y=146;y<ri(154,167);y+=2)rect(x+ri(-3,3),y,ri(1,4),1,'#ffb97375')
+  }
+  for(let i=0;i<960;i++)rect(ri(0,W),ri(145,246),ri(2,16),1,pick(['#ffb57d57','#604d755e','#bf8a9f7d','#5490a376']))
+  for(let i=0;i<310;i++){
+   const h=ri(145,236),a=ri(-30,30)+ri(-20,20)
+   rect(269+a,h,ri(1,11),1,Math.abs(a)<16?pick(['#fff5b8','#ffd687','#ffa772']):'#ff9d6ec0')
+  }
+  // 维港帆船
+  for(const [x,y] of [[299,177],[257,154],[225,186]]){
+   const s=x===299
+   const ink='#413757'
+   rect(x-8,y,17,2,ink);rect(x-10,y-1,21,1,ink);rect(x-7,y+3,14,1,'#e69d8a')
+   if(s){
+    for(const [dx,dh,w] of [[-3,17,9],[6,12,5]]){
+     rect(x+dx-2,y-dh-3,1,dh+3,ink)
+     for(let j=0;j<dh-2;j++)rect(x+dx-w+Math.max(0,3-j),y-dh+j,w-Math.max(0,3-j)+Math.round(1.5*Math.sin(Math.PI*j/dh)),1,j%4?'#dc4a45':'#922f46')
+    }
+   }else{
+    rect(x-6,y-3,12,2,'#ffdbad');rect(x-2,y-4,6,1,ink)
+    for(let j=-5;j<6;j+=3)rect(x+j,y-3,1,1,'#614468')
+   }
+  }
+  for(let x=0;x<W;){
+   const k=ri(12,25),y=ri(181,220)+Math.round(38-Math.abs(x-255)*.33)
+   building(x,y,k,288,c,true);x+=k-1
+  }
+ }
+ // 窗口外的霓虹字逐笔写在 13×13 像素格上，不依赖系统字体。
+ const glyph={
+  茶:'02c2 3033 9093 6364 6408 64c8 29a9 676c 3a1c 9abc',
+  室:'5060 6160 0204 02c2 c2c4 24a4 5427 27a6 85b7 676c 29a9 0ccc',
+  東:'606c 01c1 2327 23a3 a3a7 25a5 27a7 680c 68cc',
+  方:'5051 6160 02c2 5255 4595 4495 959b 9b8c 8c7b 452a 2a0c'
+ }
+ function sign(x,y,name,ink,back){
+  rect(x-1,y-1,23,43,'#382a4f');rect(x,y,21,41,ink);rect(x+1,y+1,19,39,back)
+  for(const [i,char] of Array.from(name).entries()){
+   const a=x+4,b=y+i*18+5
+   glow(a+6,b+6,23,ink+'53')
+   for(const stroke of glyph[char].split(' ')){
+    const [l,t,u,v]=Array.from(stroke,n=>parseInt(n,16))
+    line(a+l,b+t,a+u,b+v,ink)
+   }
+  }
+  for(let i=2;i<20;i+=4){rect(x+i,y+1,1,1,'#ffdb93');rect(x+i,y+39,1,1,'#ffdb93')}
+  star(x+1,y+1,'#fff1ba')
+ }
+ function near(){
+  const ink='#322d4b'
+  for(const [x,y,w] of [[87,154,27],[115,136,17],[370,129,26],[395,105,39],[58,71,29],[26,33,38],[457,44,35],[428,79,38],[11,124,68],[440,132,59]]){
+   building(x,y,w,H,[ink,'#634765','#686081','#d75a5e'],true)
+   for(let k=y+2;k<H;k+=12){
+    rect(x-1,k,w+2,2,'#342949');rect(x,k,w,1,'#76506a')
+    const j=x+ri(1,w-8)
+    rect(j,k+4,6,5,'#645368');rect(j,k+4,6,1,'#b37a75');rect(j+1,k+6,4,2,'#362e51')
+   }
+   rect(x+4,y-8,w-9,8,ink);rect(x+8,y-13,6,6,ink);rect(x+6,y-13,10,1,'#c66c69')
+   rect(x+w-2,y-19,1,19,ink);rect(x+w-7,y-15,10,1,ink);rect(x+w-6,y-17,8,1,ink)
+  }
+  for(let j=0;j<3;j++){
+   for(let i=0;i<87;i++)rect(19+i,79+j*4+11*Math.sin(i/42)-.08*i,1,1,ink)
+   for(let i=0;i<86;i++)rect(418+i,90+j*7+10*Math.sin(i/33)-.06*i,1,1,ink)
+  }
+  for(let k of [92,126]){rect(73,k,33,2,ink);rect(72,k,22,1,'#e38574')}
+  for(let k of [111,144])rect(407,k,38,2,ink)
+  sign(90,89,'茶室','#ffdd87','#aa344e')
+  sign(404,107,'東方','#91fff3','#3a495b')
+  for(const [x,y] of [[45,96],[76,160],[448,116],[417,178]]){
+   const color=x===45||x===417?'#8be9e3':'#fa747c'
+   rect(x,y,12,38,ink);glow(x+6,y+11,21,color+'63')
+   for(let j=0;j<4;j++){
+    const a=y+4+7*j
+    line(x+2,a,x+6,a+4,color);line(x+6,a+4,x+10,a,color)
+   }
+   rect(x+2,y+32,9,1,'#ffba87');rect(x+2,y+34,9,1,'#ffba87')
+  }
+  rect(0,204,W,84,ink)
+  for(let x=0;x<W;x+=29)building(x,ri(191,211),29,H,[ink,'#5a3c5a','#715571','#d47062'],true)
+ }
+ function billow(x,y,rx,ry,cols){
+  const [rim,top,mid,shade]=cols
+  oval(x,y,rx,ry,rim)
+  oval(x,y+2,rx,ry,top)
+  oval(x-2,y+Math.ceil(ry*.36),rx-1,ry,mid)
+  oval(x-2,y+Math.ceil(ry*.75),rx,ry,shade)
+ }
+ function bank(y,h,colors,dip){
+  for(let row=0;row<2;row++){
+   for(let x=-40;x<W+45;){
+    const size=ri(Math.round(h*.55),h)
+    const top=y+Math.round(Math.sin(x/W*Math.PI)*dip)+row*h*.42
+    const pos=top-size+ri(-4,5)
+    billow(x,pos,size+5,Math.round(size*.75),colors)
+    if(size>14)billow(x+7,pos,size>>1,Math.round(size*.55),colors)
+    x+=size-2
+   }
+  }
+ }
+ function paradise(){
+  gradient(0,H,[[0,'#6a97b4'],[.11,'#94cad5'],[.29,'#fee6c6'],[.45,'#fff5d0'],[.54,'#ffd395'],[.73,'#feb590'],[1,'#ec8792']])
+  for(let i=0;i<19;i++)wisp(ri(0,W),ri(5,116),ri(12,39),ri(3,13),'#fff1c49a','#ffe4d863')
+  glow(252,94,119,'#fff7c8');glow(252,94,68,'#fff1ad');oval(252,94,23,23,'#fffee1')
+  for(let j=0;j<12;j++)rect(ri(175,324),ri(93,129),ri(5,65),1,'#fff6d1cf')
+  bank(97,21,['#fffde0','#fff7d4','#ffe3bf','#ffcca8'],59)
+  for(let j=0;j<34;j++)rect(ri(0,W),ri(133,176),ri(8,54),1,'#ffe2c1')
+  bank(135,31,['#fffbe0','#ffedcf','#ffd5b5','#f4b1a2'],58)
+  for(let j=0;j<41;j++){
+    const x=ri(15,497),y=ri(8,167)
+    if(j%6===0)star(x,y,'#fffeea',ri(1,3))
+    else rect(x,y,1,1,'#fffeea')
+  }
+ }
+ function cotton(){
+  bank(188,58,['#fffbd6','#fff2d6','#ffdab5','#efa5a1'],69)
+  bank(224,48,['#fff9d9','#ffe6ca','#ffcaae','#db8e96'],64)
+  bank(272,64,['#ffeed0','#ffddba','#f9b4a3','#be7b93'],28)
+  rect(0,286,W,2,'#b1788b')
+ }
+ function frame(){
+  // 玻璃反光、铜制门柱及嵌线
+  for(const [x,w,t] of [[108,4,'#ffe2b324'],[116,14,'#fff1d319'],[178,1,'#fff1d31d'],[421,6,'#ffebbc22'],[432,25,'#fff9ee12'],[501,3,'#fffbda2a']]){
+   for(let y=0;y<H;y++)rect(x-y*.59,y,w,1,t)
+  }
+  const dark='#573644',shadow='#865146',gold='#d59455',shine='#fff5bc'
+  const brass=[dark,shadow,gold,shine,'#ffcc79','#c98044','#a05b41',dark]
+  for(let i=0;i<8;i++)rect(0,i,W,1,brass[i])
+  rect(0,8,W,2,'#3a25394d')
+  for(let side of [1,-1]){
+   g.save()
+   if(side<0){g.translate(W,0);g.scale(-1,1)}
+   rect(0,0,26,H,'#4027383b')
+   for(let j=0;j<8;j++){
+    rect(j,0,1,H,brass[j])
+    rect(24+j,0,1,H,brass[7-j])
+    rect(0,177+j,26,1,brass[j])
+   }
+   rect(32,9,2,H,'#47263c42')
+   rect(26,6,1,167,'#ffe199')
+   for(let k of [0,153]){
+    for(let j=0;j<8;j++)rect(22,k+(j>=4?19:0)+j,12,1,brass[j])
+    rect(23,k+4,10,19,shadow);rect(24,k+4,7,19,gold);rect(29,k+4,1,19,shine)
+    for(let j=0;j<=6;j++)rect(28-Math.min(j,6-j),k+10+j,1+Math.min(j,6-j)*2,1,dark)
+    rect(27,k+12,3,3,shine)
+   }
+   for(let j=0;j<3;j++){
+    const p=21-j*5
+    line(31,8+p,31+p,8,gold);line(31,7+p,30+p,8,shine)
+   }
+   g.restore()
+  }
+  rect(0,192,W,2,'#4b293964')
+  for(let j=0;j<8;j++)rect(0,184+j,W,1,brass[j])
+  rect(0,193,W,95,'#4c35453d')
+  for(const x of [18,490]){
+   rect(x,171,5,28,dark);rect(x+1,171,2,28,gold)
+   rect(x-1,174,7,1,shine);rect(x-1,184,7,1,shine)
+  }
+ }
+ // 黑屏预载时逐层绘制。直接在电梯处读档，优先在浏览器首帧之前绘完。
+ const layers={dusk,harbour,near,heaven:paradise,bank:cotton,frame}
+ const keys=Object.keys(layers)
+ Promise.resolve().then(()=>{
+  const panes=document.querySelectorAll('#ascent>canvas')
+  if(panes.length!==keys.length||!panes[0].getContext)return
+  let i=0
+  function paint(){
+   while(i<keys.length){
+    layer(panes[i],layers[keys[i]])
+    i++
+    if(i<keys.length&&!document.getElementById('game').dataset.ascent){
+     requestAnimationFrame(paint)
+     break
+    }
+   }
+  }
+  paint()
+ })
+ return keys.map(k=>'<canvas width="'+W+'" height="'+H+'" class="as-'+k+'" aria-hidden="true"></canvas>').join('')
+}
+
+</script><script>
+// 黄铜沙漏。所有造型按整数格绘制，沙量是剧情状态，不取决于玩家停留了多久。
+function hourglass(mode='ready',half=false){
+ const active=mode==='ready',turn=mode==='turn',small=mode==='flow'
+ const still=typeof cfg!=='undefined'&&cfg.reduce
+ const a=(color,d)=>'<path fill="#'+color+'" d="'+d+'"/>'
+ const pair=content=>content+'<g transform="translate(0 128) scale(1 -1)">'+content+'</g>'
+ const mirror=(content,width=88)=>content+'<g transform="translate('+width+' 0) scale(-1 1)">'+content+'</g>'
+ const rim='442b27',gold='e4a04b',light='ffdf87',shine='fff9ce'
+ // 两侧车木立柱、镀铜箍和两端嵌有绿松石的木盖。
+ const column=a(rim,'M6 18h10v92H6zM4 22h14v6H4zM4 100h14v6H4zM4 58h14v12H4z')+
+  a('86412b','M8 18h6v92H8z')+a('d57740','M9 18h2v92H9z')+
+  pair(a('ae6430','M6 22h10v4H6zM8 28h6v3H8zM8 53h6v5H8zM6 60h10v4H6z')+
+   a(gold,'M6 22h8v3H6zM8 28h4v2H8zM8 53h4v4H8zM6 60h8v3H6z')+
+   a(light,'M7 22h4v3H7zM8 28h2v2H8zM8 53h2v4H8zM7 60h4v3H7z')+
+   a(shine,'M8 22h2v2H8zM8 60h2v2H8z'))+
+  a('703921','M6 63h10v2H6z')+a(gold,'M7 63h6v2H7z')
+ const crown=a(rim,'M6 1H82V3H85V6H87V13H84V16H81V21H7V16H4V13H1V6H3V3H6Z')+
+  a('8d462d','M5 5H83V12H5zM9 13H79V19H9z')+a('c76b32','M7 5H81V8H7zM11 14H77V17H11z')+
+  a('673229','M5 11H82V13H5zM14 17H74V19H14z')+
+  a(gold,'M7 3H81V5H7zM3 7H85V10H3zM6 13H82V15H6z')+
+  a(light,'M7 3H56V5H7zM3 7H70V9H3zM6 13H56V14H6z')+
+  a(shine,'M10 3H29V4H10zM5 7H20V9H5zM27 7H32V9H27zM7 13H21V14H7z')+
+  mirror(a('693421','M10 6h2v5h-2zM29 6h2v5h-2zM19 6h3v5h-3zM17 7h7v3h-7z')+
+   a(light,'M19 7h3v3h-3zM11 15h17v1H11z')+a('ab5b31','M12 7h5v3h-5zM24 7h5v3h-5z'))+
+  a(rim,'M40 1H48V3H51V6H54V12H51V15H48V17H40V15H37V12H34V6H37V3H40Z')+
+  a(gold,'M41 3H47V5H50V7H52V11H50V13H47V15H41V13H38V11H36V7H38V5H41Z')+
+  a(light,'M41 3H47V5H42V7H39V11H36V7H38V5H41Z')+
+  a('323630','M42 5H46V7H49V11H46V13H42V11H39V7H42Z')+
+  a('418075','M43 6h2v2h2v2h-2v2h-2v-2h-2V8h2z')+
+  a('b4f4c8','M42 7h2v2h-2z')
+ // 玻璃的两只球胆在腰部相接，反光与砂层分开。
+ const bulb=pair(a('384242','M21 19H67V22H69V26H71V42H69V47H66V51H62V54H58V57H54V60H50V63H48V65H40V63H38V60H34V57H30V54H26V51H22V47H19V42H17V26H19V22H21Z')+
+  a('80a19b','M23 21H65V24H67V28H69V41H67V46H64V50H60V53H56V56H52V59H48V62H46V65H42V62H40V59H36V56H32V53H28V50H24V46H21V41H19V28H21V24H23Z')+
+  a('c2d9c9','M25 21H63V24H65V28H67V40H65V44H62V48H58V51H54V54H50V57H46V60H42V57H38V54H34V51H30V48H26V44H23V40H21V28H23V24H25Z')+
+  a('e6edda','M26 23H59V26H62V41H59V46H55V49H51V52H48V54H40V51H36V48H32V45H28V41H26Z')+
+  a('f8f6dc','M31 25H53V27H56V36H54V39H50V43H43V47H37V43H34V40H31Z'))
+ const glint=pair(a('fffdea','M21 29H23V40H21zM23 25H25V29H23zM25 24H28V26H25zM23 41H25V44H23zM26 45H28V47H26zM64 28H65V36H64zM61 44H63V46H61z')+
+  a('ffffeb','M28 29H31V32H28zM27 33H29V37H27zM35 26H40V27H35z'))
+ const cap=pair(a(rim,'M22 17H66V23H22z')+a('b4733b','M24 19H64V21H24z')+a(light,'M25 19H40V21H25z'))
+ // 各沙量的水平面与堆顶位置。顶部留凹口，落沙在下胆堆成山形。
+ function sand(level){
+  const [top,base]=level===0?[49,82]:level===1?[42,88]:[35,94]
+  const halfWidth=y=>y<26?18:y<30?20:y<40?21:y<44?20:y<47?18:y<50?15:y<53?12:y<56?8:y<59?5:2
+  const bands=[['b95c28',''],['e49130',''],['f6bc47',''],[light,''],[shine,'']]
+  for(let y=24;y<104;y++){
+   if(y>=60&&y<68)continue
+   const w=halfWidth(y<64?y:127-y)
+   let c=-1,x0=0
+   for(let x=44-w;x<=44+w;x++){
+    const dist=Math.abs(x-43.5)
+    const surface=y<64?top+Math.max(0,3-Math.floor(dist/2)):base+Math.floor(dist*.46)
+    const edge=w-dist
+    let v= y<surface||x===44+w?-1:y===surface?4:y===surface+1?3:edge<2||y>101?0:edge<4||x>54||y>99?1:2
+    if(v>=1&&v<4&&((x*37+y*29+x*y)%17===0))v++
+    if(v!==c){
+     if(c!==-1)bands[c][1]+='M'+x0+' '+y+'h'+(x-x0)+'v1H'+x0+'z'
+     c=v;x0=x
+    }
+   }
+  }
+  return bands.map(([color,d])=>a(color,d)).join('')+
+   a('e99430','M43 57h2v'+(base-57)+'h-2z')+
+   '<path class="hg-stream" d="M44 60V'+base+'" stroke="#fff7ab" stroke-width="2" stroke-dasharray="2 5"/>'+
+   '<g class="hg-specks">'+a('fffcce','M41 '+(base-3)+'h1v2h-1zM46 '+(base-5)+'h1v1h-1zM47 '+(base-1)+'h2v1h-2z')+'</g>'
+ }
+ const before=(half||mode==='half')?1:0
+ const layer=turn?'<g class="hg-old" transform="translate(88 128) rotate(180)">'+sand(before)+'</g><g class="hg-new">'+sand(half?1:2)+'</g>':sand(small&&!half?2:before)
+ const clock='<svg class="hg-glass" viewBox="0 0 88 128" aria-hidden="true" shape-rendering="crispEdges">'+mirror(column)+bulb+layer+glint+pair(crown)+cap+'</svg>'
+ const plinth='<svg class="hg-plinth" viewBox="0 0 180 28" aria-hidden="true" shape-rendering="crispEdges">'+
+  a('442b27','M20 0H160L180 14V21H175V25H168V27H12V25H5V21H0V14Z')+
+  a('aa5d35','M21 2H159L175 14H5Z')+a('d89250','M30 3H150L165 13H16Z')+
+  a('643629','M2 16H178V20H173V23H167V25H13V23H7V20H2Z')+
+  a('b36838','M6 17H174V19H170V21H10V19H6Z')+
+  a(gold,'M2 15H178V17H2Z M15 23H165V24H15Z')+a(light,'M4 15H174V16H4Z')+
+  a('396055','M33 3H147L159 13H21Z')+a('243c36','M27 11H153V12H27Z M38 4H142V5H38Z')+
+  mirror(a(gold,'M8 17h8v5H8zM16 18h12v2H16zM26 17h4v4h-4zM31 18h3v2h-3zM43 19h24v1H43z')+
+   a(light,'M9 17h2v4H9zM26 17h2v2h-2z')+a(rim,'M12 18h2v2h-2z'),180)+
+  a('192f2c','M41 6H139V8H146V11H139V12H41V11H34V8H41Z')+'</svg>'
+ const arrow='<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M6 2h8v2h2v2h2V3h2v7h-7V8h3V7h-2V5H6v2H3V5h1V4h2zM14 18H6v-2H4v-2H2v3H0v-7h7v2H4v1h2v2h8v-2h3v2h-1v1h-2z"/></svg>'
+ const body=plinth+clock
+ return '<div class="hg hg-'+mode+(still?' hg-still':'')+'">'+(active?
+  '<button data-a="turn" class="hg-hit" aria-label="翻转沙漏">'+body+'<span class="hg-label">'+arrow+'翻转沙漏</span></button>':body)+'</div>'
+}
+
+</script><script>
+// 天井仅在首次进入时构建。背景图集自上而下是天光、三层云海和石栏。
+function skyBackdrop(){
+ const feather='<svg viewBox="0 0 28 14" aria-hidden="true"><path fill="#adc6dc" d="M2 12h3V9h1V7h2V5h3V3h4V2h8V1h5v2h-2v2h-2v2h-3v2h-2v1h-4V8l-2 3h-3l-4 1-6 2z"/><path fill="#fffdef" d="M4 11V9h2V7h1V5h3V4h2V2h3V1h8V0h5v2h-3v2h-3v2h-4v2h-3l2-3-5 4H8z"/><path stroke="#fffdf9" stroke-width="1" fill="none" d="M0 13L9 9l11-5"/></svg>'
+ const plumes=Array.from({length:21},(_,n)=>{
+  const x=2+(n*47%95),scale=3.2+(n*1.43%4.8),time=(8+(n*3.13%9)).toFixed(2)
+  return '<i style="--x:'+x+'%;--w:'+scale.toFixed(2)+'cqw;--time:'+time+'s;--lag:-'+(time*((n*31+14)%101)/100).toFixed(2)+'s;--lean:'+(n%2?1:-1)+'">'+feather+'</i>'
+ }).join('')
+ return '<div class="skySight"><i class="skySprite azure"></i><i class="skySprite bank1"></i><i class="skySprite bank2"></i><i class="skySprite bank3"></i><i class="skyRays"></i></div><i class="skySprite terrace"></i><div class="skyPlumes">'+plumes+'</div>'
+}
+
+</script><script>
+// 与张呈原稿共用 1529×2048 画幅。血色沿衣褶浸过警号和胸牌，保留原稿的脸与领口。
+// PSD 同名分层，改换形象时隐藏整组，无需替换睁眼和闭眼的 JPG。
+const uniformInks=[
+ ['衣料洇色','#933931',.57,`
+ M797 850 Q812 865 828 865 L844 845 855 858 Q880 852 885 870 Q946 839 957 880 L976 876 970 890 Q1008 892 997 921 L1009 943 C997 955 970 932 961 949 L871 954 839 963 Q817 969 802 997 Q791 1016 853 1008 L945 1012 988 1001 Q1014 1004 1022 986 L1018 1005 1036 998 Q1037 1022 1050 1036 L1037 1038 Q1052 1075 1021 1088 L1010 1123 1000 1114 Q982 1137 977 1173 L967 1146 952 1161 937 1121 Q898 1115 893 1155 L877 1128 Q849 1147 860 1196 L839 1176 832 1198 Q809 1171 819 1155 L811 1157 Q824 1118 789 1133 L769 1094 766 1110 Q742 1081 753 1044 L737 1063 722 1017 727 992 717 972 734 958 711 937 743 941 Q713 893 745 889 L753 909 781 893 Q775 857 797 850 Z
+ M705 994 L708 1028 691 1067 696 1081 683 1108 684 1131 665 1103 669 1078 658 1058 668 1020 662 1009 675 990 678 977 689 983 701 972 Z
+ M629 1085 L645 1105 639 1145 658 1145 665 1189 659 1205 670 1253 651 1228 643 1257 633 1170 611 1124 619 1114 Z
+ M1049 1104 L1071 1117 1083 1140 1077 1178 1070 1171 1065 1213 1051 1156 1054 1133 Z`],
+ ['胸前血迹','#962726',.72,`
+ M775 917 Q794 890 810 899 L800 863 819 880 C840 889 874 850 897 890 Q947 852 947 902 L967 891 983 913 971 922 991 947 Q962 938 913 950 L849 954 Q823 952 814 985 L808 1009 Q838 1017 865 1011 Q941 1005 975 1017 L1003 1001 998 1021 Q1019 1052 991 1067 L978 1113 971 1084 954 1120 Q953 1091 917 1101 L896 1088 890 1111 Q866 1105 853 1157 L849 1106 Q819 1118 829 1150 C791 1111 795 1091 791 1047 L783 1064 763 1049 753 1012 745 1014 Q735 993 751 972 L734 953 747 956 738 923 770 947 Z
+ M662 1047 L679 1023 679 1014 696 1005 680 1064 674 1090 673 1056 Z
+ M614 1120 L628 1126 634 1120 632 1135 645 1169 637 1176 Z
+ M921 845 L949 821 942 842 926 857 913 865 Z
+ M789 870 L804 878 788 881 776 866 Z
+ M1070 977 L1060 963 1073 955 1082 970 1079 990 Z`],
+ ['布褶积色','#5b2324',.75,`
+ M741 964 Q754 977 759 946 Q791 942 803 918 Q827 905 861 923 L891 908 885 923 Q858 942 893 947 L831 958 814 994 815 1006 854 1011 825 1021 835 1044 811 1034 807 1065 802 1059 805 1036 783 1040 796 1013 779 1009 790 989 757 992 767 977 Z
+ M823 954 Q849 947 904 946 L875 938 904 932 897 916 923 925 933 902 958 902 953 910 978 905 979 924 1002 925 1003 941 993 968 977 954 935 955 Z
+ M831 1029 Q911 1010 1008 1027 L1000 1037 968 1030 983 1039 952 1033 950 1046 920 1039 899 1046 881 1041 861 1056 862 1043 828 1061 847 1038 Z
+ M804 1104 L840 1098 842 1112 834 1121 835 1138 828 1128 818 1145 824 1109 Z
+ M957 1099 L977 1103 974 1135 966 1118 965 1107 Z
+ M926 1085 Q901 1078 895 1064 L903 1085 913 1089 Z
+ M692 998 L702 989 693 1047 680 1074 687 1031 Z`],
+ ['零星血点','#862323',.87,`
+ M889 819 Q897 813 899 827 L890 836 Q884 827 889 819 Z
+ M960 860 L973 847 967 861 Z M1009 859 L1022 847 1017 863 Z
+ M1042 887 Q1041 873 1050 878 Q1062 887 1053 899 Z
+ M1045 929 Q1055 919 1059 938 L1058 950 1048 941 Z
+ M1092 923 L1101 933 1097 939 1089 930 Z M1111 958 L1117 963 1112 969 Z
+ M1091 1040 Q1104 1030 1106 1054 L1100 1078 Z
+ M1065 1096 L1074 1097 1067 1101 Z M1037 1120 Q1046 1112 1045 1139 L1041 1159 Z
+ M756 861 L748 855 750 848 760 853 767 868 Z
+ M720 902 Q722 888 734 899 L739 916 726 912 Z
+ M634 955 Q643 942 651 959 L645 981 Z M649 990 L655 995 650 1004 Z
+ M594 975 L604 981 610 992 601 988 Z M602 1032 Q617 1027 614 1053 L608 1052 Z
+ M632 1056 L644 1072 642 1089 636 1084 Z
+ M583 1095 Q593 1088 599 1106 L594 1127 Z M691 1151 L696 1158 693 1186 Z
+ M786 1143 Q794 1137 795 1155 L790 1178 Z M814 1180 L819 1201 813 1210 Z
+ M796 1077 Q807 1116 808 1199 L803 1235 Q794 1230 798 1201 L800 1140 Z M848 1143 Q856 1132 856 1158 L848 1238 851 1249 Q847 1266 840 1250 L844 1221 Z
+ M863 1208 Q875 1196 873 1217 L866 1235 Z
+ M942 1163 L947 1172 944 1183 Z M968 1135 L978 1137 971 1161 973 1176 965 1209 Z
+ M955 1236 Q968 1232 964 1255 L960 1263 Z M807 1263 L817 1269 811 1277 Z`],
+ ['胸牌洇染','#a31e1f',.62,`
+ M793 989 Q815 961 825 954 L824 937 Q856 944 864 936
+ Q899 948 901 929 Q939 953 958 933 L968 946 Q999 946 1001 968
+ L995 977 1001 984 Q987 997 987 1011 L975 1004
+ Q926 1028 913 1017 L884 1030 875 1019 Q848 1032 829 1013 L795 1021 Z`],
+ ['沿警号积色','#701d21',.48,`
+ M789 979 Q832 969 839 942 L862 938 Q860 961 876 963
+ L867 974 Q865 995 857 1002 L851 1023 831 1010 818 1022 817 1003 803 997 Z
+ M885 940 Q908 968 926 953 L920 966 913 970 Q908 997 905 992 L897 970 890 976 Z
+ M938 949 Q952 954 961 939 Q964 959 981 960 L989 971 979 994 976 980
+ Q964 973 952 979 L953 967 943 962 Z
+ M854 1002 Q897 1000 901 1006 Q924 1003 950 992 Q966 984 979 998 L952 1002
+ L941 1017 Q928 1010 921 1024 L916 1018 Q901 1012 893 1021 L884 1038 876 1012 Z
+ M922 966 Q926 963 929 966 L927 981 922 978 Z`]
+]
+const shirtMarkup=uniformInks.map(([,color,opacity,d])=>'<path fill="'+color+'" opacity="'+opacity+'" fill-rule="evenodd" d="'+d+'"/>').join('')
+function arrivalInk(pos){
+ return '<svg class="shirtInk" viewBox="0 0 1529 2048" style="'+pos+'" aria-hidden="true">'+shirtMarkup+'</svg>'
+}
+
+// 同一个指印分为轮廓引导与印泥落纸两个状态，纹路为手绘示意。
+function paperPrint(mode){
+ if(mode!=='press'&&mode!=='done')return ''
+ const stamp=mode==='done'
+ const print='<svg viewBox="0 0 72 86" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="'+(stamp?'3.3':'3.6')+'" stroke-linecap="round">'+
+ '<path d="M11 19 Q16 10 25 7 M32 5 Q54 2 63 24 M6 31 Q16 8 37 11 T66 38 M5 43 Q10 19 30 17 C51 14 59 32 60 43 M66 46 Q64 60 58 63 M4 52 C13 48 9 24 32 23 C64 21 59 64 49 72 M40 78 Q61 42 42 31 C31 24 21 34 18 46 Q15 56 6 59 M8 65 C25 58 19 38 32 35 C52 31 47 61 32 80 M25 79 C37 62 43 43 35 41 Q31 40 29 48 C26 58 21 64 12 70 M36 48 Q30 68 18 74"/>'+
+ (stamp?'<path stroke-width="2.2" stroke-dasharray="5 3 8 2 1 5" d="M6 20 Q16 -1 38 1 T70 35 M70 45 Q66 66 50 78 M44 81 Q34 86 22 82 M11 76 L5 70"/><path opacity=".35" stroke-width="1.5" d="M23 50 L26 63 M45 26 L51 34 M49 51 L41 70"/>':'')+'</svg>'
+ return '<div class="printRow">'+(stamp?'<span class="fingerMark">'+print+'</span>':'<button type="button" data-a="stamp">'+print+'印下指纹</button>')+'</div>'
+}
+
+// 原图加载完成后再显示衣料层。断网或读图失败时不会单独露出色迹。
+if(typeof document!=='undefined')document.addEventListener('load',e=>{
+ const img=e.target
+ if(img.tagName==='IMG'&&img.parentNode?.dataset.art==='zhang'&&img.alt)img.classList.add('clothReady')
+},true)
+
+</script><script>
+// 场景卡、操作、无须点按的演出。所有等待值均为毫秒。
+// 同一幅大厅图的两扇门沿原门缝分开，门框和整幅大厅固定。
+document.querySelector('#stage .room')?.insertAdjacentHTML('beforeend','<div class="lobbyDoors" aria-hidden="true"><i></i><b></b></div>')
+const actions={
+ uniform:['回到警校刚毕业的时候','cleanLook','zhang'],
+ approach:['迎上去','shout','elder'],counter:['带雷淞然去看成绩单','push','lei'],
+ near:['靠近他','close','lei'],cover:['捂住他的嘴','palms','lei'],
+ hug:['抱住他','held','lei'],hand:['牵住他的手','falling','lei']
+}
+const cues={
+ cleanLook:['graduate',1400],
+ ride:['awake',1300,'liftRide'],bell:['welcome',1350,'ding'],beat:['rule',1000],
+ ringPhone:['leftFiles',1150,'phone'],glance:['scoreThree',920],
+ toyTurn:['scold',1780,'sandFlip'],
+ arrive:['hearLift',1280,'ding'],openLift:['stranger',1150,'door'],
+ recognition:['old',1600],namePause:['knownElder',880],
+ startle:['flee',890],flee:['gone',810,'door'],
+ later:['liftChime',1750,'clock'],liftChime:['smoke',1200,'ding'],lift2:['young',1420],
+ breath:['reunion',1000],soup:['soupTalk',1880,'paper'],angelTurn:['guessLead',1750,'sandFlip'],
+ catchBreath:['lastSight',850],stillness:['interruptGuess',1250],kindness:['goodCop',890],
+ glassHalf:['ask6',1880],standTurn:['standUp',1750,'sandFlip'],beforeTruth:['truth',2200],numbers:['handsOff',2460],
+ hideRecords:['cover',1150],heldQuiet:['afterHug',1730],sunrisePause:['sunrise',990],warm:['promise',1110],
+ returnDocs:['confirmWords',950,'paper'],stamp:['handIn',1300,'stamp'],stampLei:['processed',1620,'stamp'],
+ clouds:['overClouds',1870,'fall'],fadeSky:['film0',1950],
+ filmGap:['film5',900],filmPause:['film6',850],filmSilence:['film9',1220],darkBell:['end',2100,'ding']
+}
+for(let j=0;j<4;j++){
+ cues['date'+j]=['year'+j,j===3?3200:1050,'clock']
+ cues['drop'+j]=[['love','tiredGuess','hateLead','sand'][j],610,'paper']
+}
+ending.forEach(([,ms],j)=>{
+ const next={4:'filmGap',5:'filmPause',8:'filmSilence',10:'darkBell'}[j]||'film'+(j+1)
+ cues['film'+j]=[next,ms]
+})
+memories.forEach((_,j)=>cues['record'+j]=[['secondRegret','lastRegret','blame'][j],[2400,2680,3300][j]])
+const isAuto=()=>!!cues[s.at]
+const rows=entries=>entries.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')
+function report([n,job,score],bottom='',kind=''){
+ return card('个人成绩单',`<div class="doc">${rows([['姓名',n],['身份',job],['成绩','<em>'+score+'</em>']])}</div>`+bottom,'document fileSheet '+kind)
+}
+function deck(){
+ const p=s.page,f=papers[p],thought=f[3][s.i],last=p===papers.length-1
+ const label=last?'找到他了':s.i+1<f[3].length?'继续':'下一张'
+ const pager='<div class="pager">'+btn('prev','上一张','',p===0)+primary(last?'found':'flip',label)+'</div>'
+ return '<div class="leafView">'+report(f,'','stack')+pager+'</div>'+(thought?dialogue('张'+thought):'')
+}
+function ticket(index,status=''){
+ const marker=status?'<div class="stateLine">确认状态　'+status+'</div>':''
+ const seal=status==='已确认'?'<i class="stampmark">已确认</i>':''
+ return report(index?papers[5]:mine,marker+seal+paperPrint(status==='已确认'?'done':!index&&s.at==='confirm'?'press':''),'pairedSheet')
+}
+const duo=(status='',right=status)=>`<div class="twoDocs">${ticket(0,status)+ticket(1,right)}</div>`
+const leiOnly=()=>'<div class="twoDocs leiOnly">'+ticket(1)+'</div>'
+function receipt(){
+ return `<div class="doc">${rows([['申请人','张呈'],['同行人员','雷淞然'],['办理状态','已完成']])}</div><p class="wish">愿二位此去平安。</p>`
+}
+function calendar(title,from='',rapid=false){
+ const leaf=from?'<i class="peel">'+from+'</i>':''
+ return '<div class="wallCal"><div class="daybook'+(rapid?' quick':'')+'"><small>人生交换处</small><div class="pageFace"><strong>'+title+'</strong>'+leaf+'</div></div></div>'
+}
+function flipYears(n){
+ const old=n?years[n-1]:'今日'
+ $('game').classList.add('field')
+ if(n!==3)return calendar(years[n],old)
+ const sequence=['第二十一年','第二十四年','第二十八年','第三十一年','第三十六年','第四十年',years[3]]
+ let i=0
+ typist=setInterval(()=>{
+   const book=document.querySelector('.daybook.quick')
+   if(!book){clearInterval(typist);return}
+   const face=book.querySelector('.pageFace'),prior=sequence[i++]
+   if(i===sequence.length){clearInterval(typist);return}
+   face.innerHTML='<strong>'+sequence[i]+'</strong><i class="peel">'+prior+'</i>'
+   if(i%2===1)fx('light')
+ },248)
+ return calendar(sequence[0],old,true)
+}
+function memorySheet(n){
+ const lines=memories.slice(0,n+1).map(line=>'<p>'+line+'</p>').join('')
+ return '<div class="twoDocs remembered"><div class="memoryLines">'+lines+'</div>'+ticket(1)+'</div>'
+}
+function ownSheet(){
+ return '<div class="twoDocs leiOnly">'+ticket(0)+'</div>'
+}
+function talkProps(id){
+ if(id==='sign')return '<div class="signboard">人生交换处<small>LIFE EXCHANGE</small></div>'
+ if(id==='myGrade')return ownSheet()
+ if(['three','scoreThree'].includes(id))return leiOnly()
+ if(id==='satisfied'&&s.i<4)return duo()
+ if(id==='soupTalk'&&s.i<7)return s.i<2?leiOnly():duo()
+ if(id==='guessLead'&&s.i>=16&&s.i<=18)return duo()
+ if(id==='truth')return duo()
+ if(/^year[012]/.test(id))return calendar(years[+id.at(-1)])
+ if((id==='year3'&&s.i>=2)||id==='scold'&&s.i<5||id==='guessLead'&&s.i<4)return hourglass('flow')
+ if(id==='sand'&&s.i>0||id==='tired'||id==='standUp'&&s.i<15)return hourglass('flow',true)
+ if(id==='blame')return memorySheet(2)
+ if(id==='confirmWords')return duo('待确认')
+ if(id==='handIn')return duo('已确认','待确认')
+ return ''
+}
+function guessCard(i,active){
+ let html=`<strong>${guesses[i]}</strong>`
+ return active?btn('guess',html+icon('arrow'),'question'):`<div class="question tossed">${html}</div>`
+}
+function autoScene(id,n){
+ const [to,ms,audio]=cues[id]
+ let h=''
+ if(['ride','darkBell','filmGap','filmPause','filmSilence'].includes(id))h='<div class="void"></div>'
+ if(['liftChime','bell'].includes(id))fx('door')
+ if(['flee','arrive','openLift','recognition','namePause','lift2','startle','beat','breath','warm'].includes(id))$('game').classList.add('field')
+ if(id==='later')h='<div class="timeGap">三分钟后</div>'
+ if(['openLift','recognition','startle'].includes(id))actors('elder')
+ if(id==='namePause')actors('zhang')
+ if(id==='lift2')actors('lei')
+ if(id==='cleanLook')actors('zhang')
+ if(id==='glance'||id==='soup')h=leiOnly()
+ if(id.startsWith('date'))h=flipYears(n)
+ if(id==='glassHalf')h=hourglass('half')
+ if(['toyTurn','standTurn','angelTurn'].includes(id))h=hourglass('turn',id==='standTurn')
+ if(id==='beforeTruth')h=duo()
+ if(id==='returnDocs')h=duo('待确认')
+ if(id==='numbers')h='<div class="justNumbers">82　　3</div>'
+ if(id.startsWith('drop'))h=guessCard(n,false)
+ if(id.startsWith('record'))h=memorySheet(n)
+ if(id==='hideRecords')h=memorySheet(2)
+ if(id==='stamp')h=duo('已确认','待确认')
+ if(id==='stampLei')h=duo('已确认')
+ if(/^film\d+$/.test(id)){
+  const j=Number(id.slice(4))
+  // 黑幕独白只在中文逗号之后断行，顿号内的并列成分保持完整。
+  const lines=ending[j][0].match(/[^，]+，?/g)
+  const longest=Math.max(...lines.map(line=>Array.from(line).length))
+  const fit=(85/longest).toFixed(4)
+  h='<div class="epilogue" style="--length:'+ms+'ms;--fit:'+fit+'cqw"><div>'+lines.join('<br>')+'</div></div>'
+ }
+ return timed(to,ms,audio,h)
+}
+function render(id){
+ let n=+id.at(-1)
+ if(isAuto())return autoScene(id,n)
+ if(actions[id]){
+  let [t,to,c]=actions[id];actors(c)
+  return '<div class="invitation storyAction">'+primary('act',t)+'</div>'
+ }
+ if(id.startsWith('ask')){
+  const list=choices[n][2]
+  return `<div class="responses">${list.map((t,i)=>btn('pick:'+i,t.split('\n')[0])).join('')}</div>`
+ }
+ if(id.startsWith('wait')){
+  $('game').classList.add('field')
+  return `<div class="waitPanel">${calendar(n?years[n-1]:'今日')}${primary('wait','再等等')}</div>`
+ }
+ if(id.startsWith('guess'))return guessCard(n,true)
+ switch(id){
+ case 'take':case 'desk':case 'donkey':case 'refile':{
+  $('game').classList.add('field')
+  const t={take:'领取成绩单',desk:'翻阅成绩单',donkey:'查看新成绩单',refile:'把成绩单塞回去'}[id]
+  hot('file',t,81,69,21,24,'target sheet')
+  return ''
+ }
+ case 'mine':return ownSheet()+'<div class="invitation">'+primary('readMine','收好成绩单')+'</div>'
+ case 'sandToy':case 'sandStand':return hourglass('ready',id==='sandStand')
+ case 'deck':return deck()
+ case 'donkeySheet':return '<div class="endorse">'+report(donkey)+primary('donkeyRead','收起成绩单')+'</div>'
+ case 'pick':return `<div class="twoDocs">${ticket(0)}${btn('readLei',ticket(1)+'<span class="scoreHint">点击查看 3 分的原因</span>','readLei',false,'aria-label="点击查看雷淞然 3 分的原因"')}</div>`
+ case 'confirm':return duo('待确认')
+ case 'end':return card('轮回办理凭证',receipt()+'<div class="endWord">—— END ——</div>','document finale')
+ default:throw Error('未知节点 '+id)
+ }
+}
+
+</script><script>
+// 让浏览器在玩家的点击事件内处理全屏。首次打开时询问，读档和返回菜单都不再询问。
+const gameDisplay=(()=>{
+ const root=document.documentElement
+ const active=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)
+ const request=root.requestFullscreen||root.webkitRequestFullscreen
+ const exit=document.exitFullscreen||document.webkitExitFullscreen
+ const available=()=>!!(request&&exit&&(document.fullscreenEnabled??document.webkitFullscreenEnabled??true))
+ let busy=false,hideNotice,offered=false
+ function notice(text){
+  const el=$('toast');el.textContent=text;el.classList.add('show')
+  clearTimeout(hideNotice);hideNotice=setTimeout(()=>el.classList.remove('show'),3600)
+ }
+ const label=()=>active()?'退出全屏':'进入全屏'
+ const glyph=()=>icon(active()?'shrink':'expand')
+ function quickButton(){
+  if(!available()||document.body.dataset.preview!==undefined)return ''
+  return btn('fullscreen',glyph(),'round quickFull',false,`title="${label()}" aria-label="${label()}"`)
+ }
+ // 暂停菜单仍可切换。游戏设置里不提供全屏入口。
+ function button(){return available()?btn('fullscreen',label(),'fullControl'):''}
+ function offer(){
+  if(offered||!home||modal||document.body.dataset.preview!==undefined)return
+  offered=true
+  if(!available()||active()||navigator.standalone||matchMedia('(display-mode: fullscreen)').matches)return
+  modal='screenOffer'
+  $('scene').inert=true
+  toHTML('overlay','<section class="paper screenOffer" role="dialog" aria-modal="true" aria-labelledby="offerTitle" aria-describedby="offerText">'+
+   '<h2 id="offerTitle">'+icon('expand')+'是否开启全屏模式？</h2><p id="offerText">建议全屏游玩，以获得更完整的画面呈现与沉浸式剧情体验。</p>'+
+   '<div>'+btn('windowed','暂不全屏')+primary('fullscreen','进入全屏')+'</div></section>')
+  $('overlay').hidden=false
+  document.querySelector('.screenOffer [data-a="fullscreen"]')?.focus({preventScroll:true})
+ }
+ function sync(){
+  if(active()&&modal==='screenOffer')closePanel(false)
+  document.querySelectorAll('.fullControl').forEach(b=>{b.textContent=label()})
+  document.querySelectorAll('#bar .quickFull').forEach(b=>{
+   b.innerHTML=glyph();b.title=label();b.setAttribute('aria-label',label())
+  })
+ }
+ function reject(){notice(active()?'未能退出全屏，可使用浏览器的退出键。':'浏览器未允许全屏，可继续窗口游玩。')}
+ async function toggle(){
+  if(busy)return
+  const opening=modal==='screenOffer'
+  if(opening)closePanel(false)
+  if(opening&&active())return
+  if(!available()){reject();return}
+  busy=true
+  try{
+   if(active())await exit.call(document)
+   else if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'})
+   else await request.call(root)
+  }catch{reject()}finally{busy=false;sync()}
+ }
+ for(const name of ['fullscreenchange','webkitfullscreenchange','pageshow'])document.addEventListener(name,sync)
+ for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(name,reject)
+ document.addEventListener('keydown',e=>{
+  if(e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.key==='f'||e.key==='F'){e.preventDefault();toggle()}
+  if(e.key==='Tab'&&modal==='screenOffer'){
+   const buttons=document.querySelectorAll('.screenOffer button')
+   e.preventDefault();buttons[document.activeElement===buttons[0]?1:0]?.focus({preventScroll:true})
+  }
+ })
+ return {button,quickButton,toggle,active,offer}
+})()
+
+</script><script>
+function closePanel(redraw=true){
+ if(modal==='screenOffer')$('scene').inert=false
+ modal='';$('overlay').hidden=true;toHTML('overlay','')
+ if(redraw&&!home){draw();showLine()}
+}
+function logs(a){return a.map(row=>{const name=who[row[0]];return `<div class="logrow">${name?`<b>${name}</b>`:''}${row.slice(1)}</div>`}).join('')}
+function panel(id,i){
+ showLine();clearTimeout(timer);modal=id;let title,inside,back=''
+ if(id==='history'){
+  title='对话历史';inside=logs(s.log)||'<p>还没有对白。</p>'
+ }else if(id==='settings'){
+  if(!home&&s.at!=='end')back='pause'
+  title='游戏设置';inside=`<div class="settingsForm">${['music','fx','speed'].map((k,j)=>`<label>${['背景音乐','铃声与音效','文字速度'][j]}<output id="v${k}">${j===2?speedName(cfg.speed):cfg[k]+'%'}</output><input aria-label="${['背景音乐','铃声与音效','文字速度'][j]}" type="range" data-setting="${k}" min="0" max="${j===2?90:100}" step="1" value="${j===2?90-cfg.speed:cfg[k]}"></label>`).join('')}</div>`
+ }else if(id==='pause'){
+  title='暂停办理';inside=`<p>${localOK?('进度已自动保存'):'本次仅临时保存'}</p><div class="grid single">${primary('close','继续游戏')+btn('history','对话历史')+btn('settings','游戏设置')+gameDisplay.button()+btn('home','返回主菜单')}</div>`
+ }else if(id==='new'){
+  title='重新开始？';inside='<p>当前剧情存档将被替换。</p>'+buttonRow(btn('close','取消'),primary('restart','重新开始'))
+ }
+ $('overlay').hidden=false;toHTML('overlay',`<section class="paper popup popup-${id}"><header>${back?btn(back,icon('back'),'round',false,'aria-label="返回"'):'<i></i>'}<h2>${title}</h2>${btn('close',icon('close'),'round',false,'aria-label="关闭"')}</header><div class="scroll">${inside}</div></section>`)
+ if(id==='history'){let el=document.querySelector('.scroll');el.scrollTop=el.scrollHeight}
+ 
+}
+function speedName(ms){return ms===0?'立即显示':(1000/ms).toFixed(0)+' 字 / 秒'}
+
+</script><script>
+// 此处一行就是一句原文。下标只用于布局和声音提示，不渲染序号。
+const regrets=`今天出门太急，早饭都没好好吃。
+上次忘了给小雷带他爱喝的冻柠茶。
+还有半杯茶放在办公桌上。
+早知道就不省那点钱了。
+还有好多地方没有去过。
+新买的衣服还没舍得穿。
+还有一本书没看完。
+上次路过的那家店，还想着改天进去看看。
+攒下来的工资还没来得及花。
+好久没有睡过一个自然醒的觉了。
+应该多拍几张照片的。
+应该多给家里打几个电话的。
+还没来得及跟朋友们道别。
+以前总觉得来日方长。
+还有好多人情没来得及还。
+还有几句谢谢一直没好意思说。
+有些人其实早就应该原谅了。
+有些气其实根本没必要生。
+浪费了好多本来可以开心度过的日子。
+香港还有那么多地方没有逛过。
+还没看到举报信发挥作用。
+还没看到那些坏人受到应有的惩罚。
+还没能堂堂正正地告诉师父，我是个好警察。
+还有好多东西没来得及跟师兄学会。
+还想再穿好多年的警服。
+还有没办完的案子。
+不知道那些受过委屈的人以后会怎么样。
+还想看看香港真正长治久安的那一天。
+明明答应过师兄，要做一辈子的好警察。
+好像不能再和他做搭档了。
+本来还想看看他有朝一日当上雷局的样子。
+还想等他升职的时候狠狠宰他一顿。
+早知道就多听他讲几句了。
+以前他说话的时候，我总是嫌他烦。
+那一次吵架，怎么一直没跟他道歉呢？
+有时候不该故意逗他生气。
+应该多夸夸他的。
+其实他抓头发真的挺好看的。
+忘了告诉他，他立正的时候特别帅。
+还没告诉他我是什么时候喜欢上他的。
+应该多叫几声小雷的。
+好像从来没认真给他过过一个生日。
+明明答应过陪他去太平山顶看日出。
+还想和他拍一张不用穿警服的合照。
+还想跟他一起放个长假。
+明明还有那么多顿饭可以一起吃。
+还想看看他不做警察的时候是什么样子。
+还没和小雷一起回湛江开肠粉店呢。
+还没想好退休以后要和他去哪里住。
+还没见过他长皱纹的样子。
+不知道他老了以后还会不会每天抓头发。
+不知道他白头发多了会不会偷偷去染。
+还想笑话他变成一个小老头。
+本来还想和他争一争谁活得更久。
+早知道今天出门的时候就多看他一眼了。
+应该再抱他一下的。
+应该好好跟他说声再见的。
+最后一次见面的时候，我是不是还在跟他犟嘴？
+他明明劝过我的。
+为什么这一次没有听他的话呢？
+如果再谨慎一点，是不是就能活着回去？
+为什么总觉得自己不会出事呢？
+忘了告诉他，不管发生什么都不是他的错。
+他那么聪明，应该不会把责任往自己身上揽吧？
+万一他看到我这个样子，会不会被吓到？
+不想让他最后记住的是我这么狼狈的样子。
+他会不会因为我挨处分？
+他以后遇到危险，还有没有人陪着他？
+他难过的时候会跟谁说呢？
+他那么要面子，哭的时候肯定又要躲着别人。
+以后没人跟他拌嘴了，他会不会觉得无聊？
+他下班的时候，还会不会习惯性地等我？
+他会不会一直留着我的东西？
+他以后想起我，能不能不要总是想起今天？
+忘了告诉他，遇见他是我特别幸运的一件事。
+还没有好好告诉他，这些年我过得有多开心。
+明明说好要在一起一辈子，怎么最后还是留他一个人呢？
+原来死真的有点疼。
+原来我没有自己想象中那么想得开。
+要是今天还能回家就好了。
+我还想再陪小雷久一点。
+或许，你最遗憾的事，就是没有和小雷一起看到香港的明天。`.split('\n')
+const farewellLines=["子弹贯穿身体的那个瞬间，你后悔了82次。", "却每一次都来不及了。"]
+const cues82={
+ fast:43.32,cut:52.00,black:55.70,door:73.13,end:74.98,
+ narration:[[65.35,66.13,68.77,69.59],[69.85,70.61,72.20,72.99]],
+ // 第 55 句与 60.07 秒的快板起音同时出现，最后一句等前面的文字消失再独立出现。
+ starts:[5.56,7.65,9.65,11.62,13.47,15.23,16.82,18.22,19.48,20.69,
+ 21.83,22.87,23.84,24.75,25.60,26.38,27.10,27.76,28.39,28.99,
+ 29.56,30.11,30.63,31.12,31.59,32.04,32.46,32.88,33.31,33.82,
+ 34.33,34.78,35.19,35.59,35.98,36.36,36.74,37.12,37.49,37.85,
+ 38.22,38.57,38.93,39.28,39.64,39.98,40.33,40.66,41.08,41.51,
+ 41.91,42.29,42.66,42.99,43.32,43.79,44.22,44.63,45.03,45.42,
+ 45.80,46.16,46.53,46.88,47.24,47.58,47.92,48.25,48.58,48.90,
+ 49.22,49.52,49.83,50.12,50.42,50.70,50.99,51.26,51.52,51.76,
+ 52.00,57.15]
+}
+
+</script><script>
+// 音乐从原曲 16.75 秒开始，快板重音位于演出的 43.32 秒。
+// 用同一音频时钟安排配乐、渐弱与画面，不依赖页面定时器。
+function createScore(){
+ const sourceIn=60.07-cues82.fast
+ let pcm,sources=[],master,context,pending,retryAt=0
+ function load(){
+  const {ac}=sound.channels()
+  if(!ac)return
+  context=ac
+  if(pcm||pending||Date.now()<retryAt)return pending
+  // 网络版只在剧情进入后半段时请求，单文件版共用同一段压缩音乐。
+  pending=(async()=>{
+   const aborter=new AbortController(),timeout=setTimeout(()=>aborter.abort(),24000)
+   try{
+    const response=await fetch(cueURL,{signal:aborter.signal})
+    if(!response.ok)throw Error('audio '+response.status)
+    const buffer=await response.arrayBuffer()
+    const decoded=await new Promise((ok,fail)=>ac.decodeAudioData(buffer,ok,fail))
+    if(decoded.duration<sourceIn+cues82.end)throw Error('short audio')
+    pcm=decoded
+   }catch{
+    retryAt=Date.now()+1200
+   }finally{
+    clearTimeout(timeout)
+    pending=null
+   }
+  })()
+  return pending
+ }
+ function cut(){
+  for(const n of sources){try{n.stop();n.disconnect()}catch{}}
+  sources=[];master?.disconnect();master=null
+ }
+ function play(position){
+  const waiting=load()
+  if(!context)return
+  cut()
+  const ac=context,start=ac.currentTime+.035
+  master=ac.createGain();master.connect(sound.channels().main)
+  const bus=master
+  function layer(buffer,sourceIn,from,to,curve,volume){
+   if(!volume||!buffer||master!==bus)return
+   const time=Math.max(from,position,position+ac.currentTime-start+.01)
+   if(time>=to)return
+   const at=t=>start+t-position
+   const node=ac.createBufferSource(),gain=ac.createGain()
+   node.buffer=buffer;node.connect(gain).connect(master)
+   const v=gain.gain;v.value=0
+   let base=curve[0][1]
+   for(let i=1;i<curve.length;i++){
+    const [a,x]=curve[i-1],[b,y]=curve[i]
+    if(time>=b)base=y
+    else if(time>=a)base=x+(y-x)*(time-a)/(b-a)
+   }
+   v.setValueAtTime(base*volume,at(time))
+   for(const [t,g] of curve)if(t>time)v.linearRampToValueAtTime(volume*g,at(t))
+   node.start(at(time),sourceIn+time-from,to-time);sources.push(node)
+  }
+  const {fast,cut:still,black,starts,narration,door,end}=cues82
+  // 第 81 句只停文字。用同一条音轨跨过黑屏和旁白，随大厅恢复淡至零。
+  function musicLayers(){
+   if(!pcm||master!==bus)return
+   const curve=[
+    [0,0],[1.55,.55],[6,.52],[18,.47],[30,.43],[38,.40],[42.9,.38],[fast,.33],
+    [46,.295],[still,.25],[black,.207],[starts[81],.191],[63.5,.152],
+    [narration[0][0],.138],[narration[1][0],.112],[door,.079],
+    [door+(end-door)*.44,.043],[door+(end-door)*.79,.009],[end,0]
+   ]
+   layer(pcm,sourceIn,0,end,curve,cfg.music/100)
+  }
+  if(pcm)musicLayers()
+  else waiting?.then(musicLayers)
+  return start
+ }
+ function stop(){
+  if(!master)return
+  const bus=master,nodes=sources,t=context.currentTime
+  master=null;sources=[]
+  // 主动跳过仍立即恢复交互，余音另行淡出，不截断波形。
+  bus.gain.setValueAtTime(1,t)
+  bus.gain.linearRampToValueAtTime(0,t+.42)
+  for(const src of nodes)try{src.stop(t+.43)}catch{}
+  setTimeout(()=>{bus.disconnect();nodes.forEach(src=>src.disconnect())},600)
+ }
+ return {load,play,stop}
+}
+
+</script><script>
+// 这一幕只有一个剧情出口。所有视觉状态都可以从同一时刻重建。
+const cinema=(()=>{
+ const score=createScore(),T=cues82,controlLabels=['静音','减少动态效果','暂停','跳过演出']
+ const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n))
+ const ease=n=>{n=clamp(n);return n*n*(3-2*n)}
+ const ramp=(n,a,b)=>ease((n-a)/(b-a))
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let box,black,cloud,count,last,narration,tools,entries,observer,loop,toolTimer,ac,base,offset
+ let userPaused=false,paused=false,reduced,returning=false,ready=false,frozen=0,lastWrite=-1,hidden=false
+ const clock=()=>ac?ac.currentTime:performance.now()/1000
+ const time=()=>paused?frozen:offset+Math.max(0,clock()-base)
+ const show=(el,a)=>{a=clamp(a).toFixed(3);if(el._a!==a){el.style.opacity=a;el._a=a}}
+ function make(parent,tag,cls,text=''){
+  const n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n
+ }
+ // 以正文实际宽度分布，先保留五个重音句的位置，再按出现时间从中心选点。
+ function layout(){
+  if(!box)return
+  const W=box.clientWidth,H=box.clientHeight
+  if(!W||!H)return
+  let seed=9527
+  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+  const scale=Math.min(W,H*2.18),bounds=[],margin=Math.max(9,W*.023)
+  const key={29:[.42,.25],31:[.68,.68],48:[.50,.495],50:[.27,.79],81:[.52,.40]}
+  const first=[[.48,.49],[.55,.59],[.45,.39],[.58,.31],[.38,.67],[.30,.53],[.72,.56]]
+  for(const e of entries){
+   const i=e.i,hero=key[i]
+   const ratio=hero?(i===48?.0315:i===81?.036:.0285):i<7?.0248:i<20?.0204+rand()*.003:.0136+rand()*.0067
+   e.fs=clamp(scale*ratio,hero?16:i<=7?14:10,hero?54:38)
+   e.el.style.fontSize=e.fs+'px';e.el.style.letterSpacing=hero?'.055em':'.033em'
+   e.el.style.zIndex=hero?''+(110+i):''+i
+   e.distance=(rand()-.5)*Math.min(12,W*.016)
+   e.low=(hero?.49:.2+rand()*.21)
+  }
+  for(const e of entries){
+   const w=e.el.offsetWidth,h=e.el.offsetHeight
+   const fit=Math.min(1,(W-margin*2-5)/w)
+   e.w=w*fit;e.h=h*fit;e.fs*=fit
+  }
+  const order=entries.slice().sort((a,b)=>Number(Boolean(key[b.i]))-Number(Boolean(key[a.i])))
+  for(const e of order){
+   const {i,w,h}=e
+   const x0=w/2+margin+4,y0=h/2+H*.032+3
+   let best=Infinity,pos
+   const hero=key[i],early=first[i-1],q=Math.min(1,.18+i*.027)
+   for(let k=0;k<(hero?1:110);k++){
+    let px=hero?hero[0]:early?early[0]+(rand()-.5)*.18:.5+q*(rand()-.5)
+    let py=hero?hero[1]:early?early[1]+(rand()-.5)*.18:.5+q*(rand()-.5)
+    if(i===1){px=.50;py=.49}
+    const x=clamp(px*W,x0,W-x0),y=clamp(py*H,y0,H-y0)
+    let cost=0
+    for(const prior of bounds){
+     const dx=(prior.w+w)*.5-Math.abs(x-prior.x),dy=(prior.h+h)*.5-Math.abs(y-prior.y)
+     if(dx<-4||dy<-3)continue
+     const risk=prior.hero?(i<16?1.1:i>54&&prior.i!==81?2.6:24):Math.abs(prior.i-i)<5?15:1
+     cost+=Math.min(w,dx+4)*(dy+3)*risk
+    }
+    if(early)cost+=Math.abs(px-early[0])*180+Math.abs(py-early[1])*190
+    if(cost<best){best=cost;pos={w,h,x,y,i,hero}}
+    if(cost===0)break
+   }
+   bounds.push(pos)
+   e.el.style.fontSize=e.fs+'px'
+   e.el.style.left=pos.x+'px';e.el.style.top=pos.y+'px'
+   e.distance=clamp(e.distance,-pos.x+w/2+margin,W-pos.x-w/2-margin)
+  }
+  paint(time())
+ }
+ function paint(t){
+  const fade=(a,b,c,d)=>ramp(t,a,b)*(1-ramp(t,c,d))
+  show(black,ramp(t,0,1.55)*(1-ramp(t,T.door,T.end)))
+  show(count,fade(1.38,2.26,4.30,5.26))
+  show(cloud,1-ramp(t,T.cut+.85,T.black))
+  if(t>=T.starts[0]&&t<T.black){
+   const held=Math.min(t,T.cut)
+   for(const e of entries){
+    const age=held-e.start
+    if(age<0){show(e.el,0);continue}
+    const i=e.i,hero=e.hero
+    const len=i<=6?.83:i<25?.48:i<55?.29:.18
+    const a=i===81?1:ramp(age,0,len)
+    const hold=i===48?2.67:hero?1.78:i<7?1.85:i<25?1.15:i<55?.72:.5
+    const decay=ramp(age,hold,hold+(i<20?.94:.52))
+    show(e.el,a*(1-decay+decay*e.low))
+    const dx=!reduced&&i<81?(1-a)*e.distance:0
+    const tr=dx?`translateX(${dx.toFixed(1)}px)`:'none'
+    if(e.transform!==tr){e.el.style.transform=tr;e.transform=tr}
+   }
+  }
+  show(last,fade(T.starts[81],59.03,63.5,65.15))
+  narration.forEach((el,i)=>show(el,fade(...T.narration[i])))
+  if(t>=1.55&&!ready){
+   ready=true
+   $('bar').hidden=true;toHTML('bar','');toHTML('scene','');actors()
+   $('game').className='farewell'
+  }
+  if(t>=T.door&&!returning){
+   returning=true;actors('lei')
+  }
+ }
+ function saveTime(t){
+  if(!box)return
+  s.filmTime=clamp(t,0,T.end);flush()
+ }
+ function frame(){
+  if(!box||paused)return
+  const t=time()
+  paint(t)
+  if(t>=T.end){finish();return}
+  if(Math.floor(t/3)!==lastWrite){lastWrite=Math.floor(t/3);saveTime(t)}
+  loop=requestAnimationFrame(frame)
+ }
+ function labels(){
+  const b=tools.children
+  b[0].innerHTML=icon(cfg.mute?'mute':'sound')
+  b[0].setAttribute('aria-label',cfg.mute?'开启声音':'静音')
+  b[1].setAttribute('aria-pressed',String(reduced))
+  b[1].textContent=reduced?'已减弱动态':'减少动态'
+  b[2].textContent=userPaused?'继续':'暂停'
+  b[2].setAttribute('aria-label',userPaused?'继续演出':'暂停')
+  for(const item of b)item.title=item.getAttribute('aria-label')
+ }
+ function reveal(){
+  if(!box)return
+  clearTimeout(toolTimer);tools.classList.add('show')
+  if(!paused)toolTimer=setTimeout(()=>tools?.classList.remove('show'),2100)
+ }
+ function syncPause(){
+  if(!box)return
+  const hold=userPaused||hidden||document.hidden
+  if(hold!==paused){
+   if(hold){
+    frozen=time();paused=true;cancelAnimationFrame(loop)
+    if(ac)ac.suspend().catch(()=>{})
+    saveTime(frozen)
+   }else{
+    offset=frozen;base=clock();paused=false
+    if(ac)ac.resume().catch(()=>{})
+    frame()
+   }
+  }
+  if(box){labels();reveal()}
+ }
+ function press(i){
+  if(!box)return
+  if(i===3){finish();return}
+  if(i===2){userPaused=!userPaused;syncPause();return}
+  if(i===0){cfg.mute=!cfg.mute;sound.adjust()}
+  if(i===1){cfg.reduce=reduced=!reduced;paint(time())}
+  save('options',cfg);labels();reveal()
+ }
+ function start(){
+  if(box)return
+  reduced=cfg.reduce??motion.matches
+  returning=ready=hidden=userPaused=paused=false;lastWrite=-1
+  offset=clamp(s.filmTime||0,0,T.end-.01)
+  if(!$('words')||$('game').dataset.scene!=='palms'){
+   $('game').className='palms dialog';actors()
+   toHTML('scene','<div class="dialogue narration"><span id="words">'+story.palms[2].at(-1).slice(1)+'</span></div>')
+  }
+  $('game').dataset.scene='farewell';$('game').inert=true
+  box=make($('screen'),'section','cinema');box.id='cinema'
+  black=make(box,'div','blackout')
+  count=make(box,'div','largeNumber','82')
+  cloud=make(box,'div','regrets')
+  entries=regrets.slice(0,81).map((text,j)=>{
+   const i=j+1,hero=[29,31,48,50,81].includes(i)
+   return {el:make(cloud,'span',hero?'stress':'',text),i,start:T.starts[j],hero}
+  })
+  last=make(box,'div','finalThought')
+  const sentence=regrets[81],splitAt=sentence.indexOf('就是')
+  for(const line of [sentence.slice(0,splitAt),sentence.slice(splitAt)])make(last,'span','',line)
+  narration=farewellLines.map(line=>make(box,'div','lastNarration',line))
+  tools=make(box,'nav','cinemaControls')
+  controlLabels.forEach((label,i)=>{
+   const el=make(tools,'button','',i===3?'跳过':label)
+   el.setAttribute('aria-label',label)
+   el.onclick=()=>press(i)
+  })
+  box.addEventListener('pointermove',reveal)
+  box.addEventListener('pointerdown',reveal)
+  box.addEventListener('focusin',reveal)
+  sound.set('cinema')
+  ac=sound.channels().ac
+  // 初次排版可能要等待系统字体，布局耗时不占用开场渐变和配乐的长度。
+  frozen=offset;paused=true
+  labels();layout()
+  base=score.play(offset)??clock();paused=false;reveal()
+  observer=new ResizeObserver(()=>layout());observer.observe(box)
+  frame();if(document.hidden)syncPause()
+ }
+ function stop(){
+  if(!box)return
+  clearTimeout(toolTimer);cancelAnimationFrame(loop);observer.disconnect()
+  score.stop();box.remove();box=tools=entries=cloud=last=narration=black=count=null
+  $('game').inert=false
+  if(ac&&ac.state==='suspended'&&!document.hidden)ac.resume().catch(()=>{})
+ }
+ function finish(){
+  if(!box)return
+  const t=time()
+  if(t>=T.starts[81])s.log.push('*'+regrets[81])
+  farewellLines.forEach((line,i)=>{if(t>=T.narration[i][0])s.log.push('*'+line)})
+  stop()
+  delete s.filmTime;go('hug')
+ }
+ document.addEventListener('keydown',e=>{
+  if(!box||e.repeat||e.key==='Escape'&&gameDisplay.active())return
+  if(e.key==='Escape'||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();press(2)}
+  if(e.key==='Tab')reveal()
+ })
+ document.addEventListener('visibilitychange',syncPause)
+ const sleep=()=>{if(box){hidden=true;syncPause()}}
+ const restore=()=>{if(box){hidden=false;syncPause()}}
+ window.addEventListener('pagehide',sleep)
+ document.addEventListener('freeze',sleep)
+ window.addEventListener('pageshow',restore)
+ document.addEventListener('resume',restore)
+ return {load:score.load,start,stop,get active(){return !!box},get seconds(){return box?time():0}}
+})()
+
+</script><script>
+// 轮回凭证与片尾共用 end 存档。重进这个存档时从凭证开始，片尾曲不中断。
+const endRoll=(()=>{
+ const rollAt=7.2,travel=32,hold=3.5,finish=rollAt+travel+hold
+ let dispose=null
+ const ease=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)}
+ function start(){
+  const stage=$('scene'),ticket=stage.querySelector('.finale')
+  const reduced=cfg.reduce??matchMedia('(prefers-reduced-motion: reduce)').matches
+  const create=(parent,tag,cls,text)=>{
+   const n=document.createElement(tag);n.className=cls
+   if(text)n.textContent=text
+   parent.append(n);return n
+  }
+  const view=create(stage,'section','creditView')
+  view.setAttribute('aria-label','片尾致谢')
+  const mask=create(view,'div','creditMask'),track=create(mask,'div','creditTrack')
+  if(reduced)track.classList.add('creditStill')
+  const blocks=creditText.split('\n\n').map((paragraph,i)=>{
+   const node=create(track,'div','creditBlock')
+   for(const [j,line] of paragraph.split('\n').entries()){
+    if(i===1){
+     const row=create(node,'div','creditBy')
+     const [role,names]=line.split('｜')
+     create(row,'span','creditRole',role+'｜')
+     create(row,'span','creditNames',names)
+    }else if(i===2&&j===1){
+     // 只换行，不改原句、标点和用词。
+     const lines=line.replace('其实哪怕','\n其实哪怕').replace('未竟的理想','\n未竟的理想').replace('皆是我们','\n皆是我们')
+     for(const part of lines.split('\n'))create(node,'div','creditLine',part)
+    }else create(node,'div','creditLine',line)
+   }
+   return node
+  })
+  const last=blocks.at(-1)
+  const controls=create(view,'nav','rollTools')
+  const toggle=create(controls,'button','rollToggle','暂停')
+  const skip=create(controls,'button','rollSkip','跳过')
+  const back=create(view,'button','rollHome','返回主菜单')
+  back.dataset.a='home';back.hidden=true
+  let h,dist,elapsed=0,base=performance.now(),raf,fade,paused=false,done=false,away=document.hidden
+  function layout(){
+   h=view.clientHeight
+   dist=h+last.offsetTop+last.offsetHeight/2-h*.47
+   paint(elapsed)
+  }
+  function paint(t){
+   ticket.style.opacity=1-ease((t-5.6)/1.25)
+   ticket.hidden=t>=7
+   mask.style.visibility=t<rollAt?'hidden':'visible'
+   const u=Math.max(0,Math.min(1,(t-rollAt)/travel))
+   if(reduced){
+    const stops=[0,.13,.26,.57,.73,.88,1]
+    blocks.forEach((el,i)=>{
+     const out=el===last?1:ease((stops[i+1]-u)/.018)
+     el.style.opacity=out*ease((u-stops[i])/.018)
+    })
+   }else{
+    // 全程匀速上移，仅最后一小段平缓减速，让最后两行停在画面中央。
+    const progress=(u<.94?u:.97-(1-u)**2/.12)/.97
+    track.style.transform='translate3d(0,'+(h-dist*progress)+'px,0)'
+   }
+  }
+  function run(now){
+   if(done||away||paused)return
+   elapsed=Math.min(finish,elapsed+Math.max(0,now-base)/1000);base=now
+   paint(elapsed)
+   if(elapsed>=finish)complete()
+   else raf=requestAnimationFrame(run)
+  }
+  function complete(){
+   if(done)return
+   done=true;clearTimeout(fade);cancelAnimationFrame(raf)
+   elapsed=finish;paint(elapsed)
+   controls.hidden=true;back.hidden=false
+   track.style.willChange='auto'
+   if(paused&&!away)resumeSong()
+  }
+  function show(){
+   if(done)return
+   controls.classList.add('visible');clearTimeout(fade)
+   if(!paused)fade=setTimeout(()=>controls.classList.remove('visible'),2300)
+  }
+  function resumeSong(){
+   const song=$('ending')
+   if(song.paused&&!song.ended)song.play()?.catch(()=>{})
+  }
+  function sync(){
+   if(done)return
+   cancelAnimationFrame(raf)
+   if(away||paused)$('ending').pause()
+   else{base=performance.now();raf=requestAnimationFrame(run);resumeSong()}
+  }
+  function pause(){
+   if(done)return
+   paused=!paused;toggle.textContent=paused?'继续':'暂停'
+   sync();show()
+  }
+  function visibility(){away=document.hidden;sync()}
+  function key(e){
+   if(done||e.repeat||e.target.closest?.('button'))return
+   if(e.key===' '){e.preventDefault();pause()}
+   if(e.key==='Tab')show()
+  }
+  view.addEventListener('pointermove',show)
+  view.addEventListener('pointerdown',show)
+  toggle.onclick=pause;skip.onclick=complete
+  document.addEventListener('visibilitychange',visibility)
+  document.addEventListener('keydown',key)
+  const resize=new ResizeObserver(layout)
+  resize.observe(view);resize.observe(last)
+  layout();sync()
+  dispose=()=>{
+   done=true;clearTimeout(fade);cancelAnimationFrame(raf);resize.disconnect()
+   document.removeEventListener('visibilitychange',visibility)
+   document.removeEventListener('keydown',key)
+   view.remove()
+  }
+ }
+ function stop(){dispose?.();dispose=null}
+ return {start,stop}
+})()
+
+</script><script>
+const action={
+ start(){if(read('run'))panel('new');else start()},
+ restart(){start()},continue(){resume()},home:toHome,close(){closePanel()},
+ windowed(){closePanel(false);fx('click')},
+ fullscreen(){gameDisplay.toggle();fx('click')},
+ mute(){cfg.mute=!cfg.mute;sound.adjust();save('options',cfg);toolbar();if(!cfg.mute)fx('tap')},
+ next(){advance()},
+ file(){
+  const id=s.at
+  if(id==='desk'){s.page=0;fx('file')}
+  if(id==='refile')fx('file')
+  go({take:'myGrade',desk:'deck',donkey:'donkeySheet',refile:'returned'}[id])
+ },
+ flip:turnSheet,prev(){if(s.page>0){s.page--;go('deck')}},
+ found(){go('three')},readMine(){go('deskTalk')},donkeyRead(){go('seeDonkey')},
+ wait(){fx('page');go('date'+s.at.at(-1))},
+ pick(i){
+  let j=+s.at.at(-1),id='branch'+j+i
+  go(id)
+ },
+ guess(){if(s.at!=='guess3')fx('paper');go(['bad','ask5','rating','hate'][+s.at.at(-1)])},
+ act(){if(s.at==='approach')fx('step');go(actions[s.at][1])},
+ readLei(){fx('paper');go('askWhy')},
+ turn(){
+  if(s.at==='sandToy')go('toyTurn')
+  else if(s.at==='sandStand')go('standTurn')
+ },
+ stamp(){if(s.at==='confirm')go('stamp')}
+}
+for(const id of ['settings','history','pause','read'])action[id]=i=>panel(id,i)
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button[data-a]');if(!b||b.disabled||modal&&!$('overlay').contains(b))return
+ sound.wake()
+ let [a,i]=b.dataset.a.split(':')
+ if(a==='start')fx('air')
+ if(['settings','pause','history','read','close','home','restart','continue'].includes(a))fx('click')
+ if(a==='next'&&music()==='early')fx('tap')
+ if(a==='pick'&&music()!=='silent')fx('click')
+ action[a]?.(Number(i))
+})
+document.addEventListener('input',e=>{
+ const el=e.target,k=el.dataset.setting
+ if(!k)return
+ cfg[k]=k==='speed'?90-el.value:+el.value
+ $('v'+k).textContent=k==='speed'?speedName(cfg.speed):cfg[k]+'%'
+ save('options',cfg);sound.adjust()
+})
+document.addEventListener('keydown',e=>{
+ if(cinema.active||e.key==='Escape'&&gameDisplay.active())return
+ if(e.key==='Escape'){if(modal)closePanel();else if(!home&&!$('bar').hidden)panel('pause');return}
+ if((e.key==='Enter'||e.key===' ')&&!e.repeat&&!modal&&!home&&$('words')&&e.target===document.body){e.preventDefault();sound.wake();advance()}
+})
+document.addEventListener('visibilitychange',()=>{
+ if(!home&&!modal&&isAuto()){if(document.hidden){clearTimeout(timer);clearInterval(typist)}else draw()}
+})
+window.addEventListener('pagehide',flush)
+draw()
+gameDisplay.offer()
+
+</script>
+</body></html>
