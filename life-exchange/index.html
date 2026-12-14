@@ -1055,6 +1055,25 @@ body:has(#game:is(.falling,.clouds,.overClouds,.feathers,.door,.hand)){backgroun
 @media(prefers-reduced-motion:reduce){
  #game .pairedSheet .printRow .fingerMark{animation:none!important}
 }
+
+/* 四项沿用原版选项，位置固定。排除后原位划掉，最后只留下一个问题。 */
+#game .guessOptions,#game .finalChoice{
+ width:min(81cqw,91cqh,690px);gap:2.1cqh
+}
+#game .guessOptions button,#game .finalChoice button{
+ font-size:clamp(14px,min(4.35cqh,4cqw),27px);padding:.4em 1em;
+ min-height:clamp(35px,11.4cqh,84px);line-height:1.4
+}
+#game .guessOptions button:disabled{
+ background:#e2d4b8;color:#766654;cursor:default;opacity:1;
+ box-shadow:inset 0 0 0 max(2px,.5cqh) #6a5340,inset 0 0 0 max(3px,.8cqh) #c09e71
+}
+#game .guessOptions button:disabled span{position:relative}
+#game .guessOptions button:disabled span::after{
+ content:"";position:absolute;left:-.46em;right:-.46em;top:50%;height:max(2px,.31cqh);
+ background:#9a4636;transform:rotate(-3deg);pointer-events:none
+}
+#game .finalChoice button{min-height:clamp(44px,13cqh,92px)}
 </style></head>
 <body>
 <audio id="early" preload="none" loop playsinline src="audio/early-e7d78bec6187.m4a"></audio>
@@ -1365,7 +1384,7 @@ const story={
 雷行。
 张那就办呗。
 天不过，唯有真心承认分数，才可以转世成功哦。`],
- guessLead:['guess0','both',`张来你等一下，我来的时候你怎么不跟我说呢？
+ guessLead:['guessMenu','both',`张来你等一下，我来的时候你怎么不跟我说呢？
 天你来的时候一脸没打算转世的样子我急啥呢。
 张你这叫玩忽职守！
 天我这叫资源合理分配，你滚一边子去。
@@ -1383,20 +1402,20 @@ const story={
 张死了还得做阅读理解。
 *你把自己的成绩单摊开，雷淞然也将他的放在旁边。
 *82和3，差距未免有点太明显。
-*究竟是什么东西，你会拥有82，而雷淞然却只有3呢？
-雷难道是我做的坏事的数量？`],
+*究竟是什么东西，你会拥有82，而雷淞然却只有3呢？`],
+ badLead:['bad','both',`雷难道是我做的坏事的数量？`],
  bad:['drop0','both',`*你举着自己的82，在边上给了他一下。
 张你有病啊？
 天非也非也。`],
- love:['guess1','both',`*雷淞然又看了看自己的成绩单。
+ love:['ask5','both',`*雷淞然又看了看自己的成绩单。
 雷那是我谈恋爱的次数？`],
  noLove:['drop1','both',`*天使分毫不受你们二人影响，维持微笑。
 天不是。`],
- tiredGuess:['guess2','both',`张我们可以不玩海龟汤、了、吗——？
+ soupPause:['guessMenu','both',`张我们可以不玩海龟汤、了、吗——？
 天再想想呢。
 *答案千千万万种，没有提示亦没有线索，这样揣测就算是天才也要猜一万年。
-*雷淞然吸气，叹气。
-雷也不一定非得是哪件事的数量吧？
+*雷淞然吸气，叹气。`],
+ tiredGuess:['rating','both',`雷也不一定非得是哪件事的数量吧？
 雷那这就是人生评分呀，还能有什么？
 雷看看这一辈子到底过得怎么样。`],
  rating:['sad','both',`张你给香港岛炸了是怎么的？
@@ -1449,14 +1468,14 @@ const story={
 *你一时不知道该说什么。`],
  interruptGuess:['drop2','both',`天那个……
 天不是人生评分哦。`],
- hateLead:['guess3','both',`*你这才想起，差点忘了正事，你们是在猜测分数的含义。
+ comfort:['finish2','both',`*你这才想起，差点忘了正事，你们是在猜测分数的含义。
 张听见没？根本就不是那么回事儿。
 张再说了，就算真是人生评分，你过得好不好，也不是这一张纸能决定的。
 *你轻轻拍了拍雷淞然的肩膀。
 张别自己给自己定罪啊。
 *雷淞然看了你一会儿，轻轻点了点头。
-*你松开他的手，他重新拿起了桌上的成绩单。
-雷如果真要让我数一数……
+*你松开他的手，他重新拿起了桌上的成绩单。`],
+ hateLead:['hate','both',`雷如果真要让我数一数……
 雷那些害你离去的人……
 *他忽然福至心灵一般，转向天使。
 雷是不是这一生恨过的人？`],
@@ -1489,7 +1508,7 @@ const story={
 *怎么可以连下一辈子，都由别人这样轻飘飘地决定？
 *愈想愈觉得荒唐，愈看沙漏愈感到愤怒。
 *世道耍你一回，难道天堂也要耍你一回？`],
- standUp:['beforeTruth','both',`*你咬咬牙，竟当着天使的面将臂一伸，抓住桌上的沙漏，翻了过来。
+ standUp:['afterSand','both',`*你咬咬牙，竟当着天使的面将臂一伸，抓住桌上的沙漏，翻了过来。
 *沙粒重新落下，时间仿佛于停滞一瞬之后重启。
 天诶！！！
 *你不肯放开手，声音低哑坚定。
@@ -1504,8 +1523,9 @@ const story={
 天吓唬你们的。
 天一个人能在我这儿待上几十年，我KPI都完不成了，烦死你们这群拖延症了。
 *你这才松开手。
-*天使将沙漏拿了回去。
-天原本是不应该告诉你们的，数字的含义都在你们自己心里。
+*天使将沙漏拿了回去。`],
+ finalQuestion:['explain','both',`张这些都不是的话那是什么？`],
+ explain:['beforeTruth','both',`天原本是不应该告诉你们的，数字的含义都在你们自己心里。
 天不过既然你们都猜不出来，那我就大发慈悲地告诉你们。`],
  truth:['numbers','both',`天其实数字，是你们这一生后悔的次数。`],
  handsOff:['answer','both',`天还有，不许再玩我沙漏了！
@@ -1883,7 +1903,7 @@ const sound=(()=>{
   music.gain.setTargetAtTime(mode==='piano'?cfg.music/100:0,t,mode==='piano'?.23:mode==='cinema'?.55:.13)
  }
  // 只在这轮猜测延长钢琴余音。保持后续原节拍，不重启琴句。
- const guessScenes=new Set(['sad','catchBreath','lastSight','near','close','stillness','interruptGuess','drop2','hateLead','guess3','hate','kindness','goodCop','drop3'])
+ const guessScenes=new Set(['guessMenu','badLead','bad','drop0','love','ask5','branch50','branch51','branch52','noLove','drop1','soupPause','tiredGuess','rating','sad','catchBreath','lastSight','near','close','stillness','interruptGuess','drop2','comfort','hateLead','hate','kindness','goodCop','drop3','finalPrompt','finalQuestion','explain'])
  const guessUnderscore=()=>mode==='piano'&&!home&&guessScenes.has(s.at)
  function tone(f,len,vol,at=0,type='sine',end=0,bus=effects,sustain=false){
   if(!ac)return
@@ -2117,7 +2137,48 @@ const card=(title,body,kind='',tag='人生交换处')=>`<section class="paper ${
 const buttonRow=(...items)=>'<div class="actions">'+items.join('')+'</div>'
 const primary=(a,t)=>btn(a,t,'primary')
 const grid=(rows,id,cl='')=>'<div class="grid '+cl+'">'+rows.map((x,i)=>btn(id+':'+i,x)).join('')+'</div>'
-function fresh(){return {edition:3,at:'intro',i:0,ch:0,page:0,log:[]}}
+function fresh(){return {edition:3,at:'intro',i:0,ch:0,page:0,log:[],guessed:[],sandDone:false}}
+
+// 完成整段对白再记一次否定。菜单重绘、查看历史和暂停时不推进剧情。
+const guessStarts=['badLead','love','tiredGuess','hateLead']
+function finishGuess(n){
+ if(!s.guessed.includes(n))s.guessed.push(n)
+ if(s.guessed.length>=2&&!s.sandDone)return go('sand')
+ go(s.guessed.length===guesses.length?'finalPrompt':'guessMenu')
+}
+function afterSand(){
+ s.sandDone=true
+ if(s.guessed.length===guesses.length)return go('finalPrompt')
+ // 旧档可能已读过原先排在第三轮之前的对话。
+ go(s.log.includes(story.soupPause[2][0])?'guessMenu':'soupPause')
+}
+
+// 原版四轮顺序固定。旧存档按停下的位置还原已完成的猜测，保留当前台词。
+function restoreGuesses(){
+ if(Array.isArray(s.guessed))return
+ const id=s.at
+ let count=0
+ if(['love','guess1','ask5','noLove','drop1'].includes(id)||id.startsWith('branch5'))count=1
+ if(['tiredGuess','guess2','rating','sad','catchBreath','lastSight','near','close','stillness','interruptGuess','drop2'].includes(id))count=2
+ if(['guess3','hate','kindness','goodCop','drop3'].includes(id))count=3
+ if(['sand','glassHalf','ask6','tired','sandStand','standTurn','standUp','beforeTruth','truth','numbers','handsOff'].includes(id)||id.startsWith('branch6')||s.ch>=5)count=4
+ if(id==='guessLead'&&s.i>=19){s.at='badLead';s.i=0}
+ if(id==='hateLead'){
+  if(s.i<7){count=2;s.at='comfort'}
+  else{count=3;s.i-=7}
+ }
+ if(id==='tiredGuess'){
+  if(s.i<4)s.at='soupPause'
+  else s.i-=4
+ }
+ if(id==='standUp'&&s.i>=16){s.at='explain';s.i-=16}
+ if(/^guess[0-3]$/.test(id)){
+  s.at=['bad','ask5','rating','hate'][count];s.i=0
+  if(story[s.at])s.log.push(story[s.at][2][0])
+ }
+ s.guessed=[0,1,2,3].slice(0,count)
+ s.sandDone=count===4&&(['explain','beforeTruth','truth','numbers','handsOff'].includes(s.at)||s.ch>=5)
+}
 function flush(){if(!home&&s)save('run',s)}
 function start(){closePanel(false);s=fresh();home=false;go('intro')}
 function resume(){
@@ -2145,10 +2206,11 @@ function resume(){
  }
  if(s.at==='sandEnd'){s.at='door';s.i=0}
  if(s.at==='known'){s.at='answer';s.i=0}
+ restoreGuesses()
  s.log=s.log.map(v=>v.startsWith('*为了调查警局内部')?story.intro[2][2]:v)
  // 旧存档以台词匹配当前位置，去掉本版已删去的旁白。
  if(/^(burst|float\d+|wave|disperse)$/.test(s.at)){s.at='farewell';s.i=0}
- if(!story[s.at]&&!cues[s.at]&&!actions[s.at]&&!/^(ask[0-7]|guess[0-3]|wait[0-3]|desk|take|mine|donkey|donkeySheet|deck|refile|pick|confirm|sandToy|sandStand|farewell|end)$/.test(s.at)){
+ if(!story[s.at]&&!cues[s.at]&&!actions[s.at]&&!/^(ask[0-7]|guessMenu|finalPrompt|wait[0-3]|desk|take|mine|donkey|donkeySheet|deck|refile|pick|confirm|sandToy|sandStand|farewell|end)$/.test(s.at)){
   s.at=chapterStart[s.ch]||'intro';s.i=0
  }
  // 读档时同步旧旁白。停在已删首句的存档从新的第一句继续。
@@ -2180,7 +2242,7 @@ function resume(){
  // 仅当旧档正好停在被改写或删掉的句子上时，校准当前句和历史末条。
  // 等候段末两句已合并，评分段原第 6 句已删，原第 16 句前移。
  if(lines&&last&&!lines.includes(last)){
-  const revised={intro:[4],branch10:[0],returned:[15],year1:[2],waitingYears:[1,2,3],hearLift:[1],stranger:[1],knownElder:[7,8],watchDoor:[0,1],guessLead:[17,18,19],sad:[5,15],hateLead:[0]}
+  const revised={intro:[4],branch10:[0],returned:[15],year1:[2],waitingYears:[1,2,3],hearLift:[1],stranger:[1],knownElder:[7,8],watchDoor:[0,1],guessLead:[17,18],sad:[5,15],comfort:[0]}
   if(revised[s.at]?.includes(s.i)){
    if((s.at==='waitingYears'&&s.i===3)||(s.at==='sad'&&s.i===15))s.i--
    s.log[s.log.length-1]=lines[s.i]
@@ -2207,6 +2269,8 @@ function enter(){
  draw()
 }
 function go(id){
+ if(/^finish[0-3]$/.test(id))return finishGuess(Number(id.at(-1)))
+ if(id==='afterSand')return afterSand()
  if(id==='farewell')s.filmTime=0
  let ch=chapterStart.indexOf(id);if(ch>=0)s.ch=ch
  s.at=id;s.i=0;enter()
@@ -2233,8 +2297,9 @@ function music(){
  if(s.ch<3)return 'early'
  if(s.ch===3)return ['reunion','counter','push'].includes(id)?'piano':'early'
  if(s.ch===4){
-  if(['windowTalk','soup','soupTalk','angelTurn','guessLead','guess0','bad','drop0','guess1','love','ask5','noLove','drop1','tiredGuess','guess2','rating'].includes(id)||id.startsWith('branch5'))return 'early'
-  // 从“人生评分”后的对白到第四次猜测，和随后沙漏段落共用同一段钢琴。
+  // 沉下来的钢琴持续到揭晓前，不因返回菜单、切换猜测又突然改播欢快曲目。
+  if(s.sandDone||s.guessed.some(i=>i===2||i===3))return 'piano'
+  if(['windowTalk','soup','soupTalk','angelTurn','guessLead','guessMenu','badLead','bad','drop0','love','ask5','noLove','drop1','tiredGuess','rating'].includes(id)||id.startsWith('branch5'))return 'early'
   return 'piano'
  }
  if(s.ch===5)return ['palms','afterHug','sunrisePause','sunrise','warm','promise'].includes(id)?'piano':'silent'
@@ -2841,7 +2906,7 @@ const cues={
 }
 for(let j=0;j<4;j++){
  cues['date'+j]=['year'+j,j===3?3200:1050,'clock']
- cues['drop'+j]=[['love','tiredGuess','hateLead','sand'][j],610,'paper']
+ cues['drop'+j]=[j===2?'comfort':'finish'+j,610,'paper']
 }
 ending.forEach(([,ms],j)=>{
  const next={4:'filmGap',5:'filmPause',8:'filmSilence',10:'darkBell'}[j]||'film'+(j+1)
@@ -2912,9 +2977,12 @@ function talkProps(id){
  if(id==='handIn')return duo('已确认','待确认')
  return ''
 }
-function guessCard(i,active){
- let html=`<strong>${guesses[i]}</strong>`
- return active?btn('guess',html+icon('arrow'),'question'):`<div class="question tossed">${html}</div>`
+function guessOptions(){
+ const rows=guesses.map((label,i)=>{
+  const done=s.guessed.includes(i)
+  return btn('guess:'+i,'<span>'+label+'</span>','',done,done?'aria-label="'+label+'，已排除"':'')
+ })
+ return '<div class="responses guessOptions" role="group" aria-label="猜测分数的含义">'+rows.join('')+'</div>'
 }
 function autoScene(id,n){
  const [to,ms,audio]=cues[id]
@@ -2934,7 +3002,7 @@ function autoScene(id,n){
  if(id==='beforeTruth')h=duo()
  if(id==='returnDocs')h=duo('待确认')
  if(id==='numbers')h='<div class="justNumbers">82　　3</div>'
- if(id.startsWith('drop'))h=guessCard(n,false)
+ if(id.startsWith('drop'))h='<div class="question tossed"><strong>'+guesses[n]+'</strong></div>'
  if(id.startsWith('record'))h=memorySheet(n)
  if(id==='hideRecords')h=memorySheet(2)
  if(id==='stamp')h=duo('已确认','待确认')
@@ -2964,7 +3032,8 @@ function render(id){
   $('game').classList.add('field')
   return `<div class="waitPanel">${calendar(n?years[n-1]:'今日')}${primary('wait','再等等')}</div>`
  }
- if(id.startsWith('guess'))return guessCard(n,true)
+ if(id==='guessMenu')return guessOptions()
+ if(id==='finalPrompt')return '<div class="responses finalChoice">'+btn('askTruth',story.finalQuestion[2][0].slice(1))+'</div>'
  switch(id){
  case 'take':case 'desk':case 'donkey':case 'refile':{
   $('game').classList.add('field')
@@ -3629,7 +3698,14 @@ const action={
   let j=+s.at.at(-1),id='branch'+j+i
   go(id)
  },
- guess(){if(s.at!=='guess3')fx('paper');go(['bad','ask5','rating','hate'][+s.at.at(-1)])},
+ guess(i){
+  if(s.at!=='guessMenu'||!Number.isInteger(i)||!guessStarts[i]||s.guessed.includes(i))return
+  fx('paper');go(guessStarts[i])
+ },
+ askTruth(){
+  if(s.at!=='finalPrompt'||s.guessed.length!==guesses.length)return
+  fx('click');go('finalQuestion')
+ },
  act(){if(s.at==='approach')fx('step');go(actions[s.at][1])},
  readLei(){fx('paper');go('askWhy')},
  turn(){
