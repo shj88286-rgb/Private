@@ -2126,8 +2126,8 @@ const syncBlinks=(()=>{
 const $=id=>document.getElementById(id),toHTML=(id,h)=>$(id).innerHTML=h
 const mem={},prefix='life.survey.2.'
 let localOK=true
-function read(k,fb=null){try{return JSON.parse(localStorage.getItem(prefix+k))??fb}catch{localOK=false;return mem[k]??fb}}
-function save(k,v){mem[k]=JSON.parse(JSON.stringify(v));try{localStorage.setItem(prefix+k,JSON.stringify(v))}catch{localOK=false}}
+function read(k,fb=null){try{return JSON.parse(localStorage.getItem(prefix+k))??fb}catch{localOK=false;return mem[k]===undefined?fb:JSON.parse(mem[k])??fb}}
+function save(k,v){const raw=JSON.stringify(v);mem[k]=raw;try{localStorage.setItem(prefix+k,raw)}catch{localOK=false}}
 const cfg=read('options',{music:45,fx:74,mute:false,speed:58})
 let s,home=true,modal='',timer,typist,lineText='',shownCast='?'
 const fx=k=>sound.fx(k),num=n=>String(n).padStart(2,'0')
@@ -2309,8 +2309,8 @@ function backdrops(id){
  const game=$('game')
  const ascent=id==='awake'?'city':['bell','welcome','uniform','cleanLook'].includes(id)?'heaven':''
  const sky=({door:'rim',hand:'rim',falling:'rim',clouds:'fall',overClouds:'fall',feathers:'feathers',fadeSky:'fade'})[id]||''
- if((id==='ride'||ascent)&&!$('ascent').innerHTML)toHTML('ascent',ascentBackdrop())
- if(sky&&!$('sky').innerHTML)toHTML('sky',skyBackdrop())
+ if((id==='ride'||ascent)&&!$('ascent').firstChild)toHTML('ascent',ascentBackdrop())
+ if(sky&&!$('sky').firstChild)toHTML('sky',skyBackdrop())
  game.dataset.ascent=ascent
  game.dataset.sky=sky
  game.dataset.uniform=(id==='awake'||id==='welcome'||id==='uniform')?'arrival':'clean'
@@ -2333,7 +2333,10 @@ function toolbar(){
  const ib=(a,k,t)=>btn(a,icon(k),'round',false,`title="${t}" aria-label="${t}"`)
  const screen=gameDisplay.quickButton()
  const controls=hide?'':home?screen:ib('history','log','对话历史')+ib('mute',cfg.mute?'mute':'sound',cfg.mute?'开启声音':'静音')+screen+ib('pause','menu','菜单')
- $('bar').hidden=!controls
+ const bar=$('bar')
+ if(bar._controls===controls&&bar.hidden===!controls)return
+ bar._controls=controls
+ bar.hidden=!controls
  toHTML('bar',controls?'<div class="right">'+controls+'</div>':'')
 }
 function talk(){
@@ -3344,7 +3347,7 @@ const cinema=(()=>{
  let userPaused=false,paused=false,reduced,returning=false,ready=false,frozen=0,lastWrite=-1,hidden=false
  const clock=()=>ac?ac.currentTime:performance.now()/1000
  const time=()=>paused?frozen:offset+Math.max(0,clock()-base)
- const show=(el,a)=>{a=clamp(a).toFixed(3);if(el._a!==a){el.style.opacity=a;el._a=a}}
+ const show=(el,a)=>{if(el._lastAlpha===a)return;el._lastAlpha=a;a=clamp(a).toFixed(3);if(el._a!==a){el.style.opacity=a;el._a=a}}
  function make(parent,tag,cls,text=''){
   const n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n
  }

@@ -55,7 +55,7 @@ function openPage(n){
  frame.title=isGame?names[n]:'小力士文游合集'
  frame.setAttribute('allow',"autoplay 'self'; fullscreen 'none'; clipboard-write 'self'")
  frame.onload=()=>{if(portal===frame){clearTimeout(timeout);wait.hidden=true}}
- frame.src=isGame?paths[n]+'/index.html':'shelf.html?item='+selection+'&tab='+filter
+ frame.src=isGame?paths[n]+'/index.html':'shelf.html#item='+selection+'&tab='+filter
  view.insertBefore(frame,wait)
  timeout=setTimeout(()=>{wait.hidden=true},6500)
 }
@@ -72,6 +72,7 @@ function route(){
 window.addEventListener('message',e=>{
  if(!portal||e.source!==portal.contentWindow||e.origin!==location.origin||!e.data)return
  const {type,id,tab}=e.data
+ if(type==='xiaolishi:ready'&&current===-1){clearTimeout(timeout);wait.hidden=true;return}
  if(type==='xiaolishi:exit'&&current>=0){shelf();return}
  if(type!=='xiaolishi:play'||current!==-1||!Number.isInteger(id)||id<0||id>=paths.length)return
  selection=id;filter=[0,1,2].includes(tab)?tab:0

@@ -905,7 +905,15 @@
                 const timeSpan = document.getElementById('dynamic-time');
                 if(timeSpan) { timeSpan.textContent = `1987年1月25日 ${hours}:${minutes}:${seconds}`; }
             }
-            update(); setInterval(update, 1000); 
+            let clockHandle;
+            function syncClock() {
+                clearInterval(clockHandle);
+                if (document.hidden) return;
+                update();
+                clockHandle = setInterval(update, 1000);
+            }
+            document.addEventListener('visibilitychange', syncClock);
+            syncClock(); 
         }
         startClock();
 
@@ -1436,15 +1444,16 @@
                     const container = document.getElementById('final-letter-container');
                     const textSpan = document.createElement('span');
                     container.appendChild(textSpan);
+                    const detailScroll = document.querySelector('.email-detail');
 
                     let i = 0;
                     function type() {
                         if (generation !== mailGeneration || !container.isConnected) return;
                         if (i < text.length) {
-                            textSpan.textContent += text.charAt(i);
+                            if (textSpan.firstChild?.nodeType === 3) textSpan.firstChild.appendData(text.charAt(i));
+                            else textSpan.textContent += text.charAt(i);
                             i++;
                             if(i % 3 === 0) playSynthSound('square', 500, 0.02, 0.01); 
-                            const detailScroll = document.querySelector('.email-detail');
                             if (detailScroll && i % 4 === 0) detailScroll.scrollTop = detailScroll.scrollHeight;
                         setTimeout(type, 15); 
                         } else {
@@ -1506,6 +1515,7 @@
                 const container = document.getElementById('final-reply-container');
                 const textSpan = document.createElement('span');
                 container.appendChild(textSpan);
+                    const detailScroll = document.querySelector('.email-detail');
 
                 const curDate = new Date();
                 const dateStr = `1988年${curDate.getMonth() + 1}月${curDate.getDate()}日`;
@@ -1514,15 +1524,14 @@
                 function type() {
                     if (generation !== mailGeneration || !container.isConnected) return;
                     if (i < text.length) {
-                        textSpan.textContent += text.charAt(i);
+                        if (textSpan.firstChild?.nodeType === 3) textSpan.firstChild.appendData(text.charAt(i));
+                            else textSpan.textContent += text.charAt(i);
                         i++;
                         if(i % 3 === 0) playSynthSound('square', 450, 0.03, 0.02); 
-                        const detailScroll = document.querySelector('.email-detail');
                         if (detailScroll && i % 4 === 0) detailScroll.scrollTop = detailScroll.scrollHeight;
                         setTimeout(type, 15);
                     } else {
                         container.insertAdjacentHTML('beforeend', `<div style="text-align: right; margin-top: 20px;">雷淞然<br>${dateStr}</div>`);
-                        const detailScroll = document.querySelector('.email-detail');
                         if (detailScroll) detailScroll.scrollTop = detailScroll.scrollHeight;
                     }
                 }
@@ -1561,7 +1570,7 @@
 
         function renderAdminList(memos) {
             const resArea = document.getElementById('admin-results-area');
-            resArea.innerHTML = `检索完成。找到 ${memos.length} 份相关的内部审批流转单。<br><br>`;
+            let renderedMemos = `检索完成。找到 ${memos.length} 份相关的内部审批流转单。<br><br>`;
             
             memos.forEach((memo) => {
                 const isSecret = memo.isSecret ? 'border-color: var(--terminal-red);' : '';
@@ -1579,8 +1588,9 @@
                         <strong>签批/审批人：</strong> ${memo.signer} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>执行时间：</strong> ${memo.time}
                     </div>
                 </div>`;
-                resArea.innerHTML += itemHTML;
+                renderedMemos += itemHTML;
             });
+            resArea.innerHTML = renderedMemos;
         }
 
         function handleAdminSearch() {
