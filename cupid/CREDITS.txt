@@ -1,0 +1,619 @@
+爱神丘比特实习录   /   六部分完整版　/　主菜单
+
+3200 × 1800 px   RGB   16:9   sRGB
+
+标题与西文像素字、主画面及图标装饰采用手工编排的点阵和矢量矩形制作，未使用 AI 生图，未提取参考图中的任何素材。
+
+菜单中文字形基于 Noto Sans SC，SIL Open Font License 1.1，按像素风格排版。https://github.com/google/fonts/tree/main/ofl/notosanssc
+
+菜单符号使用 Lucide 中的 Play、FolderOpen、Settings 等，遵循下列许可。 https://lucide.dev/license
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+游戏场景及素材说明
+
+本版场景使用下列实拍照片，经裁切、修饰、分色、调光、柔光及网点处理。街巷与球场使用原片邻近景物修去行人，办公室合成窗外云海。白墙粉门的侧门照片去掉门牌号和草丛旁的标牌。两张长椅共用同一次拍摄的画面，只调整光色。校门另加校牌与横幅，取景窗叠加雨滴。照片取景仅用于虚构故事的环境表现，并非历史警校实景复原。未使用 AI 生图。
+
+报到场景中的白翼、道具和背影由程序描绘。游戏中的雷淞然和张呈沿用旧工程的《人生交换处调查录-像素版》人物原图（lei.png、zhang.png），在原图上手工处理衣服与配色。丘比特立绘采用项目作者提供的睁眼和闭眼原图（676ee749d51cf1bc451a0cbaf9018cf4.webp 和 9eab318d532eb97ed086969d6d55a674.webp）。抠去白底并提取眼部贴片，以同一套原画分别修出卸下翅膀和放下弓的造型。只为这三位角色显示说话立绘。年长雷淞然及三种闭眼表情取自同系列《人生交换处调查录》像素版的 elder、elder-closed、lei-closed、zhang-closed 素材。按原人物轮廓和眼睛坐标裁切。办公室在窗外云海的基础上补入桌子和相框，日景和晚景采用同一构图。
+校门纪念照和钱包旧照使用项目作者指定的《九龙分局》办公桌双人合影（4f2150ab966b5d24d604.webp）。手工勾勒双人轮廓，保留五官及搭肩姿势，修整为白色与浅蓝色衬衫，合成至报到日的校门背景。照片分别加相纸白边和旧相纸磨损。另取同一素材的发顶及衣领局部拼成“两个后脑勺”。以上合影和人物立绘权利均归原权利人，不适用下列场景摄影许可。剧本、封面与游戏内其他素材保留各自权利。
+
+配乐由用户提供，保留完整音频，调整增益后转为 MP3 供本地循环播放。第五部分配乐来自用户提供的 545a_015b_0e59_c0e9898b946174fd8e119308f8df47aa.m4a，略去开头约 1.53 秒近静音，调整增益后转为 MP3。首次正式回溯使用第一首配乐当前片段的反向播放。林荫道减速和剧场使用作者提供的最后一部分配乐，在原工程音频基础上降低 12.8 dB，黑屏时暂停，致谢出现时继续。音频权利归原权利人。游戏短音效和雨声由程序产生。
+
+以下 01 至 14 的摄影原作适用 Unsplash License，允许免费修改及商业使用。
+https://unsplash.com/license
+
+01  street.jpg   /   旺角街巷
+摄影  Ricky Wijaya   /   中国香港，旺角
+https://unsplash.com/photos/a-narrow-city-street-with-tall-buildings-on-both-sides-zsUdaqNB250
+
+02  hall.jpg   /   校舍木廊
+摄影  kyo azuma   /   日本，东京
+https://unsplash.com/photos/empty-building-hallway-x_TJKVU1FJA
+
+03  court.jpg   /   彩虹邨球场
+摄影  Adam Jang   /   中国香港，彩虹邨
+https://unsplash.com/photos/basketball-court-against-tenement-bBqrPDfiN4U
+
+04  path.jpg   /   树影长椅
+摄影  Kiriakos Verros   /   照片标签为希腊
+https://unsplash.com/photos/a-park-bench-sitting-in-the-middle-of-a-lush-green-park-68HRM0weUgU
+
+05  sun.jpg   /   午后连廊
+摄影  Nguyen Khanh Ly   /   照片标签为越南
+https://unsplash.com/photos/empty-building-hallway-liiusuaISP0
+
+06  bench.jpg   /   同一长椅的傍晚光线
+摄影  Kiriakos Verros   /   与 path.jpg 共用原片
+https://unsplash.com/photos/a-park-bench-sitting-in-the-middle-of-a-lush-green-park-68HRM0weUgU
+
+07  entry.jpg   /   办事处侧门
+摄影  Radek Skrzypczak
+https://unsplash.com/photos/a-pink-door-sits-in-front-of-a-white-house-m7PbQ_GXlTk
+
+08  office.jpg   /   办事处的窗户和办公桌
+摄影  Nathan Van Egmond
+https://unsplash.com/photos/silver-macbook-pro-on-brown-wooden-desk-naL5IO2dT40
+
+09  sky.jpg   /   云海及办公室窗外的云层
+摄影  Taylor Van Riper
+https://unsplash.com/photos/above-cloud-photo-of-blue-skies-yQorCngxzwI
+
+合影地面与相簿桌面均使用本项目已有的 Poly Haven 材质（CC0），分别为 concrete_floor_02、asphalt_02、wood_table_worn。相簿的照片、相纸和书页来自本作已有素材，采用 Canvas 合成。
+https://polyhaven.com/a/concrete_floor_02
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/wood_table_worn
+
+10  academy.jpg   /   报到日校门及相纸底图，借用德国 Mellenthin 的铁门
+摄影  Waldemar Brandt
+https://unsplash.com/photos/black-metal-gate-near-green-trees-during-daytime-6vVEd4LOxl0
+
+11  arches.jpg   /   传达室窗外和廊柱，借用香港大学庭院
+摄影  Raymond Yeung
+https://unsplash.com/photos/courtyard-with-a-tree-bench-and-fountain-S-7XAOT5xbQ
+
+12  shop.jpg   /   小卖部，取自香港九龙寨城公园的商店复原陈列
+摄影  Sergio Guardiola Herrador
+https://unsplash.com/photos/cluttered-convenience-store-interior-with-shelves-full-of-goods-mcNhbeUzuzA
+
+13  glass.jpg   /   传达室玻璃上的雨滴
+摄影  Sunrise King
+https://unsplash.com/photos/water-droplets-on-glass-window-70NITxw2uM0
+
+14  case.jpg   /   报到时的箱子和照相机
+摄影  - Landsmann -
+https://unsplash.com/photos/a-camera-and-a-suitcase-sitting-on-a-table-oDRF0azMXfY
+
+正文与交互文字采用缝合像素 Fusion Pixel 12px Mono zh-Hans。完整嵌入原版 WOFF2，附上字体许可文件。https://github.com/TakWolf/fusion-pixel-font
+
+Fusion Pixel Font
+https://github.com/TakWolf/fusion-pixel-font
+
+Copyright (c) 2022, TakWolf (https://takwolf.com).
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Ark Pixel Font
+https://github.com/TakWolf/ark-pixel-font
+
+Copyright (c) 2021, TakWolf (https://takwolf.com).
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+[Cubic 11]
+These fonts are free software.
+Unlimited permission is granted to use, copy, and distribute them, with or without modification, either commercially or noncommercially.
+THESE FONTS ARE PROVIDED "AS IS" WITHOUT WARRANTY.
+此字型是免費的。
+無論您是否進行對本字型進行商業或非商業性修改，均可無限制地使用，複製和分發它們。
+本字型的衍生品之授權必須與此字型相同，且不作任何擔保。
+[JF Dot M+H 12]
+Copyright(c) 2005 M+ FONTS PROJECT
+[M+ BITMAP FONTS]
+Copyright (C) 2002-2004 COZ
+These fonts are free software.
+Unlimited permission is granted to use, copy, and distribute it, with or without modification, either commercially and noncommercially.
+THESE FONTS ARE PROVIDED "AS IS" WITHOUT WARRANTY.
+これらのフォントはフリー（自由な）ソフトウエアです。
+あらゆる改変の有無に関わらず、また商業的な利用であっても、自由にご利用、複製、再配布することができますが、全て無保証とさせていただきます。
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev)
+
+This font software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+第五部分　实景背景摄影与授权
+
+游戏在原照片基础上进行横屏裁切、局部明暗与色温调整、半色调网点处理。部分实景借作故事场所。各项许可作用于相应的图片。
+
+Unsplash License　https://unsplash.com/license
+香港渡轮（ferry）　Maximus Beaumont
+https://unsplash.com/photos/ferry-boat-sailing-on-the-water-at-sunset-oBL-nmNXaqE
+客厅（日、傍晚、夜，home / homeEvening / homeNight）　Winston Chen
+https://unsplash.com/photos/cozy-living-room-with-vintage-furniture-and-staircase-CrYx3H-89co
+卧房（日、夜，room / roomNight）　Magic Fan
+https://unsplash.com/photos/a-cozy-bedroom-with-soft-natural-light-5VJ-R00x5J8
+半掩的木门（door）　Sonia Dauer / Unsplash
+https://unsplash.com/photos/a-door-with-a-light-shining-through-it-QK-nZjdqJls
+白菊与相框（日、夜，flowers / flowersNight）　Miom _0326 / Unsplash
+https://unsplash.com/photos/a-cluster-of-white-chrysanthemums-with-green-leaves-QAPG6SzNYWo
+两张实拍按 Unsplash License 使用　https://unsplash.com/license
+相框画面使用项目提供的张呈 9527 制服立绘局部与原有 homeEvening 室内背景，并做黑白、景深、玻璃反光、日夜调色和网点处理。
+客车车窗（bus）　sehoon ye
+https://unsplash.com/photos/a-view-from-inside-a-bus-looking-out-the-window-qDXPANqIE7Y
+
+Wikimedia Commons
+以下 CC BY-SA 图片的游戏改编版沿用各自标注的同一许可。
+
+CC BY-SA 3.0　https://creativecommons.org/licenses/by-sa/3.0/
+香港理发店（barber）　Rabeeratrixe
+HK Sheung Wan 18 Po Hing Fong barber shop Midea air-con Aug-2012.JPG
+https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_18_Po_Hing_Fong_barber_shop_Midea_air-con_Aug-2012.JPG
+湛江车站外街景（日、晨，station / stationMorning）　Vmenkov
+Zhanjiang - Renmin Dadao - P1580452.JPG
+https://commons.wikimedia.org/wiki/File:Zhanjiang_-_Renmin_Dadao_-_P1580452.JPG
+录音机（日、夜，tape / tapeNight）　Gafaddict 原摄，Pittigrilli 裁剪、校色
+Sony Tape Recorder.jpg
+https://commons.wikimedia.org/wiki/File:Sony_Tape_Recorder.jpg
+
+CC BY-SA 2.0　https://creativecommons.org/licenses/by-sa/2.0/
+碗筷（bowls）　Matthieu Lelievre
+Bowls, chopsticks, Yunnan - 31918504698.jpg
+https://commons.wikimedia.org/wiki/File:Bowls,_chopsticks,_Yunnan_-_31918504698.jpg
+咕噜肉（pork）　Alpha
+Flickr - Sweet and Sour Pork.jpg
+https://commons.wikimedia.org/wiki/File:Flickr_-_Sweet_and_Sour_Pork.jpg
+
+CC0 1.0　https://creativecommons.org/publicdomain/zero/1.0/
+榕树下的楼房（lane）　Deepak-nsk
+Shophouses near Guangxiao Temple, Guangzhou.jpg
+https://commons.wikimedia.org/wiki/File:Shophouses_near_Guangxiao_Temple,_Guangzhou.jpg
+
+第六部分背景摄影和改图许可
+
+实景照片仅用于虚构场景，取景地点与剧情中的警校、剧场无直接关联。各图经过裁切、光色调整、柔光与网点处理。下列许可仅适用于对应的照片或改编图，不涉及游戏剧本、角色、音乐等其他内容。Wikimedia Commons 文件页列有原图与作者信息。
+
+dorm.jpg、dormSun.jpg　宿舍楼下
+两图均由同一机位的校园台阶照片改编。去除指示牌，手工添加晾衣绳、夹子和光影，日间合成晾晒的白衣，傍晚留下单只袜子。两张改编图均按 CC BY-SA 3.0 发布。
+Filip3920 — HK CityU To Yuen Building outdoor stairs to Shek Kip Mei Sept-2012.JPG（2012）　CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:HK_CityU_To_Yuen_Building_outdoor_stairs_to_Shek_Kip_Mei_Sept-2012.JPG
+https://creativecommons.org/licenses/by-sa/3.0/
+白衣局部抠图、变形、翻转及调光
+Elkagye — T-shirt2.jpg（2008）　作者已将照片释入公有领域
+https://commons.wikimedia.org/wiki/File:T-shirt2.jpg
+el cajon yacht club — Laundry hanging in the sun Monday 20210104 150337.jpg（2021）　CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Laundry_hanging_in_the_sun_Monday_20210104_150337.jpg
+https://www.flickr.com/photos/60944636@N00/50803373888/
+https://creativecommons.org/licenses/by/2.0/
+
+avenue.jpg　林荫道的黄昏
+以林间小路为主图合成海上落日，在海平面添绘小白船与反光。
+44833（Pixabay） — Forest Path Sunset.jpg（2008）　CC0 1.0
+https://commons.wikimedia.org/wiki/File:Forest_Path_Sunset.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+Kévin Veau — Red sun at sea sunset1.jpg（2017）　作者标注为公有领域作品
+https://commons.wikimedia.org/wiki/File:Red_sun_at_sea_sunset1.jpg
+https://www.flickr.com/photos/99246117@N03/36459748176/
+https://creativecommons.org/publicdomain/mark/1.0/
+
+entrySun.jpg　下班时的侧门
+沿用 entry.jpg 机位，微调门板透视，添加门缝、壁灯和暖黄色漏光。
+Radek Skrzypczak — Unsplash License
+https://unsplash.com/photos/a-pink-door-sits-in-front-of-a-white-house-m7PbQ_GXlTk
+https://unsplash.com/license
+
+backstage.jpg　剧场后台
+改为宽幅构图，压暗环境光和镜前部分灯泡。
+Andreas Praefcke — Wexford Theatre Royal dressing room.jpg（2002）　CC BY 3.0
+https://commons.wikimedia.org/wiki/File:Wexford_Theatre_Royal_dressing_room.jpg
+https://creativecommons.org/licenses/by/3.0/
+
+lamp.jpg　剧场门外
+取两幅实景照片中的林荫街巷和落叶石阶作透视合成，修去路人，调整路灯、树荫和台阶光色，叠加像素网点。声控灯按场景单独投光。原照片均为 Unsplash 免费图。
+Cars parked on sidewalk during night time（ZZdYyLqTrac）
+https://unsplash.com/photos/cars-parked-on-sidewalk-during-night-time-ZZdYyLqTrac
+John Gibbons — Concrete stairs with dried leaves（rQY4IbaXmqE）
+https://unsplash.com/photos/concrete-stairs-with-dried-leaves-rQY4IbaXmqE
+Unsplash License　https://unsplash.com/license
