@@ -1,4 +1,4 @@
-// QA rev 5
+// QA rev 6
 'use strict'
 const {chromium}=require('playwright-core')
 const assert=require('node:assert/strict')
@@ -6,7 +6,7 @@ const touch=process.argv[2]==='mobile'
 const i=Number(process.argv[3])
 const dirs=['one','two','autumn','exchange','stage']
 const dir=dirs[i]
-const root='https://shj88286-rgb.github.io/Private/xiaolishi/'
+const root='undefined/'
 const log=(...a)=>console.log(new Date().toISOString().slice(11,19),dir,...a)
 const method=touch?'tap':'click'
 async function test(browser){
@@ -19,7 +19,7 @@ async function test(browser){
  p.on('response',r=>{urls.add(r.url());if(r.status()>=400){log('HTTP',r.status(),r.url().slice(0,160));if(!r.url().endsWith('/favicon.ico'))bad.push(r.url())}})
  c.on('page',pp=>{log('unexpected popup');bad.push('popup')})
  const waitFrame=async slug=>{
-   await p.waitForFunction(slug=>document.querySelector('iframe')?.contentWindow?.location.pathname.includes('/xiaolishi/'+slug),slug,{timeout:32000})
+   await p.waitForFunction(slug=>document.querySelector('iframe')?.contentWindow?.location.pathname.includes('/'+slug),slug,{timeout:32000})
    const f=await p.locator('iframe').elementHandle().then(x=>x.contentFrame())
    await f.waitForLoadState('domcontentloaded')
    return f
@@ -59,7 +59,7 @@ async function test(browser){
    await s.locator('#slider').evaluate((el,i)=>{el.value=String(i);el.dispatchEvent(new Event('input',{bubbles:true}))},i)
    await s.waitForFunction(i=>document.querySelector('.go')&&document.querySelector('#slider').value==i,i)
    await p.waitForTimeout(680)
-   log('shelf loaded',urls.size,await s.locator('#slider').getAttribute('aria-valuetext'))
+   log('assets first frame',await s.evaluate(()=>performance.getEntriesByType('resource').map(u=>u.name.split('/').at(-1))));log('shelf loaded',urls.size,await s.locator('#slider').getAttribute('aria-valuetext'))
    assert(!Array.from(urls).some(u=>dirs.some(d=>u.startsWith(root+d+'/'))))
    await s.locator(book).first()[method]()
    await s.locator('#intro[open] .go')[method]()
