@@ -1050,7 +1050,15 @@ body{height:100dvh;min-height:0}#game-container{width:100%;height:100dvh;max-wid
             seconds = seconds < 10 ? '0' + seconds : seconds;
             document.getElementById('clock-display').innerText = hours + ':' + minutes + ':' + seconds + ' ' + ampm;
         }
-        setInterval(updateClock, 1000); updateClock();
+        let clockHandle;
+            function syncClock() {
+                clearInterval(clockHandle);
+                if (document.hidden) return;
+                updateClock();
+                clockHandle = setInterval(updateClock, 1000);
+            }
+            document.addEventListener('visibilitychange', syncClock);
+            syncClock();
 
         // ==========================================
         // 视窗管理系统
@@ -1062,13 +1070,14 @@ body{height:100dvh;min-height:0}#game-container{width:100%;height:100dvh;max-wid
             let win = document.getElementById(winId);
             let title = document.getElementById(titleId);
             if(!win || !title) return;
-            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            let originX, originY;
             title.onmousedown = dragMouseDown;
 
             function dragMouseDown(e) {
                 if(e.target.classList.contains('win95-ctrl-btn')) return;
                 e.preventDefault();
-                pos3 = e.clientX; pos4 = e.clientY;
+                originX = win.offsetLeft - e.clientX;
+                originY = win.offsetTop - e.clientY;
                 document.onmouseup = closeDragElement;
                 document.onmousemove = elementDrag;
                 win.style.zIndex = ++zIndexCounter; 
@@ -1077,10 +1086,8 @@ body{height:100dvh;min-height:0}#game-container{width:100%;height:100dvh;max-wid
             function elementDrag(e) {
                 e.preventDefault();
                 if(win.classList.contains('maximized')) return;
-                pos1 = pos3 - e.clientX; pos2 = pos4 - e.clientY;
-                pos3 = e.clientX; pos4 = e.clientY;
-                win.style.top = (win.offsetTop - pos2) + "px";
-                win.style.left = (win.offsetLeft - pos1) + "px";
+                win.style.top = (originY + e.clientY) + "px";
+                win.style.left = (originX + e.clientX) + "px";
             }
             function closeDragElement() { document.onmouseup = null; document.onmousemove = null; }
         }
@@ -2930,7 +2937,8 @@ function openStartGame() {
         function typeNextChar() {
             let textToType = activeDialogueArray[currentLineIndex].text;
             if (currentCharIndex < textToType.length) {
-                textDisplay.textContent += textToType.charAt(currentCharIndex);
+                if (textDisplay.firstChild?.nodeType === 3) textDisplay.firstChild.appendData(textToType.charAt(currentCharIndex));
+                else textDisplay.textContent += textToType.charAt(currentCharIndex);
                 currentCharIndex++;
                 typingTimeout = setTimeout(typeNextChar, typeSpeed);
             } else {
