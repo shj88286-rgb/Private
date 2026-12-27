@@ -30,7 +30,7 @@
     const link = event.target.closest('a[href]');
     if (!link || event.defaultPrevented || link.closest('.game-site-return')) return;
     const destination = new URL(link.href, location.href);
-    if (!/\/(orphanage|hospital)\.html$/.test(destination.pathname) || destination.pathname === location.pathname) return;
+    if (!/\/(orphanage|hospital)(?:\.html)?$/.test(destination.pathname) || destination.pathname === location.pathname) return;
     if (window.self !== window.top) {
       link.target = '_self';
       link.removeAttribute('rel');
@@ -39,7 +39,7 @@
     link.target = '_blank';
     link.rel = 'opener';
   }, true);
-  if (!/\/(orphanage(?:-admin)?|hospital)\.html$/.test(location.pathname)) return;
+  if (!/\/(orphanage(?:-admin)?|hospital)(?:\.html)?$/.test(location.pathname)) return;
   const nav = document.createElement('nav');
   nav.className = 'game-site-return';
   nav.setAttribute('aria-label', '返回游戏');
