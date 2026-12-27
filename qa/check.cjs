@@ -1,4 +1,4 @@
-// QA rev 4
+// QA rev 5
 'use strict'
 const {chromium}=require('playwright-core')
 const assert=require('node:assert/strict')
@@ -71,7 +71,7 @@ async function test(browser){
    if(i===4){
      const updated=await f.evaluate(()=>document.documentElement.innerHTML.includes('ac2b7d5ac11998e21c3e'))
      if(!updated)await f.goto(f.url()+'?version=ac2b7d5a')
-     if(touch)await f.goto(root+'stage/index.html?boot=2')
+     if(!touch)await f.goto(root+'stage/index.html?boot=2')
    }
    if(i===0||i===4)log('updated build',await f.evaluate(()=>!!document.querySelector('#continue-investigation')||!!(document.getElementById('room')&&!document.getElementById('turnDevice'))))
    if(i===2) await f.evaluate(()=>{const t=window.setTimeout;window.setTimeout=(fn,ms,...a)=>t(fn,ms>500?Math.max(260,ms/4):ms,...a)})
