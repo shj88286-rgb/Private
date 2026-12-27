@@ -158,3 +158,15 @@
   .six-choices button, .six-milestone button { min-height: 44px; }
   .six-choices .six-early { padding-inline: 12px; }
 }
+
+@media (orientation: landscape) and (max-height: 440px) {
+  .six-round-active :is(.second-contact-strip, .retro-window-footer) { display: none; }
+  .second-play-screen.six-round-active .six-choices {
+    flex-basis: clamp(64px, 28dvh, 120px);
+    block-size: clamp(64px, 28dvh, 120px);
+    max-height: 48%;
+  }
+}
+@media (orientation: landscape) and (max-height: 440px) and (min-width: 610px) {
+  .six-replies { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

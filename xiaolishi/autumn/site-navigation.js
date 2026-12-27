@@ -31,6 +31,11 @@
     if (!link || event.defaultPrevented || link.closest('.game-site-return')) return;
     const destination = new URL(link.href, location.href);
     if (!/\/(orphanage|hospital)\.html$/.test(destination.pathname) || destination.pathname === location.pathname) return;
+    if (window.self !== window.top) {
+      link.target = '_self';
+      link.removeAttribute('rel');
+      return;
+    }
     link.target = '_blank';
     link.rel = 'opener';
   }, true);
@@ -41,7 +46,7 @@
   const link = document.createElement('a');
   link.href = 'index.html?view=space';
   link.textContent = '‹ 返回小雷空间';
-  if (window.opener) {
+  if (window.self === window.top && window.opener) {
     link.addEventListener('click', event => {
       event.preventDefault();
       let destination = window.opener;

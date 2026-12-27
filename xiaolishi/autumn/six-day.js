@@ -37,10 +37,19 @@
     log.append(divider);
   }
 
+  // 保留已送达的消息，只有当前回合和临时动画需要重绘。
+  let committed;
   function drawLog() {
-    log.replaceChildren();
-    let date;
-    for (const entry of state.log) {
+    const last = committed && state.log[committed.length - 1];
+    if (!last || last.id !== committed.id || last.at !== committed.at || last.answer !== committed.answer) {
+      committed = null;
+      log.replaceChildren();
+    } else {
+      while (log.childElementCount > committed.nodes) log.lastElementChild.remove();
+    }
+    let date = committed?.date;
+    for (let i = committed?.length || 0; i < state.log.length; i++) {
+      const entry = state.log[i];
       if (date !== entry.date) {
         date = entry.date;
         addDate(date);
@@ -48,7 +57,10 @@
       const at = clock(date, entry.at);
       entry.opening.forEach(text => addMessage(text, at));
       addMessage(entry.answer, at, true);
-      if (state.delivery !== entry.id) entry.reply.forEach(text => addMessage(text, at));
+      if (state.delivery !== entry.id) {
+        entry.reply.forEach(text => addMessage(text, at));
+        committed = {length: i + 1, date, id: entry.id, at: entry.at, answer: entry.answer, nodes: log.childElementCount};
+      }
     }
     if (date !== model.dayDate(state.day)) addDate(model.dayDate(state.day));
     history.scrollTop = history.scrollHeight;
@@ -220,6 +232,7 @@
 
   function refresh() {
     if (!host || host.hidden || host.dataset.sceneStage !== 'ready') return;
+    committed = null;
     state = model.read();
     render();
   }

@@ -3742,7 +3742,7 @@ document.addEventListener('visibilitychange',()=>{
 })
 window.addEventListener('pagehide',flush)
 draw()
-gameDisplay.offer()
+if(self===top)gameDisplay.offer()
 
 </script>
 </body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#db5a13">
+<title>小力士文游合集 · 呈雷宇宙调查录</title>
+<link rel="icon" href="art/citrus.png">
+<style>
+@font-face{font-family:Pixel;src:url('art/index.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#ffedc5}
+body.playing{background:#160f0b}
+[hidden]{display:none!important}
+#safe{position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);container-type:size}
+#view{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}
+@media (orientation:portrait){
+ #view{left:100%;width:100vh;height:100vw;width:100cqh;height:100cqw;transform-origin:left top;transform:rotate(90deg)}
+}
+iframe{display:block;width:100%;height:100%;border:0;position:absolute;inset:0}
+#back,#leave{font:16px/1.4 Pixel,sans-serif;position:absolute;z-index:3;color:#542708;border:1px solid #934d1e;background:#fff1c8;box-shadow:0 2px #763515;top:50%;transform:translateY(-50%)}
+button{cursor:pointer;touch-action:manipulation;font:inherit}
+#back{left:-2px;padding:0;width:20px;height:43px;opacity:.65;border-radius:0 6px 6px 0;display:grid;place-items:center}
+#back:hover,#back:focus-visible{opacity:1}
+#back:before{content:"";display:block;width:7px;height:7px;border-left:2px solid;border-bottom:2px solid;transform:translateX(2px) rotate(45deg)}
+#leave{margin:0;left:8px;max-width:calc(100% - 16px);padding:12px;border-radius:4px}
+#leave button{font-size:15px;padding:7px 11px;background:#ffce64;color:#663010;border:1px solid #914515;box-shadow:0 2px 0 #a54e1b;border-radius:3px}
+#leave button+button{margin-left:8px;background:#fffbe9}
+#wait{position:absolute;inset:0;display:grid;place-content:center;background:#fff0cb;color:#7f3e15;font:20px/1.5 Pixel,sans-serif}
+</style></head>
+<body>
+<div id="safe"><main id="view">
+<div id="wait" role="status">呈雷宇宙调查录</div>
+<button id="back" type="button" aria-label="返回合集" title="返回合集" hidden></button>
+<div id="leave" role="group" aria-label="返回合集" hidden><button id="yes">返回合集</button><button id="stay">继续游戏</button></div>
+</main></div>
+<script>
+'use strict'
+const names=['九龙分局调查录','九龙分局调查录 2.0','秋叶孤儿院调查录','人生交换处调查录','小力士舞台复原计划']
+const paths=['one','two','autumn','exchange','stage']
+const view=document.getElementById('view'),back=document.getElementById('back'),leave=document.getElementById('leave'),wait=document.getElementById('wait')
+let current=-1,selection=2,filter=0,portal=null,timeout
+function openPage(n){
+ if(n===current&&portal)return
+ clearTimeout(timeout)
+ if(portal){portal.remove();portal=null}
+ current=n
+ if(n>=0)selection=n
+ const isGame=n>=0
+ document.body.classList.toggle('playing',isGame)
+ document.title=isGame?names[n]+' · 小力士文游合集':'小力士文游合集 · 呈雷宇宙调查录'
+ back.hidden=!isGame;leave.hidden=true
+ wait.hidden=false;wait.textContent=isGame?names[n]:'呈雷宇宙调查录'
+ const frame=portal=document.createElement('iframe')
+ frame.title=isGame?names[n]:'小力士文游合集'
+ frame.setAttribute('allow',"autoplay 'self'; fullscreen 'none'; clipboard-write 'self'")
+ frame.onload=()=>{if(portal===frame){clearTimeout(timeout);wait.hidden=true}}
+ frame.src=isGame?paths[n]+'/index.html':'shelf.html?item='+selection+'&tab='+filter
+ view.insertBefore(frame,wait)
+ timeout=setTimeout(()=>{wait.hidden=true},6500)
+}
+function shelf(){
+ history.replaceState({selection,filter},'',location.pathname+location.search)
+ openPage(-1)
+}
+function route(){
+ const m=paths.indexOf(location.hash.slice(1))
+ const st=history.state
+ if(st&&Number.isInteger(st.selection)){selection=st.selection;filter=st.filter||0}
+ openPage(m)
+}
+window.addEventListener('message',e=>{
+ if(!portal||e.source!==portal.contentWindow||e.origin!==location.origin||!e.data)return
+ const {type,id,tab}=e.data
+ if(type==='xiaolishi:exit'&&current>=0){shelf();return}
+ if(type!=='xiaolishi:play'||current!==-1||!Number.isInteger(id)||id<0||id>=paths.length)return
+ selection=id;filter=[0,1,2].includes(tab)?tab:0
+ history.replaceState({selection,filter},'',location.pathname+location.search)
+ history.pushState({selection,filter},'','#'+paths[id])
+ openPage(id)
+})
+window.addEventListener('popstate',route)
+back.onclick=()=>{leave.hidden=false;back.hidden=true;document.getElementById('stay').focus({preventScroll:true})}
+document.getElementById('stay').onclick=()=>{leave.hidden=true;back.hidden=false;portal?.focus()}
+document.getElementById('yes').onclick=shelf
+route()
+</script>
+</body></html>

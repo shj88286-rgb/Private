@@ -662,7 +662,7 @@
     return $('#pp-account');
   }
   function resumeEnding() {
-    if (document.visibilityState !== 'visible' || !document.hasFocus() || $('dialog[open]')) return;
+    if (document.visibilityState !== 'visible' || (window.self === window.top && !document.hasFocus()) || $('dialog[open]')) return;
     if (replay) {
       replay = false;
       ending.play(showEndingLogin, true);

@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>九龙分局内联网核心行动平台 (Terminal v.1987)</title>
+    <style>
+        :root {
+            --terminal-green: #4af626;
+            --terminal-dark-green: #0d3809;
+            --terminal-red: #ff3333;
+            --terminal-yellow: #ffcc00;
+            --terminal-bg: #030a03;
+        }
+
+        body {
+            background-color: #000;
+            color: var(--terminal-green);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        body::after {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)),
+                radial-gradient(circle at center, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
+            z-index: 999;
+            background-size: 100% 3px, 3px 100%, 100% 100%;
+            pointer-events: none;
+        }
+
+        .monitor-bezel {
+            width: 100%;
+            max-width: 900px;
+            background-color: #111;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 5px rgba(255,255,255,0.1);
+            position: relative;
+            z-index: 3;
+        }
+
+        .screen-glass {
+            background-color: var(--terminal-bg);
+            border: 2px solid #222;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            min-height: 80vh;
+            position: relative;
+        }
+
+        .sys-header-bar {
+            background-color: var(--terminal-green);
+            color: var(--terminal-bg);
+            padding: 8px 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9em;
+        }
+
+        .sys-footer-bar {
+            background-color: var(--terminal-green);
+            color: var(--terminal-bg);
+            padding: 6px 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            margin-top: auto;
+        }
+
+        .screen-content {
+            padding: 20px;
+            text-shadow: 0 0 5px rgba(74, 246, 38, 0.6);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .story-intro { font-size: 1.05em; line-height: 1.8; margin-bottom: 20px; text-align: justify; overflow-wrap: break-word; }
+        .meta-data { color: var(--terminal-yellow); font-weight: bold; text-shadow: 0 0 5px rgba(255,204,0,0.5); }
+
+        .section-title {
+            text-align: center; margin-bottom: 20px; font-weight: bold;
+            font-size: 1.2em; letter-spacing: 2px;
+            border-bottom: 2px double var(--terminal-green);
+            padding-bottom: 10px;
+            display: inline-block;
+            align-self: center;
+            width: 100%;
+        }
+
+        .disclaimer {
+            border: 1px dashed var(--terminal-green); padding: 15px; margin-bottom: 25px;
+            font-size: 0.85em; text-align: justify; background-color: rgba(74, 246, 38, 0.03);
+            line-height: 1.6;
+        }
+
+        .form-group { margin-bottom: 20px; display: flex; flex-direction: column; }
+        .form-group label { font-weight: bold; margin-bottom: 8px; font-size: 0.9em;}
+        .input-wrapper { display: flex; align-items: center; font-size: 1.1em;}
+        .form-group input, .search-box input {
+            background-color: rgba(74, 246, 38, 0.05); 
+            border: none; border-bottom: 2px solid var(--terminal-green);
+            color: var(--terminal-green); font-family: 'Courier New', Courier, monospace;
+            font-size: 1em; padding: 8px; width: 100%; max-width: 300px;
+            text-shadow: 0 0 5px var(--terminal-green); outline: none; border-radius: 0;
+            transition: all 0.2s;
+        }
+        .form-group input:focus, .search-box input:focus { 
+            background-color: var(--terminal-dark-green);
+            box-shadow: inset 0 0 10px var(--terminal-green);
+        }
+
+        @media (min-width: 600px) {
+            .screen-content { padding: 30px; }
+            .form-group { flex-direction: row; align-items: center; }
+            .form-group label { width: 200px; margin-bottom: 0; text-align: right; padding-right: 15px;}
+        }
+
+        .btn-container { text-align: center; margin-top: 25px; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        .action-btn {
+            background-color: var(--terminal-bg); color: var(--terminal-green); 
+            border: 1px solid var(--terminal-green);
+            padding: 10px 20px; font-family: 'Courier New', Courier, monospace; font-size: 1em;
+            font-weight: bold; cursor: pointer; text-shadow: 0 0 5px var(--terminal-green); 
+            transition: all 0.1s; text-transform: uppercase;
+        }
+        .action-btn:hover, .action-btn:active { 
+            background-color: var(--terminal-green); color: var(--terminal-bg); 
+            box-shadow: 0 0 15px var(--terminal-green); text-shadow: none;
+        }
+        .action-btn.active-tab { 
+            background-color: var(--terminal-green); color: var(--terminal-bg); text-shadow: none;
+        }
+
+        .alert-btn { border-color: var(--terminal-red); color: var(--terminal-red); text-shadow: 0 0 5px var(--terminal-red); }
+        .alert-btn:hover, .alert-btn:active { background-color: var(--terminal-red); color: #fff; box-shadow: 0 0 15px var(--terminal-red); text-shadow: none;}
+
+        #feedback-area { margin-top: 25px; min-height: 60px; font-weight: bold; white-space: pre-wrap; font-size: 0.95em; line-height: 1.6; word-break: break-word;}
+
+        .msg-success { color: var(--terminal-green); text-shadow: 0 0 8px var(--terminal-green);}
+        .msg-error { color: var(--terminal-red); text-shadow: 0 0 8px var(--terminal-red); }
+        .msg-warning { color: var(--terminal-yellow); text-shadow: 0 0 5px var(--terminal-yellow); }
+
+        .blinking-cursor { display: inline-block; width: 10px; height: 1em; background-color: var(--terminal-green); vertical-align: bottom; animation: blink 1s step-end infinite; margin-left: 5px;}
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .hidden { display: none !important; }
+
+        #jump-scare {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #000; z-index: 10000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.05s;
+        }
+        .scare-active { opacity: 1 !important; animation: screen-shake 0.1s infinite; }
+        .scare-text { color: var(--terminal-red); font-size: 15vw; font-weight: 900; text-align: center; text-transform: uppercase; text-shadow: 5px 5px 0px #fff, -5px -5px 0px #ff0; animation: text-glitch 0.2s infinite; }
+        .scare-sub { color: #fff; font-size: 5vw; margin-top: 20px; text-align: center; letter-spacing: 5px; }
+
+        @keyframes screen-shake { 0% { transform: translate(10px, 10px) rotate(0deg); background-color: #f00; } 20% { transform: translate(-15px, -10px) rotate(-1deg); background-color: #000; } 40% { transform: translate(15px, 0px) rotate(1deg); background-color: #f00; } 60% { transform: translate(-10px, 15px) rotate(0deg); background-color: #fff; } 80% { transform: translate(10px, -15px) rotate(-1deg); background-color: #f00; } 100% { transform: translate(0, 0) rotate(0deg); } }
+        @keyframes text-glitch { 0% { transform: skewX(20deg); opacity: 1; } 25% { transform: skewX(-20deg) scaleY(1.5); opacity: 0.8; } 50% { transform: skewX(10deg); opacity: 1; color: #fff; } 75% { transform: skewX(-10deg) scaleX(1.2); opacity: 0.9; color: var(--terminal-red); } 100% { transform: skewX(0deg); opacity: 1; } }
+
+        .system-hacked { --terminal-green: #ff3333 !important; --terminal-bg: #1a0000 !important; animation: ui-glitch 2s infinite; }
+        @keyframes ui-glitch { 0%, 100% { transform: translate(0); } 95% { transform: translate(-1px, 1px); } 96% { transform: translate(1px, -1px); } }
+
+        .operator-info { border: 1px dashed var(--terminal-green); padding: 15px; margin-bottom: 25px; font-size: 0.9em; line-height: 1.8; display: flex; justify-content: space-between; flex-wrap: wrap;}
+        .crt-divider { border: 0; border-top: 1px dashed var(--terminal-green); margin: 20px 0; opacity: 0.5; width: 100%;}
+        
+        .menu-list { display: flex; flex-direction: column; gap: 10px; margin: 15px 0; width: 100%; max-width: 500px; align-self: center;}
+        .menu-item { padding: 12px 15px; font-size: 1.1em; cursor: pointer; transition: all 0.1s; border: 1px solid transparent; font-weight: bold; overflow-wrap: break-word; }
+        .menu-item::before { content: "> "; opacity: 0; transition: opacity 0.1s; }
+        .menu-item:hover { background-color: var(--terminal-green); color: var(--terminal-bg); text-shadow: none;}
+        .menu-item:hover::before { opacity: 1; }
+        
+        .system-notice { color: var(--terminal-yellow); border-left: 4px solid var(--terminal-yellow); padding: 15px; font-size: 0.85em; text-align: justify; background-color: rgba(255, 204, 0, 0.05); margin-top: auto; word-break: break-word;}
+        .trap-warning-text { color: var(--terminal-red); font-weight: bold; font-size: 1.1em; white-space: pre-wrap; line-height: 1.8; background: rgba(255,0,0,0.1); padding: 20px; border: 2px solid var(--terminal-red); word-break: break-word;}
+
+        .search-hint { font-size: 0.9em; line-height: 1.6; margin-bottom: 25px; text-align: left; opacity: 0.9; overflow-wrap: break-word;}
+        .search-box { display: flex; align-items: center; margin-bottom: 25px; gap: 10px; width: 100%; max-width: 600px; flex-wrap: wrap;}
+        .search-box span { font-weight: bold; }
+        .search-box input { flex-grow: 1; min-width: 200px;}
+        
+        .result-container { margin-top: 15px; white-space: pre-wrap; display: flex; flex-direction: column; gap: 15px; line-height: 1.6; text-align: left; overflow-y: auto; max-height: 50vh; padding-right: 10px; word-break: break-word;}
+        .result-container::-webkit-scrollbar { width: 8px; }
+        .result-container::-webkit-scrollbar-track { background: rgba(74, 246, 38, 0.1); border-left: 1px solid var(--terminal-green);}
+        .result-container::-webkit-scrollbar-thumb { background: var(--terminal-green); }
+
+        .file-result { border: 1px solid var(--terminal-green); padding: 15px; margin-top: 5px; font-size: 0.9em; line-height: 1.8; background-color: rgba(74, 246, 38, 0.05); text-align: left; overflow-wrap: break-word;}
+        .file-title { font-weight: bold; margin-bottom: 15px; font-size: 1.1em; border-bottom: 1px dashed var(--terminal-green); padding-bottom: 5px; color: #fff;}
+
+        .admin-memo-item { border: 1px solid var(--terminal-green); margin-bottom: 15px; background-color: rgba(74, 246, 38, 0.02); overflow-wrap: break-word; }
+        .admin-memo-header { padding: 15px; font-weight: bold; background-color: rgba(74, 246, 38, 0.1); border-bottom: 1px dashed var(--terminal-green); }
+        .admin-memo-body { padding: 15px; font-size: 0.9em; line-height: 1.8; background-color: rgba(0,0,0,0.2);}
+
+        .email-toolbar { display: flex; align-items: center; margin-bottom: 15px; gap: 15px; flex-wrap: wrap; }
+        .frozen-alert { color: var(--terminal-red); font-weight: bold; text-shadow: 0 0 8px var(--terminal-red); font-size: 0.9em; background: rgba(255,0,0,0.1); padding: 8px 12px; border: 1px dashed var(--terminal-red);}
+        
+        .email-layout { display: flex; gap: 0; border: 1px solid var(--terminal-green); height: 50vh; min-height: 400px; background-color: rgba(0, 0, 0, 0.5); transition: all 0.3s; }
+        .email-list { flex: 1; overflow-y: auto; border-right: 1px solid var(--terminal-green); text-align: left; background: rgba(74, 246, 38, 0.05); transition: all 0.3s;}
+        .email-list::-webkit-scrollbar { width: 5px; }
+        .email-list::-webkit-scrollbar-thumb { background: var(--terminal-green); }
+        .email-detail { flex: 2; overflow-y: auto; padding: 15px; text-align: left; transition: all 0.3s; }
+        .email-detail::-webkit-scrollbar { width: 5px; }
+        .email-detail::-webkit-scrollbar-thumb { background: var(--terminal-green); }
+
+        .email-item { padding: 15px 10px; border-bottom: 1px dashed rgba(74, 246, 38, 0.3); cursor: pointer; transition: all 0.1s; overflow-wrap: break-word;}
+        .email-item:hover { background-color: rgba(74, 246, 38, 0.2); }
+        .email-item.active { background-color: var(--terminal-green); color: var(--terminal-bg); text-shadow: none; }
+        .email-item.active .email-date { color: var(--terminal-dark-green); }
+        
+        .email-date { color: var(--terminal-yellow); font-size: 0.8em; margin-bottom: 5px; text-shadow: none; font-weight: bold;}
+        .email-sender { font-weight: bold; margin-bottom: 5px; font-size: 0.95em; }
+        .email-preview { font-size: 0.85em; opacity: 0.8; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+        .chat-block { background-color: rgba(74, 246, 38, 0.05); padding: 15px; border-left: 4px solid var(--terminal-green); margin-bottom: 15px; word-break: break-word;}
+        .chat-header { color: var(--terminal-yellow); font-weight: bold; margin-bottom: 15px; font-size: 0.9em; border-bottom: 1px dashed rgba(255, 204, 0, 0.5); padding-bottom: 10px; text-shadow: none;}
+        .chat-line { margin-bottom: 12px; line-height: 1.6; font-size: 0.95em; }
+        .chat-sender { font-weight: bold; color: #fff; }
+
+        .icac-checkbox-list { display: flex; flex-direction: column; gap: 8px; height: 35vh; min-height: 250px; overflow-y: auto; padding: 10px; text-align: left; border: 1px solid var(--terminal-yellow); background: rgba(255,204,0,0.05);}
+        .icac-checkbox-list::-webkit-scrollbar { width: 8px; }
+        .icac-checkbox-list::-webkit-scrollbar-track { background: rgba(255, 204, 0, 0.1); border-left: 1px solid var(--terminal-yellow);}
+        .icac-checkbox-list::-webkit-scrollbar-thumb { background: var(--terminal-yellow); }
+        .icac-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9em; padding: 8px; cursor: pointer; transition: background 0.1s; border-bottom: 1px dashed rgba(255,204,0,0.2); word-break: break-word;}
+        .icac-item:hover { background-color: rgba(255, 204, 0, 0.2); }
+        .icac-item input[type="checkbox"] { accent-color: var(--terminal-yellow); width: 18px; height: 18px; margin-top: 2px; cursor: pointer; flex-shrink: 0; }
+
+        .letter-content {
+            font-family: 'STSong', 'SimSun', serif; 
+            font-size: 1.1em; 
+            line-height: 2; 
+            letter-spacing: 2px;
+            color: #dcdcdc; 
+            text-shadow: none; 
+            text-align: justify;
+            padding: 20px;
+            border: 1px solid #444;
+            background-color: #0a0a0a;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+            margin-top: 15px;
+            white-space: pre-wrap;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .achievement-popup {
+            position: fixed;
+            bottom: 20px;
+            right: -350px;
+            width: 300px;
+            background-color: rgba(10, 51, 0, 0.95);
+            border: 2px solid var(--terminal-yellow);
+            box-shadow: 0 0 15px var(--terminal-yellow);
+            padding: 15px;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10001;
+            color: var(--terminal-yellow);
+            border-radius: 4px;
+        }
+        .achievement-popup.show { right: 20px; }
+        .ach-icon { font-weight: bold; font-size: 0.85em; margin-bottom: 8px; border-bottom: 1px dashed var(--terminal-yellow); padding-bottom: 5px; color: var(--terminal-yellow); }
+        .ach-title { font-weight: bold; font-size: 1.1em; margin-bottom: 5px; color: #fff; text-shadow: 0 0 5px #fff;}
+        .ach-desc { font-size: 0.85em; opacity: 0.9; line-height: 1.4; color: var(--terminal-yellow); word-break: break-word;}
+
+        .ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; overflow-y: auto; max-height: 55vh; padding-right: 10px; width: 100%; text-align: left;}
+        .ach-grid::-webkit-scrollbar { width: 5px; }
+        .ach-grid::-webkit-scrollbar-thumb { background: var(--terminal-green); }
+        .ach-box { border: 1px solid var(--terminal-green); padding: 15px; background: rgba(74, 246, 38, 0.05); transition: 0.3s; word-break: break-word;}
+        .ach-box.locked { border-color: #333; color: #555; background: rgba(0,0,0,0.5); text-shadow: none; box-shadow: none;}
+        .ach-box.locked .ach-box-title { color: #555; border-bottom-color: #333; }
+        .ach-box.locked .ach-box-desc { color: #444; }
+        .ach-box-title { font-weight: bold; font-size: 1.05em; border-bottom: 1px dashed var(--terminal-green); padding-bottom: 5px; margin-bottom: 8px; color: #fff;}
+        .ach-box-desc { font-size: 0.85em; line-height: 1.5; color: var(--terminal-yellow); text-shadow: none;}
+
+        .top-left-btn { position: absolute; top: 15px; left: 15px; }
+
+        .credits-scroll {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            color: var(--terminal-green);
+            line-height: 2.2;
+            font-size: 1.1em;
+            padding: 20px;
+            box-sizing: border-box;
+            text-shadow: 0 0 5px var(--terminal-green);
+            transform: translateY(100vh);
+        }
+
+        @keyframes scrollUp {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-120%); }
+        }
+
+        #image-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.95); z-index: 99999; overflow: auto; cursor: zoom-out;
+        }
+        .overlay-container {
+            min-height: 100%; display: flex; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box;
+        }
+        #overlay-img {
+            max-width: 90vw; max-height: 90vh; object-fit: contain;
+            border: 2px solid var(--terminal-green); box-shadow: 0 0 30px #000;
+        }
+
+        #miss-you-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 30000; pointer-events: all; overflow: hidden; display: flex; justify-content: center; align-items: center;
+            background-color: rgba(0,0,0,0); transition: background-color 15s ease;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .email-layout { flex-direction: column; }
+            .email-list { border-right: none; border-bottom: 1px solid var(--terminal-green); height: 40%; flex: none; }
+            .email-detail { height: 60%; flex: none; }
+            .overlay-container { align-items: flex-start; }
+            #overlay-img { max-width: 100%; max-height: none; width: 100%; }
+        }
+
+        @media (max-width: 600px) {
+            body { font-size: 14px; }
+            .sys-header-bar, .sys-footer-bar { flex-direction: column; align-items: center; gap: 5px; font-size: 0.85em; }
+            .operator-info { flex-direction: column; gap: 8px; align-items: center; }
+            .search-box { flex-direction: column; align-items: stretch; }
+            .search-box input { max-width: 100%; min-width: 100%; }
+            .ach-grid { grid-template-columns: 1fr; }
+            .achievement-popup { width: 85vw; right: -100vw; }
+            .achievement-popup.show { right: 5vw; }
+            .action-btn { padding: 8px 12px; }
+            .top-left-btn { position: relative; top: 0; left: 0; margin-bottom: 15px; text-align: center; }
+            .letter-content { font-size: 1em; padding: 15px; }
+            .menu-item { font-size: 1em; padding: 10px; white-space: normal; text-align: center; }
+            .section-title { font-size: 1em; }
+        }
+    </style>
+<style>html{scroll-padding-bottom:24px}body{min-height:100dvh}input,button,[onclick]{touch-action:manipulation}img{max-width:100%;height:auto}input{min-width:0}
+@media(max-width:900px),(pointer:coarse){
+ body{font-size:16px;padding:6px;justify-content:flex-start;overflow-wrap:anywhere}
+ .monitor-bezel{padding:4px;max-width:100%;border-radius:5px}.screen-glass{min-height:calc(100dvh - 20px)}
+ .screen-content{padding:16px 12px}.sys-header-bar,.sys-footer-bar{font-size:12px;letter-spacing:0;flex-wrap:wrap;gap:6px;padding:8px}
+ .action-btn,.menu-item{min-height:44px;font-size:16px!important;white-space:normal;line-height:1.5;max-width:100%}
+ .action-btn{padding:10px 12px!important}.btn-container{flex-wrap:wrap;gap:8px}
+ .form-group input,.search-box input{font-size:16px;min-height:44px;width:100%;max-width:100%;box-sizing:border-box}.form-group{min-width:0}.input-wrapper{min-width:0}
+ .search-box{gap:8px;margin-bottom:18px}.search-box input{min-width:0!important}.search-box button{width:100%}
+ .email-layout{height:auto;min-height:0;flex-direction:column}.email-list{flex:none;height:auto;max-height:190px;border-right:0;border-bottom:1px solid var(--terminal-green)}.email-detail{flex:none;height:auto;min-height:240px;max-height:65dvh;padding:12px}
+ .email-toolbar{gap:8px}.email-item{min-height:48px}.email-date{font-size:12px}.email-sender,.email-preview{font-size:14px}
+ .result-container{max-height:65dvh;padding-right:2px}.file-result,.admin-memo-body,.chat-line,.search-hint,.story-intro{font-size:16px;line-height:1.75}
+ .file-result,.admin-memo-body,.chat-block{padding:12px}.operator-info{padding:12px;align-items:flex-start;font-size:14px}
+ .icac-checkbox-list{height:auto;max-height:55dvh;min-height:180px}.icac-item{font-size:16px;min-height:44px}.icac-item input[type=checkbox]{width:24px;height:24px}
+ .ach-grid{grid-template-columns:1fr;max-height:65dvh}.ach-box-desc{font-size:14px}.letter-content{font-size:16px;padding:12px;letter-spacing:1px}
+ .section-title{font-size:17px}.menu-item{text-align:left}.top-left-btn{position:static;margin-bottom:12px}
+ #image-overlay,#miss-you-overlay{height:100dvh}#overlay-img{max-height:none;width:100%;object-fit:contain}.overlay-container{padding:12px;align-items:flex-start}
+ .achievement-popup{max-width:calc(100vw - 24px);box-sizing:border-box}.achievement-popup.show{right:12px}
+ table{display:block;max-width:100%;overflow-x:auto}.credits-scroll{font-size:16px}
+}
+</style>
+
+<style>
+#game-clear-screen>div,.monitor-bezel,.screen-content{box-sizing:border-box}
+@media (min-width:560px) and (max-height:540px) {
+ .email-layout{flex-direction:row;height:68dvh;min-height:165px}
+ .email-layout .email-list{flex:1;max-height:none;height:auto;border-bottom:0;border-right:1px solid var(--terminal-green)}
+ .email-layout .email-detail{flex:2;max-height:none;min-height:0;height:auto;min-width:0}
+ .email-layout .email-item{min-height:0}
+ #game-clear-screen>div{padding:16px!important}
+ #game-clear-screen>div>div:first-child{font-size:1.8em!important}
+ #game-clear-screen .msg-success{font-size:1em!important;line-height:1.55!important}
+ #final-shutdown-btn{bottom:12px!important}
+ .search-box{flex-direction:row;flex-wrap:wrap}
+ .search-box input{flex:1;min-width:130px!important}
+ .search-box button{width:auto}
+}
+</style>
+</head>
+<body>
+
+    <div id="jump-scare">
+        <div class="scare-text">FATAL<br>ERROR</div>
+        <div class="scare-sub" id="scare-sub-text">系统权限锁死 / 强制识别启动</div>
+    </div>
+
+    <div id="achievement-popup" class="achievement-popup">
+        <div class="ach-icon">🏆 核心系统成就解锁</div>
+        <div class="ach-title" id="ach-popup-title"></div>
+        <div class="ach-desc" id="ach-popup-desc"></div>
+    </div>
+
+    <div class="monitor-bezel">
+        <div class="screen-glass">
+            
+            <div class="sys-header-bar">
+                <span>R.H.K.P. KOWLOON DIV</span>
+                <span>SYS VER 8.71</span>
+            </div>
+
+            <!-- Intro -->
+            <div id="intro-screen" class="screen-content">
+                <div class="section-title">SYSTEM SECURE LINK</div>
+                
+                <div class="msg-error" style="border: 1px dashed var(--terminal-red); padding: 15px; margin-bottom: 20px; line-height: 1.6; text-align: justify; overflow-wrap: break-word;">
+                    【光敏性癫痫警告 / SEIZURE WARNING】<br>
+                    本游戏包含闪烁的光影与图形效果。极少数玩家可能会因这些视觉影像引发癫痫或眩晕。若您有相关病史，游玩前请咨询医生。如在游戏过程中感到不适，请立即停止游玩并就医。
+                </div>
+
+                <div class="story-intro">
+                    <p><span class="meta-data">>> 档案记录时间：</span>1987年1月25日</p>
+                    <p><span class="meta-data">>> 接入节点地点：</span>香港九龙分局</p>
+                    <hr class="crt-divider">
+                    <p>1987年1月23日深夜，警员张呈（PC-9527）死于一场定性存疑的致命车祸。</p>
+                    <p>而你将扮演他的搭档雷淞然（PC-0628）。在你的终端权限被全面冻结之前，登录这台警务内网。利用他留下的数字痕迹，查清搭档的真正死因。</p>
+                </div>
+                <div class="btn-container" style="margin-top: auto;">
+                    <button class="action-btn" onclick="startGame()">[ 开始游戏 / START ]</button>
+                </div>
+            </div>
+
+            <!-- Login -->
+            <div id="login-screen" class="screen-content hidden">
+                <div class="section-title">AUTHENTICATION REQUIRED</div>
+                <div class="disclaimer">
+                    <span style="color:var(--terminal-yellow); font-weight:bold;">【严防泄密警告 / LEGAL DISCLAIMER】</span><br><br>
+                    任何私自篡改、查阅警务机密系统的行为均属严重触犯《官方机密条例》。违规记录将自动上报内务部。
+                </div>
+                <div class="form-group">
+                    <label>OPERATOR ID:</label>
+                    <div class="input-wrapper"><span style="margin-right:10px;">></span><input type="text" id="userid" autocomplete="off" maxlength="10"></div>
+                </div>
+                <div class="form-group">
+                    <label>PASSWORD:</label>
+                    <div class="input-wrapper"><span style="margin-right:10px;">></span><input type="password" id="password" autocomplete="off"></div>
+                </div>
+                <div class="btn-container">
+                    <button class="action-btn" onclick="handleLogin()">[ 提交凭证 / LOG IN ]</button>
+                </div>
+                <div id="feedback-area">
+                    <span id="feedback-text">等待输入操作员指令...</span><span class="blinking-cursor"></span>
+                </div>
+            </div>
+
+            <!-- Main Menu -->
+            <div id="main-menu-screen" class="screen-content hidden">
+                <div class="top-left-btn">
+                    <button class="action-btn" style="padding: 5px 10px; font-size: 0.8em; border-style: dashed;" onclick="openAchievementSystem('main-menu-screen')">[ ✦ 系统彩蛋与成就 ]</button>
+                </div>
+                
+                <div id="normal-menu-content" style="display: flex; flex-direction: column; height: 100%; margin-top: 10px;">
+                    <div class="section-title">MAIN MENU - 主菜单</div>
+                    <div class="operator-info">
+                        <span><strong>操作员：</strong>雷淞然 (PC-0628)</span>
+                        <span><strong>权限：</strong>高级督察</span>
+                    </div>
+                    <div class="menu-list">
+                        <div class="menu-item" onclick="openSearchSystem()">[ 1 ] 卷宗检索系统 (ARCHIVES)</div>
+                        <div class="menu-item" onclick="openCommsSystem()">[ 2 ] 内部通讯收件箱 (COMMS)</div>
+                        <div class="menu-item" onclick="openForensicSystem()">[ 3 ] 法医鉴证归档 (FORENSIC)</div>
+                        <div class="menu-item" onclick="openLogSystem()">[ 4 ] 终端后台运行日志 (LOGS)</div>
+                        <div class="menu-item" onclick="triggerMenuTrap()">[ 5 ] 检举申诉信道 (WHISTLEBLOWER)</div>
+                        <div class="menu-item" onclick="logoutToLoginScreen()" style="color: var(--terminal-yellow); margin-top: 10px; border-top: 1px dashed var(--terminal-yellow);">[ 0 ] 安全注销 (LOGOUT)</div>
+                    </div>
+                    <div class="system-notice" id="main-menu-notice">
+                        <strong>全局通告 (SYSTEM NOTICE)：</strong><br>
+                        鉴于近期内网升级，系统已开启高频次自检程序。任何绕过正常权限检索历史案卷的行为，均会被后台记录。
+                    </div>
+                </div>
+
+                <div id="trap-menu-content" class="hidden" style="margin-top: 30px;">
+                    <div class="trap-warning-text">
+[ 严重越权 / FATAL UNAUTHORIZED ACCESS ]
+
+异常代码：WHISTLEBLOWER_TRAP_TRIGGERED
+当前操作员：雷淞然 (PC-0628)
+----------------------------------
+> 您的当前操作已被锁定。
+> 内部调查组已接到警报。
+                    </div>
+                    <div class="btn-container" style="margin-top: 40px;">
+                        <button class="action-btn alert-btn" onclick="restoreMainMenu()">[ 清除警报并返回 / CANCEL ]</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div id="achievement-system-screen" class="screen-content hidden">
+                <div class="section-title">ACHIEVEMENTS / 系统彩蛋记录</div>
+                <div class="ach-grid" id="ach-grid-render"></div>
+                <div class="btn-container" style="margin-top: auto; padding-top: 15px;">
+                    <button class="action-btn" onclick="closeAchievementSystem()">[ 返回上一层 ]</button>
+                </div>
+            </div>
+
+            <!-- Archives Search -->
+            <div id="search-system-screen" class="screen-content hidden">
+                <div class="section-title">ARCHIVE SEARCH SYSTEM</div>
+                <div class="search-hint">提示：本系统不提供全局目录浏览服务。检索需消耗局域网带宽，请操作员输入准确的【关键词】进行定向调阅。</div>
+                <div class="search-box">
+                    <span>> QUERY: </span>
+                    <input type="text" id="search-query" autocomplete="off" placeholder="输入案件线索...">
+                    <button class="action-btn" style="padding: 8px 15px; margin:0;" onclick="handleSearch()">[ 检索 ]</button>
+                </div>
+                <div class="btn-container" style="margin-top: 0; justify-content: flex-start;">
+                    <button class="action-btn" style="padding: 5px 15px;" onclick="closeSubSystem('search-system-screen')">[ 返回主菜单 ]</button>
+                </div>
+                <hr class="crt-divider">
+                <div id="search-results-area" class="result-container">
+                    <span style="opacity: 0.5;">系统待命。请输入关键词进行检索。</span>
+                </div>
+            </div>
+
+            <!-- Comms -->
+            <div id="comms-system-screen" class="screen-content hidden" style="padding: 15px;">
+                <div class="section-title" style="margin-bottom: 15px;">INTERNAL COMMS SYSTEM</div>
+                
+                <div class="btn-container" style="margin-top: 0; justify-content: flex-start; gap: 10px; margin-bottom: 15px;">
+                    <button id="btn-chat-records" class="action-btn active-tab" style="padding: 5px 10px; font-size:0.9em;" onclick="switchCommsTab('chat')">[ 即时通讯收件箱 ]</button>
+                    <button id="btn-admin-memos" class="action-btn" style="padding: 5px 10px; font-size:0.9em;" onclick="switchCommsTab('admin')">[ 行政公文流转 ]</button>
+                    <button class="action-btn" style="padding: 5px 10px; font-size:0.9em; margin-left: auto;" onclick="closeSubSystem('comms-system-screen')">[ 返回主菜单 ]</button>
+                </div>
+                
+                <hr class="crt-divider">
+
+                <div id="comms-chat-view">
+                    <div class="email-toolbar">
+                        <button class="action-btn" style="padding: 5px 15px; margin: 0; font-size:0.9em;" id="new-mail-btn" onclick="handleNewMail()">[ 撰写新邮件 ]</button>
+                        <span id="email-frozen-alert" class="frozen-alert hidden">【系统拦截】 警告：当前账号建信及发送权限暂被内务部冻结！</span>
+                    </div>
+                    <div class="email-layout">
+                        <div class="email-list" id="email-list-render"></div>
+                        <div class="email-detail" id="email-detail-render">
+                            <!-- JS动态填充提示文案 -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="comms-admin-view" class="hidden">
+                    <div class="search-hint">操作指引： 请输入公文编号、流转部门、签批人/涉事人员姓名、或相关的【资产/设备/车辆号】进行检索。</div>
+                    <div class="search-box">
+                        <span>> ADM-QUERY: </span>
+                        <input type="text" id="admin-search-query" autocomplete="off" placeholder="输入检索条件...">
+                        <button class="action-btn" style="padding: 8px 15px; margin:0;" onclick="handleAdminSearch()">[ 检索 ]</button>
+                    </div>
+                    <hr class="crt-divider">
+                    <div id="admin-results-area" class="result-container" style="margin-top: 10px;">
+                        <span style="opacity: 0.5;">系统待命。请输入检索条件进行查询。</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forensic -->
+            <div id="forensic-system-screen" class="screen-content hidden">
+                <div class="section-title">FORENSIC & ID ARCHIVE</div>
+                <div class="search-hint">操作指引： 数据库已连接。请输入鉴证对象之姓名、拼音缩写或相关人员警号进行身份核验与死因调阅。</div>
+                <div class="search-box">
+                    <span>> TARGET: </span>
+                    <input type="text" id="forensic-query" autocomplete="off" placeholder="输入姓名或警号...">
+                    <button class="action-btn" style="padding: 8px 15px; margin:0;" onclick="handleForensicSearch()">[ 核验 ]</button>
+                </div>
+                <div class="btn-container" style="margin-top: 0; justify-content: flex-start;">
+                    <button class="action-btn" style="padding: 5px 15px;" onclick="closeSubSystem('forensic-system-screen')">[ 返回主菜单 ]</button>
+                </div>
+                <hr class="crt-divider">
+                <div id="forensic-results-area" class="result-container">
+                    <span style="opacity: 0.5;">系统待命。请输入检索条件进行查询。</span>
+                </div>
+            </div>
+
+            <!-- Logs -->
+            <div id="log-system-screen" class="screen-content hidden">
+                <div class="section-title">TERMINAL RUNTIME LOGS</div>
+                <div class="search-hint">说明：此接口用于调取局域网内任意有效警号的物理终端活动轨迹。仅保存过去72小时的历史记录。</div>
+                <div class="search-box">
+                    <span>> LOG-ID: </span>
+                    <input type="text" id="log-query" autocomplete="off" placeholder="输入4位警号..." maxlength="10">
+                    <button class="action-btn" style="padding: 8px 15px; margin:0;" onclick="handleLogQuery()">[ 提取 ]</button>
+                </div>
+                <div class="btn-container" style="margin-top: 0; justify-content: flex-start;">
+                    <button class="action-btn" style="padding: 5px 15px;" onclick="closeSubSystem('log-system-screen')">[ 返回主菜单 ]</button>
+                </div>
+                <hr class="crt-divider">
+                <div id="log-results-area" class="result-container">
+                    <span style="opacity: 0.5;">系统待命。请输入编号进行审计查询。</span>
+                </div>
+            </div>
+
+            <!-- ICAC -->
+            <div id="icac-system-screen" class="screen-content hidden">
+                <div class="section-title" style="color: var(--terminal-yellow); border-color: var(--terminal-yellow);">ICAC SECURE UPLOAD</div>
+                <div class="msg-error" style="border-bottom: 1px dashed var(--terminal-red); padding-bottom: 15px; margin-bottom: 15px; line-height: 1.6; word-break: break-word;">
+                    [ 警告 / WARNING ]<br>
+                    加密上行链路已建立。当前信道直通廉政公署 (ICAC) 内部调查组。<br>
+                    检举资料一经提交将启动不可逆的司法程序。请操作员务必保持绝对严谨。
+                </div>
+                <div class="search-hint" style="color: var(--terminal-yellow);">
+                    操作指引： 请在下方系统缓存的近期调阅记录中，勾选构成【 蓄意谋杀及权力寻租 】完整证据链的核心凭证。<br>
+                    （注：掺杂日常无效公文、或提交伪证，将导致检举被驳回。）
+                </div>
+
+                <div id="icac-checkbox-container" class="icac-checkbox-list"></div>
+                <div id="icac-feedback" style="margin-top: 15px; font-weight: bold; white-space: pre-wrap; line-height: 1.6;"></div>
+
+                <div class="btn-container" id="icac-btn-group" style="margin-top: auto; padding-top: 15px;">
+                    <button class="action-btn alert-btn" onclick="submitICAC()">[ 确 认 检 举 ]</button>
+                    <button class="action-btn" onclick="closeSubSystem('icac-system-screen')">[ 取消并返回 ]</button>
+                </div>
+            </div>
+
+            <!-- Game Clear -->
+            <div id="game-clear-screen" class="screen-content hidden" style="justify-content: center; align-items: center;">
+                <div style="text-align: center; border: 2px solid var(--terminal-yellow); padding: 40px; box-shadow: 0 0 30px rgba(255,204,0,0.2); background-color: rgba(255, 204, 0, 0.05); width: 100%; max-width: 600px;">
+                    <div style="font-size: 3em; font-weight: bold; color: var(--terminal-yellow); margin-bottom: 20px; animation: success-glow 2s infinite;">
+                        【 通 关 】<br>GAME CLEAR
+                    </div>
+                    <div class="msg-success" style="font-size: 1.2em; line-height: 2; margin-bottom: 30px; color: var(--terminal-yellow); text-shadow: none;">
+                        [ 发送成功 / UPLOAD COMPLETE ]<br><br>
+                        核心密级卷宗及覆写日志已移交至 ICAC 特别调查组。<br>
+                        嫌疑目标：刘思维 (PC-0015) 权限已被冻结，等待启动批捕程序。
+                    </div>
+                    <hr style="border: 0; border-top: 1px dashed var(--terminal-yellow); margin: 30px 0; opacity: 0.5;">
+                    <button class="action-btn" style="color: var(--terminal-bg); background-color: var(--terminal-yellow); border-color: var(--terminal-yellow); text-shadow: none; font-size: 1.1em;" onclick="returnFromClear()">>> [ 结束调查并返回 ] <<</button>
+                </div>
+            </div>
+
+            <!-- Egg: Letter Screen -->
+            <div id="letter-screen" class="screen-content hidden" style="padding: 10px;">
+                <div class="letter-content" id="letter-content-text" style="flex-grow: 1; overflow-y: auto;"></div>
+                <div class="btn-container" id="letter-btn-container" style="margin-top: 15px;">
+                    <button class="action-btn" style="color: #888; border-color: #888; text-shadow: none;" onclick="location.reload()">[ 关闭档案 / 电源切断 ]</button>
+                </div>
+            </div>
+
+            <!-- Egg: Zhang Cheng Letter Screen -->
+            <div id="zhangcheng-letter-screen" class="screen-content hidden" style="padding: 20px; overflow-y: auto;">
+                <div class="top-left-btn">
+                    <button class="action-btn" style="padding: 5px 10px; font-size: 0.8em; border-style: dashed;" onclick="openAchievementSystem('zhangcheng-letter-screen')">[ ✦ 系统彩蛋与成就 ]</button>
+                </div>
+                <div class="section-title" style="color: var(--terminal-yellow); border-color: var(--terminal-yellow); margin-top: 30px;">WHISTLEBLOWER LETTER</div>
+                <div class="msg-warning" style="margin-bottom: 20px; text-align: center;">
+                    [ 身份覆写认证通过 / 账号封存已解除 ]<br>
+                    当前查看的文件为 PC-9527 提交的举报信扫描件。
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 20px; align-items: center; padding-bottom: 20px;">
+                    <img loading="lazy" decoding="async" src="report-1.jpg" onclick="openImageOverlay(this.src)" title="点击放大查看" style="width: 100%; border: 1px solid var(--terminal-green); cursor: zoom-in; filter: grayscale(100%) sepia(100%) hue-rotate(70deg) contrast(1.5);">
+                    <img loading="lazy" decoding="async" src="report-2.jpg" onclick="openImageOverlay(this.src)" title="点击放大查看" style="width: 100%; border: 1px solid var(--terminal-green); cursor: zoom-in; filter: grayscale(100%) sepia(100%) hue-rotate(70deg) contrast(1.5);">
+                    <img loading="lazy" decoding="async" src="report-3.jpg" onclick="openImageOverlay(this.src)" title="点击放大查看" style="width: 100%; border: 1px solid var(--terminal-green); cursor: zoom-in; filter: grayscale(100%) sepia(100%) hue-rotate(70deg) contrast(1.5);">
+                </div>
+                <div class="btn-container" style="margin-top: auto; padding-top: 20px;">
+                    <button class="action-btn" style="color: var(--terminal-yellow); border-color: var(--terminal-yellow);" onclick="logoutFromZhangCheng()">[ 退出档案 / LOGOUT ]</button>
+                </div>
+            </div>
+
+            <!-- Credits Screen (Ending) -->
+            <div id="credits-screen" class="screen-content hidden" style="padding: 0; overflow: hidden; justify-content: center; background-color: #000;">
+                <div id="credits-text-container" class="credits-scroll">
+                    [ SYSTEM LOGOUT / 终端登出程序已启动 ]<br><br>
+                    档案号：1987-01-25 卷尾已归档<br><br><br>
+                    【 终端架构与卷宗执笔 / SYSTEM & NARRATIVE 】<br>
+                    程序及文案：沈观复、沈渝<br><br><br>
+                    【 案情推演与企划支援 / STRATEGY & IDEATION 】<br>
+                    创意：不败春、原价票、越柳<br><br><br>
+                    【 致意 / DEDICATION 】<br>
+                    感谢每位翻阅过这些案卷的你。<br>
+                    你们的注视，让那些曾被掩埋在旧纸堆中、藏在尘封旧事里的名字，重新拥有了重量。<br><br><br>
+                    【 终局 / END OF TRANSMISSION 】<br>
+                    落在1987年的那场暴雨终将停歇，九龙分局里所有旧案，至此尘埃落定。<br>
+                    被掩藏的真相大白于天下，而故事，也已无可挽回地走向了属于它的终点。<br><br>
+                    黑夜会过去，天总会亮的。<br>
+                    请往前走吧，不要回头。<br>
+                    替那些永远停留在昨天的人，好好看看明天的阳光，看看这个天清气朗的新世界。<br><br><br>
+                    程序即将登出，感谢你的同行。
+                </div>
+                <button id="final-shutdown-btn" class="action-btn hidden" onclick="powerOffTerminal()" style="position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 50000; opacity: 0; transition: opacity 3s;">[ 切断电源 / SHUTDOWN ]</button>
+            </div>
+
+            <!-- Footer -->
+            <div class="sys-footer-bar">
+                <span id="footer-status">STATUS: STANDBY</span>
+                <span id="dynamic-time">1987年1月25日 00:00:00</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Audios -->
+    
+    
+
+    <!-- Image Zoom Overlay -->
+    <div id="image-overlay" class="hidden" onclick="closeImageOverlay()">
+        <div class="overlay-container">
+            <img loading="lazy" decoding="async" id="overlay-img" src="">
+        </div>
+    </div>
+
+    <!-- Miss You Overlay -->
+    <div id="miss-you-overlay" class="hidden"></div>
+
+    <script>
+        // System & Achievements
+        let audioCtx;
+        let isTruthUnlocked = false; 
+        let isGameCleared = false;   
+        let isZhangChengLetterRead = false; 
+        let bgmInterval = null;
+        let icacFailCount = 0;
+        let trapTriggerCount = 0;
+        let achTimeout = null;
+        
+        let achQueue = [];
+        let isAchShowing = false;
+        let previousScreen = 'main-menu-screen';
+
+        let replyTimer = null, mailGeneration = 0;
+        let missYouInterval = null;
+
+        const achievementsData = {
+            'a1': { title: '查无此人', desc: '系统抹除一个人只需要一秒，而你还在试图等待他的回音。', unlocked: false },
+            'a2': { title: '子弹', desc: '冰冷的点三八，贯穿了那个荒诞的雨夜。', unlocked: false },
+            'a3': { title: '打草惊蛇', desc: '你凝视着深渊，深渊里的那双眼睛早已盯上了你。', unlocked: false },
+            'a4': { title: '而我的正义该如何伸张', desc: '卷宗堆积如山，你却找不到哪怕一页能够审判他的公道。', unlocked: false },
+            'a5': { title: '破窗', desc: '总得有人弄出点动静，让光照进这间黑屋子。', unlocked: false },
+            'a6': { title: '长夜未明', desc: '你迎来了正义，但那个会替你熬夜的人永远留在了昨天。', unlocked: false },
+            'a7': { title: '我嗯啊的不爱吃冬瓜', desc: '在黑白通吃的警局里，唯有对冻柠茶的渴望是纯粹的。', unlocked: false },
+            'a8': { title: '世界上最喜欢交举报信的人', desc: '面对一堵密不透风的墙，你只能用徒劳的敲击来宣泄愤怒。', unlocked: false },
+            'a9': { title: '狂人日记', desc: '当世界疯了的时候，只有比世界更疯才能活下去。', unlocked: false },
+            'a10': { title: '回声', desc: '这间黑屋子终于透进了光，但吹进来的风再也没有回音。', unlocked: false },
+            'a11': { title: '丧钟为你而鸣', desc: '你登入了这个永远无法上线的账号。他把最后那颗子弹，留给了这座烂透了的城市。', unlocked: false },
+            'a13': { title: '我好想你', desc: '你无数次点开那封回信并长久地停留，可它再也无法寄出。你的思念溢满世界，却只能带着这份思念，活在每一个没有他的明天。', unlocked: false },
+            'a12': { title: '太阳照常升起', desc: '你翻遍了九龙分局所有的黑暗角落，终于让阳光毫无保留地照了进来。', unlocked: false }
+        };
+
+        function showAchievement(id) {
+            const ach = achievementsData[id];
+            if(ach.unlocked) return; 
+            ach.unlocked = true; 
+            achQueue.push(ach); 
+            processAchQueue();  
+        }
+
+        function processAchQueue() {
+            if (isAchShowing || achQueue.length === 0) return;
+            isAchShowing = true;
+            const ach = achQueue.shift();
+            
+            const popup = document.getElementById('achievement-popup');
+            document.getElementById('ach-popup-title').innerText = ach.title;
+            document.getElementById('ach-popup-desc').innerText = ach.desc;
+            
+            popup.classList.add('show');
+            if (audioCtx) {
+                playSynthSound('sine', 880, 0.1, 0.1); 
+                setTimeout(() => playSynthSound('sine', 1318, 0.3, 0.15), 150);
+            }
+            
+            setTimeout(() => { 
+                popup.classList.remove('show'); 
+                setTimeout(() => {
+                    isAchShowing = false;
+                    checkAllAchievements(); 
+                    processAchQueue();
+                }, 500); 
+            }, 4000); 
+        }
+
+        function checkAllAchievements() {
+            if (achievementsData['a12'].unlocked) return; 
+            let allUnlocked = true;
+            for (let i = 1; i <= 13; i++) {
+                if (i === 12) continue;
+                if (!achievementsData['a' + i].unlocked) {
+                    allUnlocked = false;
+                    break;
+                }
+            }
+            if (allUnlocked) {
+                achievementsData['a12'].unlocked = true;
+                achQueue.push(achievementsData['a12']); 
+                processAchQueue();
+            }
+        }
+
+        function openAchievementSystem(fromScreenId) {
+            playMenuSound();
+            previousScreen = fromScreenId || 'main-menu-screen'; 
+            
+            document.querySelectorAll('.screen-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('achievement-system-screen').classList.remove('hidden');
+            
+            const grid = document.getElementById('ach-grid-render');
+            grid.innerHTML = '';
+            
+            Object.values(achievementsData).forEach((ach) => {
+                const box = document.createElement('div');
+                if(ach.unlocked) {
+                    box.className = 'ach-box';
+                    box.innerHTML = `<div class="ach-box-title">🏆 ${ach.title}</div><div class="ach-box-desc">${ach.desc}</div>`;
+                } else {
+                    box.className = 'ach-box locked';
+                    box.innerHTML = `<div class="ach-box-title">🔒 待解锁 / LOCKED</div><div class="ach-box-desc">达成对应隐藏条件方可解锁</div>`;
+                }
+                grid.appendChild(box);
+            });
+            updateFooterStatus('APP: ACHIEVEMENTS');
+        }
+
+        function closeAchievementSystem() {
+            playMenuSound();
+            document.getElementById('achievement-system-screen').classList.add('hidden');
+            document.getElementById(previousScreen).classList.remove('hidden'); 
+            
+            if (previousScreen === 'zhangcheng-letter-screen') {
+                updateFooterStatus('LOGGED IN (PC-9527) - READ ONLY');
+            } else {
+                updateFooterStatus('LOGGED IN (PC-0628)');
+            }
+        }
+
+        // Init Audio
+        function initAudio() {
+            if (!audioCtx) {
+                const Context = window.AudioContext || window.webkitAudioContext;
+                if (!Context) return;
+                try { audioCtx = new Context(); } catch { return; }
+            }
+            if (audioCtx.state === 'suspended') { audioCtx.resume()?.catch(() => {}); }
+        }
+
+        function playSynthSound(type, frequency, duration, volume = 0.1) {
+            if (!audioCtx) return;
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.type = type;
+            oscillator.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+            gainNode.gain.setValueAtTime(volume, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            oscillator.start(audioCtx.currentTime);
+            oscillator.stop(audioCtx.currentTime + duration);
+        }
+
+        function playSadBGM() {}
+        function stopBGM() {
+            if (bgmInterval) {
+                clearInterval(bgmInterval);
+                bgmInterval = null;
+            }
+        }
+
+        function playMailAlert() {
+            if (!audioCtx) return;
+            playSynthSound('sine', 1046.50, 0.15, 0.1); 
+            setTimeout(() => playSynthSound('sine', 1318.51, 0.3, 0.1), 200); 
+            setTimeout(() => playSynthSound('sine', 1567.98, 0.5, 0.1), 400); 
+        }
+
+        function startGame() {
+            initAudio();
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            playSynthSound('sine', 800, 0.1);
+            setTimeout(() => playSynthSound('sine', 1200, 0.15), 150);
+            updateFooterStatus('WAITING FOR LOGIN');
+        }
+
+        function playMenuSound() {
+            initAudio();
+            playSynthSound('square', 450, 0.05);
+        }
+
+        function startClock() {
+            function update() {
+                const now = new Date();
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                const timeSpan = document.getElementById('dynamic-time');
+                if(timeSpan) { timeSpan.textContent = `1987年1月25日 ${hours}:${minutes}:${seconds}`; }
+            }
+            update(); setInterval(update, 1000); 
+        }
+        startClock();
+
+        function updateFooterStatus(text) {
+            document.getElementById('footer-status').textContent = 'STATUS: ' + text;
+        }
+
+        function playJumpScareAudio() {
+            if (!audioCtx) return;
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc1.type = 'sawtooth'; osc2.type = 'square';   
+            osc1.frequency.setValueAtTime(150, audioCtx.currentTime);
+            osc2.frequency.setValueAtTime(2500, audioCtx.currentTime);
+            osc1.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.5);
+            osc2.frequency.exponentialRampToValueAtTime(4000, audioCtx.currentTime + 0.5);
+            gainNode.gain.setValueAtTime(0.8, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.2);
+            osc1.connect(gainNode); osc2.connect(gainNode); gainNode.connect(audioCtx.destination);
+            osc1.start(audioCtx.currentTime); osc2.start(audioCtx.currentTime);
+            osc1.stop(audioCtx.currentTime + 1.5); osc2.stop(audioCtx.currentTime + 1.5);
+            setTimeout(() => { for(let i=0; i<5; i++) { setTimeout(() => playSynthSound('square', 300, 0.4, 0.3), i * 500); } }, 800);
+        }
+
+        function clearReplyTimer() {
+            mailGeneration++;
+            if (replyTimer) {
+                clearTimeout(replyTimer);
+                replyTimer = null;
+            }
+            if (missYouInterval) {
+                clearInterval(missYouInterval);
+                missYouInterval = null;
+            }
+        }
+
+        function triggerMissYouEasterEgg() {
+            stopBGM();
+            const newBgm = document.getElementById('bgm-missyou');
+            if(newBgm) {
+                newBgm.currentTime = 0;
+                newBgm.play();
+            }
+
+            const overlay = document.getElementById('miss-you-overlay');
+            overlay.classList.remove('hidden');
+            overlay.innerHTML = '<div id="final-miss-you-text" style="font-family: \'STSong\', \'SimSun\', serif; font-size: 2.5em; color: #fff; letter-spacing: 5px; opacity: 0; transition: opacity 4s ease-in-out; z-index: 30001; text-shadow: 0 0 10px rgba(255,255,255,0.5);" class="hidden">张呈，我好想你。</div>';
+            
+            void overlay.offsetWidth;
+            overlay.style.backgroundColor = 'rgba(0,0,0,1)'; 
+
+            const isMobile = window.innerWidth <= 600;
+            const maxFontSize = isMobile ? 3.5 : 8; 
+
+            let count = 0;
+            missYouInterval = setInterval(() => {
+                count++;
+                const span = document.createElement('span');
+                span.innerText = '我想你';
+                span.style.position = 'absolute';
+                span.style.left = (Math.random() * 130 - 15) + 'vw';
+                span.style.top = (Math.random() * 130 - 15) + 'vh';
+                span.style.transform = 'translate(-50%, -50%)'; 
+                span.style.fontSize = (Math.random() * maxFontSize + (count/20) + 1) + 'em'; 
+                
+                const colorVal = Math.floor(Math.random() * 150 + 100); 
+                span.style.color = `rgba(${colorVal}, ${colorVal}, ${colorVal}, ${Math.random() * 0.6 + 0.2})`;
+                span.style.fontFamily = "'STSong', 'SimSun', serif";
+                span.style.fontWeight = 'bold';
+                span.style.whiteSpace = 'nowrap';
+                span.style.opacity = '0';
+                span.style.transition = 'opacity 1s, color 3s';
+                span.style.zIndex = 30000;
+                
+                overlay.appendChild(span);
+                
+                setTimeout(() => { 
+                    if(span.parentElement) span.style.opacity = '1'; 
+                }, 50);
+
+                if (count > 120) { 
+                    clearInterval(missYouInterval);
+                    
+                    setTimeout(() => {
+                        const spans = overlay.querySelectorAll('span');
+                        spans.forEach(s => {
+                            s.style.transition = 'opacity 3s ease';
+                            s.style.opacity = '0';
+                        });
+                    }, 100);
+                    
+                    setTimeout(() => {
+                        const spans = overlay.querySelectorAll('span');
+                        spans.forEach(s => s.remove()); 
+                        
+                        const finalText = document.getElementById('final-miss-you-text');
+                        finalText.classList.remove('hidden');
+                        void finalText.offsetWidth;
+                        finalText.style.opacity = '1';
+                        
+                        setTimeout(() => {
+                            showAchievement('a13');
+                            
+                            const exitBtn = document.createElement('button');
+                            exitBtn.innerText = '[ 闭上眼睛 / WAKE UP ]';
+                            exitBtn.className = 'action-btn';
+                            exitBtn.style.position = 'absolute';
+                            exitBtn.style.bottom = '10vh';
+                            exitBtn.style.zIndex = '30002';
+                            exitBtn.style.opacity = '0';
+                            exitBtn.style.transition = 'opacity 2s';
+                            exitBtn.onclick = () => {
+                                document.getElementById('miss-you-overlay').classList.add('hidden');
+                                if(newBgm) newBgm.pause();
+                                playSadBGM();
+                            };
+                            overlay.appendChild(exitBtn);
+                            setTimeout(() => exitBtn.style.opacity = '1', 2000);
+
+                        }, 4000);
+                    }, 3100); 
+                }
+            }, 150);
+        }
+
+        // Login System
+        function handleLogin() {
+            initAudio();
+            const userId = document.getElementById('userid').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const feedbackArea = document.getElementById('feedback-area');
+            playSynthSound('square', 400, 0.05);
+            feedbackArea.className = 'msg-warning';
+            feedbackArea.innerHTML = '<span id="feedback-text">正在校验身份令牌...</span><span class="blinking-cursor"></span>';
+            updateFooterStatus('AUTHENTICATING...');
+
+            setTimeout(() => {
+                if (userId === '0628' && password === 'leisongran0628') {
+                    document.body.classList.remove('system-hacked'); 
+                    playSynthSound('sine', 523.25, 0.2); setTimeout(() => playSynthSound('sine', 659.25, 0.2), 200); setTimeout(() => playSynthSound('sine', 783.99, 0.4), 400); 
+                    feedbackArea.className = 'msg-success';
+                    document.getElementById('feedback-text').innerHTML = "身份验证通过。雷sir，内联网核心区已为您解封。\n正在载入主菜单...";
+                    updateFooterStatus('LOGGED IN (PC-0628)');
+                    setTimeout(() => {
+                        document.getElementById('login-screen').classList.add('hidden');
+                        document.getElementById('main-menu-screen').classList.remove('hidden');
+                        document.getElementById('icac-feedback').innerHTML = '';
+                    }, 1500);
+                } 
+                else if (userId === '9527') {
+                    if (isGameCleared) {
+                        
+                        if (!achievementsData['a1'].unlocked) showAchievement('a1');
+                        showAchievement('a11'); 
+
+                        playSynthSound('sine', 523.25, 0.2); 
+                        setTimeout(() => playSynthSound('sine', 659.25, 0.2), 200); 
+                        setTimeout(() => playSynthSound('sine', 783.99, 0.4), 400); 
+                        
+                        feedbackArea.className = 'msg-success';
+                        feedbackArea.style.color = "var(--terminal-yellow)";
+                        document.getElementById('feedback-text').innerHTML = "[ 权限覆写 / OVERRIDE ]\nICAC 绝密档案库已向您开放。正在加载原始扫描件...\n<span class='blinking-cursor'></span>";
+                        updateFooterStatus('LOGGED IN (PC-9527) - READ ONLY');
+                        
+                        setTimeout(() => {
+                            document.getElementById('login-screen').classList.add('hidden');
+                            document.getElementById('zhangcheng-letter-screen').classList.remove('hidden');
+                            feedbackArea.style.color = ""; 
+                        }, 2000);
+                    } else {
+                        updateFooterStatus('CRITICAL ALERT');
+                        showAchievement('a1'); 
+                        playJumpScareAudio();
+                        const scareScreen = document.getElementById('jump-scare');
+                        document.getElementById('scare-sub-text').textContent = "系统权限锁死 / 强制识别启动";
+                        scareScreen.classList.add('scare-active'); 
+                        setTimeout(() => {
+                            scareScreen.classList.remove('scare-active');
+                            document.body.classList.add('system-hacked');
+                            feedbackArea.className = 'msg-error';
+                            feedbackArea.innerHTML = "!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n[ 严重安全违规 / CRITICAL SECURITY BREACH ]\n异常代码：HONEYPOT_TRAP_ACTIVATED\n系统检测到对已封存机密档案（PC-9527）的非法检索请求。\n根据【最高权限代码：DIR-LIU】预设协议，该档案节点为【一级监控诱饵】。\n----------------------------------\n> 终端物理MAC地址......已锁定。\n> 后台静默警报......已触发。\n> 内部调查组武装小队......已派遣。\n----------------------------------\n系统已被强制挂起。请操作人员留在原地，等待安保组抵达与拘捕。\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n<br><br><button class='action-btn alert-btn' onclick='resetLogin()'>[ 清除警报并返回 ]</button>";
+                        }, 1000);
+                    }
+                } 
+                else {
+                    playSynthSound('sawtooth', 150, 0.2, 0.2); setTimeout(() => playSynthSound('sawtooth', 150, 0.3, 0.2), 250);
+                    feedbackArea.className = 'msg-error';
+                    document.getElementById('feedback-text').innerHTML = "[ 验证失败 / AUTHENTICATION ERROR ]\n错误：查无此人或密码无效。\n请停止您的盲目尝试，异常日志正在累积。";
+                    updateFooterStatus('AUTH FAILED');
+                }
+            }, 800);
+        }
+
+        function resetLogin() {
+            initAudio(); playSynthSound('square', 450, 0.05);
+            document.body.classList.remove('system-hacked');
+            document.getElementById('userid').value = ''; document.getElementById('password').value = '';
+            const feedbackArea = document.getElementById('feedback-area');
+            feedbackArea.className = '';
+            feedbackArea.innerHTML = '<span id="feedback-text">系统就绪，等待重新输入...</span><span class="blinking-cursor"></span>';
+            updateFooterStatus('WAITING FOR LOGIN');
+        }
+
+        function triggerMenuTrap() {
+            initAudio(); 
+            if (isTruthUnlocked) {
+                playSynthSound('sine', 800, 0.2);
+                document.getElementById('main-menu-screen').classList.add('hidden');
+                document.getElementById('icac-system-screen').classList.remove('hidden');
+                renderICACCheckboxes();
+                updateFooterStatus('SECURE LINK (ICAC)');
+            } else {
+                trapTriggerCount++;
+                if (trapTriggerCount === 3) showAchievement('a8'); 
+                
+                updateFooterStatus('CRITICAL ALERT');
+                playJumpScareAudio();
+                const scareScreen = document.getElementById('jump-scare');
+                document.getElementById('scare-sub-text').textContent = "越权操作 / 诱饵信道已激活";
+                scareScreen.classList.add('scare-active'); 
+                setTimeout(() => {
+                    scareScreen.classList.remove('scare-active');
+                    document.body.classList.add('system-hacked');
+                    document.getElementById('normal-menu-content').classList.add('hidden');
+                    document.getElementById('trap-menu-content').classList.remove('hidden');
+                }, 1000);
+            }
+        }
+
+        function restoreMainMenu() {
+            initAudio(); playSynthSound('square', 450, 0.05);
+            document.body.classList.remove('system-hacked');
+            document.getElementById('trap-menu-content').classList.add('hidden');
+            document.getElementById('normal-menu-content').classList.remove('hidden');
+            updateFooterStatus('LOGGED IN (PC-0628)');
+        }
+
+        function closeSubSystem(systemId) {
+            playMenuSound();
+            stopBGM(); 
+            clearReplyTimer(); 
+            
+            if(systemId === 'comms-system-screen') {
+                document.querySelector('.email-list').style.display = 'block';
+                document.querySelector('.email-detail').style.flex = '2';
+            }
+            
+            document.getElementById(systemId).classList.add('hidden');
+            document.getElementById('main-menu-screen').classList.remove('hidden');
+            updateFooterStatus('LOGGED IN (PC-0628)');
+        }
+
+        // Archives
+        function openSearchSystem() {
+            playMenuSound();
+            document.getElementById('main-menu-screen').classList.add('hidden');
+            document.getElementById('search-system-screen').classList.remove('hidden');
+            document.getElementById('search-query').value = '';
+            document.getElementById('search-results-area').innerHTML = '<span style="opacity: 0.5;">系统待命。请输入关键词进行检索。</span>';
+            document.getElementById('search-query').focus();
+            updateFooterStatus('APP: ARCHIVES');
+        }
+
+        function handleSearch() {
+            initAudio();
+            const query = document.getElementById('search-query').value.trim();
+            const resArea = document.getElementById('search-results-area');
+            if (!query) return;
+            
+            playSynthSound('square', 300, 0.1); 
+            resArea.innerHTML = '正在查询数据库...<span class="blinking-cursor"></span>';
+            
+            setTimeout(() => {
+                playSynthSound('sine', 600, 0.1); 
+                
+                if (query.includes('张呈') || query.includes('9527')) {
+                    resArea.innerHTML = `<div class="file-result">
+<div class="file-title">[ FILE: 1987-T-041 ]</div>
+<strong>一、 案件基本信息</strong><br>
+案件性质： 致命交通意外<br>
+事发时间： 1987年1月23日 23:40<br>
+事发地点： 九龙旺角道与上海街交界处<br>
+涉事车辆： 白色丰田面包车（车牌：DG-7236）<br>
+人员伤亡： 司机 陈志强（男，42岁，大角咀货运散工）— 当场死亡<br>
+行人 张呈（男，24岁，警务人员，编号PC-9527）— 于23:54送达广华医院，0:17宣告不治<br><br>
+<strong>二、 案情简述</strong><br>
+1987年1月23日约23时40分，一辆白色丰田面包车（DG-7236）沿旺角道西行方向行驶，至上海街交界口时，车辆突然失控，冲上左侧行人路，撞击正在该处等待过路的行人张呈警员，随后继续滑行约十五米，撞向路边灯柱停下。司机陈志强疑因未系安全带，被抛出车外，当场死亡。张呈警员遭受严重撞击及碾压伤，经送院抢救无效身亡。<br><br>
+<strong>三、 处理结果</strong><br>
+现场勘测显示路面无任何刹车痕迹，机电勘验初步判定为车辆制动系统机械故障导致的纯粹交通意外。<br>
+状态：【 已结案 - 意外身亡 】
+</div>`;
+                }
+                else if (query.includes('祥叔饼店')) {
+                    resArea.innerHTML = `<div class="file-result">
+<div class="file-title">[ FILE: 1987-C-112 ]</div>
+<strong>一、 案件基本信息</strong><br>
+案件性质： 连环交通肇事及财产损毁<br>
+事发时间： 1987年1月上旬至中旬（多起合并案件）<br>
+事发地点： 港岛及九龙区多处路段<br>
+涉事车辆： 多辆轻型送货卡车<br>
+涉案人： 祥叔饼店及相关独立面粉供应商司机共七名（轻伤）<br><br>
+<strong>二、 案情简述</strong><br>
+本月累计发生七起送货车辆碰撞及侧翻事故。针对祥叔饼店及多家独立面粉供应商的现场勘测显示，多数事故起因为司机疲劳驾驶或路面湿滑导致方向盘失控。<br><br>
+<strong>三、 处理结果及备注</strong><br>
+1. 【 已结案 】定性为普通交通意外，已移交交通部作违章罚款处理。<br>
+2. 【 证物扣留单 】现场扣留最后一起事故可疑肇事货车一辆，车牌号：AY-8204。（注：案件移交后，该车辆已由报废厂拖走回收，相关照片附件缺失）。
+</div>`;
+                }
+                else if (query.includes('安顺装卸')) {
+                    resArea.innerHTML = `<div class="file-result">
+<div class="file-title">[ FILE: 1982-S-089 ]</div>
+<strong>一、 案件基本信息</strong><br>
+案件性质： 严重工业安全意外<br>
+事发时间： 1982年11月4日 02:15<br>
+事发地点： 九龙仓码头 4号泊位<br>
+涉事企业： “合记”装卸工班、安顺装卸公司<br>
+伤者： “合记”工头勇哥及骨干工人共七名 — 多发性骨折及内脏受损，评定重残。<br><br>
+<strong>二、 案情简述</strong><br>
+凌晨2时许，“合记”工班在进行集装箱吊装作业时，吊臂钢索突然断裂。重达两吨的货物坠落，导致七名当值工人被压重伤。劳工处及机电署联合勘验显示，钢索存在严重的金属疲劳。定性为纯粹的工业安全意外，无任何刑事破坏成分。<br><br>
+<strong>三、 处理结果及后续跟进</strong><br>
+1. “合记”因无力承担巨额赔偿宣告破产。码头装卸业务由“安顺装卸公司”合法接管。<br>
+2. 安顺装卸于1985年调整业务重心，利用资金向油麻地餐饮业扩张（因涉及跨区业务，具体去向未在本文档登记）。<br>
+3. 【 豁免审查批示 】安顺装卸公司作为接包方，其企业背景及三合会关联核查，已由时任高级警司 刘思维 (L.S.W) 签字豁免。
+</div>`;
+                }
+                else if (query.includes('荔湾酒楼') || query.includes('昌荣实业') || query.includes('龙凤阁')) {
+                    resArea.innerHTML = `<div class="file-result">
+<div class="file-title">[ FILE: 1985-F-209 ]</div>
+<strong>一、 案件基本信息</strong><br>
+案件性质： 商业牌照变更备案<br>
+事发时间： 1985年8月16日<br>
+事发地点： 油麻地荔湾酒楼原址<br>
+涉事企业： 昌荣实业（经查，为安顺装卸控股之空壳公司）<br><br>
+<strong>二、 案情简述</strong><br>
+荔湾酒楼因巨额债务纠纷宣告资不抵债，其地契及招牌被债权方依法接收。酒楼正式更名为“龙凤阁”。法人代表合法变更为昌荣实业董事。
+</div>
+<div class="file-result">
+<div class="file-title">[ FILE: 1985-M-014 ]</div>
+<strong>一、 案件基本信息</strong><br>
+案件性质： 失踪人口报案（未立案）<br>
+事发时间： 1985年8月12日<br>
+事发地点： 油麻地荔湾酒楼<br>
+涉案人： 荔湾酒楼原东主（男，55岁）<br><br>
+<strong>二、 案情简述</strong><br>
+家属报案称，酒楼原东主于债务重组谈判当晚失联。军装巡逻警员在酒楼后巷发现微量未干血迹。经查核出入境系统，显示该名男子已于三日前持有效证件经启德机场离港飞往台湾。现场血迹判定为厨余生肉渗漏。<br><br>
+<strong>三、 处理结果</strong><br>
+判定为逃避债务自愿离境，无刑事犯罪迹象。<br><br>
+【 拒绝立案批示 】：高级警司 刘思维。
+</div>`;
+                }
+                else if (query.includes('刘思维') || query.includes('局长')) {
+                    showAchievement('a3'); 
+                    playSynthSound('sawtooth', 150, 0.4, 0.3); 
+                    resArea.innerHTML = `检索中断！
+<div class="msg-error" style="margin-top: 15px;">
+[ 严重系统警告 / FATAL WARNING ]<br><br>
+任何针对警务处首长级人员的无端检索，均视作对《官方机密条例》的挑衅。雷淞然督察（0628），您的行为审计报告已自动抄送至内部调查科（CIB）。请立即端正您的操作规范。
+</div>`;
+                }
+                else {
+                    playSynthSound('sawtooth', 100, 0.2, 0.2); 
+                    const randomError = Math.random() < 0.5 ? "输入的检索词过于宽泛，系统拒绝响应。" : "该关键词下无匹配卷宗。";
+                    resArea.innerHTML = `<span class="msg-error">错误代码：ERR-302</span><br>原因： ${randomError} 请获取更精确的现场线索后重新查询。`;
+                }
+            }, 600); 
+        }
+
+        // Comms
+        const emailData = [
+            {
+                id: 6,
+                date: "1987年1月23日 18:00",
+                sender: "PC-0628 (雷淞然)",
+                preview: "今晚夜更别迟到，听说旺角那边有点乱...",
+                htmlContent: `
+<div class="chat-block">
+<div class="chat-header">【 通讯记录：1987年1月23日 18:00 】</div>
+<div class="chat-line"><span class="chat-sender">发件人 PC-0628 (雷淞然)：</span>今晚夜更别迟到，听说旺角那边有点乱，你自己当心。</div>
+<div class="chat-line"><span class="chat-sender">收件人 PC-9527 (张呈)：</span>放心，我什么时候迟到过。对了小雷，我这两天查的东西有眉目了。等今晚这班岗站完，回去跟你细说。</div>
+</div>`
+            },
+            {
+                id: 5,
+                date: "1987年1月22日 15:30",
+                sender: "PC-1102 (张兴朝)",
+                preview: "雷sir，听说了没，上面要调新装备...",
+                htmlContent: `
+<div class="chat-block">
+<div class="chat-header">【 通讯记录：1987年1月22日 15:30 】</div>
+<div class="chat-line"><span class="chat-sender">发件人 PC-1102 (张兴朝)：</span>雷sir，听说了没，上面要调新装备下来了。我们组能不能申请两把新的点三八？我这把准星都快磨平了，打靶总偏。</div>
+<div class="chat-line"><span class="chat-sender">收件人 PC-0628 (雷淞然)：</span>把你那把枪的损耗状况写个报告交给我，我明天签字递上去。</div>
+</div>`
+            },
+            {
+                id: 4,
+                date: "1987年1月22日 02:40",
+                sender: "PC-9527 (张呈)",
+                preview: "睡了没？小雷，交通部最近处理的连环撞车案...",
+                htmlContent: `
+<div class="chat-block">
+<div class="chat-header">【 通讯记录：1987年1月22日 02:40 】</div>
+<div class="chat-line"><span class="chat-sender">发件人 PC-9527 (张呈)：</span>睡了没？小雷，交通部最近处理的几起连环撞车案有问题，那帮货车司机背后好像有道黑道上的线。我今天偷偷查了其中一辆车的底子，有点心惊肉跳。你最近出外勤小心点。</div>
+<div class="chat-line"><span class="chat-sender">收件人 PC-0628 (雷淞然)：</span>没睡。你别自己瞎查，越权要背处分的。明天当面说。</div>
+</div>`
+            },
+            {
+                id: 3,
+                date: "1987年1月21日 11:15",
+                sender: "PC-9527 (张呈)",
+                preview: "旺角新开的那家海鲜排挡，晚上一起去？...",
+                htmlContent: `
+<div class="chat-block">
+<div class="chat-header">【 通讯记录：1987年1月21日 11:15 】</div>
+<div class="chat-line"><span class="chat-sender">发件人 PC-9527 (张呈)：</span>旺角新开的那家海鲜排挡，晚上一起去？听说冻柠茶不错。</div>
+<div class="chat-line"><span class="chat-sender">收件人 PC-0628 (雷淞然)：</span>今晚要整理庙街那个案子的卷宗。你自己去。</div>
+<div class="chat-line"><span class="chat-sender">发件人 PC-9527 (张呈)：</span>卷宗明天我帮你写，赶紧的，位置我都订好了。不去我报警抓你了啊，告你冷暴力搭档。</div>
+</div>`
+            },
+            {
+                id: 2,
+                date: "1987年1月20日 12:05",
+                sender: "PC-3344 (吕严)",
+                preview: "雷sir，今天食堂又是冬瓜汤...",
+                htmlContent: `
+<div class="chat-block">
+<div class="chat-header">【 通讯记录：1987年1月20日 12:05 】</div>
+<div class="chat-line"><span class="chat-sender">发件人 PC-3344 (吕严)：</span>雷sir，今天食堂又是冬瓜汤，都连着喝三天了，咱们组能不能派个代表去跟后勤科提提意见啊？</div>
+<div class="chat-line"><span class="chat-sender">收件人 PC-0628 (雷淞然)：</span>你上个月体能测试刚好踩线及格，少吃点当减肥吧。</div>
+</div>`
+            },
+            {
+                id: 1,
+                date: "1987年1月19日 16:30",
+                sender: "PC-9527 (张呈)",
+                preview: "今晚夜更我替你，排班表我改了...",
+                htmlContent: `
+<div class="chat-block">
+<div class="chat-header">【 通讯记录：1987年1月19日 16:30 】</div>
+<div class="chat-line"><span class="chat-sender">发件人 PC-9527 (张呈)：</span>今晚夜更我替你，排班表我改了。你那破胃病昨天刚犯，下班赶紧滚回宿舍吃热饭。</div>
+<div class="chat-line"><span class="chat-sender">收件人 PC-0628 (雷淞然)：</span>知道了。你能不能少在警务内网上发这些废话？被刘思维那帮人查后台，抓你写报告。</div>
+<div class="chat-line"><span class="chat-sender">发件人 PC-9527 (张呈)：</span>发传呼机不要钱啊？内网白嫖不用白不用。再说，查又怎样，搭档互相关心也犯法？</div>
+</div>`
+            },
+            {
+                id: 0,
+                date: "1987年1月18日 09:15",
+                sender: "PC-1102 (张兴朝)",
+                preview: "雷sir，你抽屉里的红花油借我用用...",
+                htmlContent: `
+<div class="chat-block">
+<div class="chat-header">【 通讯记录：1987年1月18日 09:15 】</div>
+<div class="chat-line"><span class="chat-sender">发件人 PC-1102 (张兴朝)：</span>雷sir，你抽屉里的红花油借我用用，昨晚去庙街追个飞包贼，把脚踝扭了。现在胳膊肘和脚腕子都火辣辣的疼。</div>
+<div class="chat-line"><span class="chat-sender">收件人 PC-0628 (雷淞然)：</span>自己拿，第二格。用完注意关好抽屉，别弄得到处都是那个味儿。</div>
+</div>`
+            }
+        ];
+
+        function openCommsSystem() {
+            playMenuSound();
+            document.getElementById('main-menu-screen').classList.add('hidden');
+            document.getElementById('comms-system-screen').classList.remove('hidden');
+            document.getElementById('email-frozen-alert').classList.add('hidden'); 
+            
+            document.querySelector('.email-list').style.display = 'block';
+            document.querySelector('.email-detail').style.flex = '2';
+            
+            renderEmailList();
+            switchCommsTab('chat');
+            updateFooterStatus('APP: COMMS');
+        }
+
+        function renderEmailList() {
+            const listContainer = document.getElementById('email-list-render');
+            listContainer.innerHTML = '';
+            
+            emailData.forEach((email) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'email-item';
+                itemDiv.id = 'email-item-' + email.id;
+                itemDiv.onclick = () => loadEmailDetail(email.id);
+                
+                itemDiv.innerHTML = `
+                    <div class="email-date">${email.date}</div>
+                    <div class="email-sender">${email.sender}</div>
+                    <div class="email-preview">${email.preview}</div>
+                `;
+                listContainer.appendChild(itemDiv);
+            });
+            
+            const isMobile = window.innerWidth <= 768 && !(window.innerWidth >= 560 && window.innerHeight <= 540);
+            const promptDir = isMobile ? "上方" : "左侧";
+            document.getElementById('email-detail-render').innerHTML = `<span style="opacity: 0.5; display: block; margin-top: 20px;">系统就绪。请从${promptDir}选择通讯记录以调阅详细内容。</span>`;
+        }
+
+        function loadEmailDetail(id) {
+            playMenuSound(); 
+            clearReplyTimer(); 
+
+            document.querySelectorAll('.email-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('email-item-' + id).classList.add('active');
+            
+            const detailContainer = document.getElementById('email-detail-render');
+            
+            if (id === 99) {
+                const generation = mailGeneration;
+                isZhangChengLetterRead = true; 
+                showAchievement('a6'); 
+                detailContainer.innerHTML = '正在解密数据...<span class="blinking-cursor"></span>';
+                
+                setTimeout(() => {
+                    if (generation !== mailGeneration) return;
+                    detailContainer.innerHTML = `
+                        <div class="chat-block" style="border-left-color: var(--terminal-yellow);">
+                            <div class="chat-header" style="color: var(--terminal-yellow);">【 定时信件 / SCHEDULED MAIL 】</div>
+                            <div class="chat-line"><span class="chat-sender">发件人：</span>PC-9527 (张呈) <span style="color:var(--terminal-red);">[ 账号已注销 / 离线触发 ]</span></div>
+                            <div class="chat-line"><span class="chat-sender">收件人：</span>PC-0628 (雷淞然)</div>
+                            <div id="final-letter-container" class="letter-content"></div>
+                        </div>`;
+                    
+                    playSadBGM();
+                    
+                    const text = `雷淞然：\n  这封邮件是我定时发出的，若你看到它，那至少说明我的检举信已无作用，而刘思维或许早已经对我调查的事情有了戒心。\n  所以，如果可以，我真希望你永远收不到它。\n  说起来好笑，太久没有分别，所以之前从未想过给你写信，现在突然起笔，竟不知要怎么开始了。\n  刘思维背后的势力太强，只是窥见其中一角，已让我感到无比恐怖。往年的卷宗我查下去，只要跟刘思维有关的案件，最终全都不了了之。我甚至难以想象，这么些年，他在九龙局，利用与洪兴帮勾结的势力，究竟做了多少骇人听闻的恶事，又害了多少无辜性命，才换来如今的荣誉。\n  可是罪恶不应该当道，所以我决定调查和检举他。\n  雷淞然，别觉得我有病，其实这件事我斟酌很久，总要有人破窗，得弄出点动静来才好。警察是为了正义而存在的，如果一直在那些坏人的统治下苟且偷生，我觉得很痛苦。\n  九龙局的局面现在暗流汹涌，所有的线索在卷宗里都有蛛丝马迹，只是证据都被刘思维扣在内网中，我的权限无法越过他去进行额外调取。但递交给廉政公署的举报信，我拷贝了一份，和我的私房钱放在一起，你知道在哪里。\n  雷淞然，如果你看到这封信，别急着做任何事，在刘思维那种人手底下，谨慎一些，总是好的。\n  对不起，答应了你很多事，结果都做不到了。你自己好好的，做事别老冲动，好好吃饭，好好睡觉，少抽烟，我没法看着你，药一定要按时吃，你那个破胃病经不起你这么折腾了，身体才是革命的本钱。平时调查，有听不懂看不懂的问刑侦科的张叔，他也是大陆人。\n  别恨我，照顾好自己。\n  好好活着。`;
+                    
+                    const container = document.getElementById('final-letter-container');
+                    const textSpan = document.createElement('span');
+                    container.appendChild(textSpan);
+
+                    let i = 0;
+                    function type() {
+                        if (generation !== mailGeneration || !container.isConnected) return;
+                        if (i < text.length) {
+                            textSpan.textContent += text.charAt(i);
+                            i++;
+                            if(i % 3 === 0) playSynthSound('square', 500, 0.02, 0.01); 
+                            const detailScroll = document.querySelector('.email-detail');
+                            if (detailScroll && i % 4 === 0) detailScroll.scrollTop = detailScroll.scrollHeight;
+                        setTimeout(type, 15); 
+                        } else {
+                            container.insertAdjacentHTML('beforeend', `<div style="text-align: right; margin-top: 20px;">张呈<br>1987年1月20日</div>`);
+                            document.getElementById('new-mail-btn').classList.remove('alert-btn');
+                            document.getElementById('new-mail-btn').style.color = "var(--terminal-yellow)";
+                            document.getElementById('new-mail-btn').style.borderColor = "var(--terminal-yellow)";
+                        }
+                    }
+                    setTimeout(type, 400);
+                }, 500);
+            } else {
+                stopBGM();
+                detailContainer.innerHTML = '正在解密数据...<span class="blinking-cursor"></span>';
+                setTimeout(() => {
+                    const targetEmail = emailData.find(e => e.id === id);
+                    if(targetEmail) {
+                        detailContainer.innerHTML = targetEmail.htmlContent;
+                    }
+                }, 300);
+            }
+        }
+
+        function handleNewMail() {
+            if (!isZhangChengLetterRead) {
+                triggerEmailFrozenAlert();
+                return;
+            }
+            
+            playMenuSound();
+            document.getElementById('email-frozen-alert').classList.add('hidden');
+            
+            const list = document.querySelector('.email-list');
+            const detail = document.querySelector('.email-detail');
+            
+            list.style.display = 'none';
+            detail.style.flex = '1';
+            clearReplyTimer();
+            const generation = mailGeneration;
+            detail.innerHTML = '';
+            
+            setTimeout(() => {
+                if (generation !== mailGeneration) return;
+                detail.innerHTML = `
+                    <div class="chat-block" style="border-left-color: var(--terminal-green); background: rgba(74, 246, 38, 0.02);">
+                        <div class="chat-header" style="color: var(--terminal-green);">【 发送回信 / REPLY MAIL 】</div>
+                        <div class="chat-line"><span class="chat-sender" style="color:var(--terminal-green);">发件人：</span>PC-0628 (雷淞然)</div>
+                        <div class="chat-line"><span class="chat-sender" style="color:var(--terminal-green);">收件人：</span>PC-9527 (张呈) <span style="color:var(--terminal-red);">[ 无法送达 / 强制覆写模式 ]</span></div>
+                        <div id="final-reply-container" class="letter-content" style="border-color: var(--terminal-green); color: var(--terminal-green);"></div>
+                    </div>`;
+                
+                showAchievement('a10'); 
+                playSadBGM();
+
+                replyTimer = setTimeout(triggerMissYouEasterEgg, 60000);
+                
+                const text = `张呈：\n  这么久没给你去信，不知你是否也会急得跳脚？其实本来也没计划写这封信，师父说得对，斯人已逝，死人安安心心地死，活人老老实实地活，别总想着念着，没意思。但偏偏你给我留了封信。破窗，说得好听，可是张呈，等待太阳升起的时间太漫长了。\n  我差一点放弃，也幸好只是差一点。呈sir，你没做完的事儿到现在可算有了着落。所以，以下，跟你进行汇报。\n  这段时间发生了好多事，举报信我替你交上去了。太阳总会升起，局长死了，师父也已被纠察下马，九龙局现在换了一批人，终于是消停不少。但当年带我们的前辈，多数都跟洪兴帮有勾结，也是我没想到的……你留下的证据很有用，甚至连后来针对洪兴帮的清缴行动，都有你的一份功劳。总局讨论后，决定给你追绶个烈士，怪不好听的，我寻思怎么也得是英雄才对。不过你那个奖章还挺好看，先放我这吧，就不烧给你了。\n  你的钱我没动，攒的那点儿从警校那时候就老放一个地儿，那谁翻不着啊？那天要不是我及时赶回去，你的裤衩子都得让稽查队翻出来。\n  ……先不说这些。\n  总之是连你的抚恤金一块儿打了张存折，每年都往阿姨那存着呢，这块你可以放心。\n  前几天去看阿姨了，她状态挺好的，身体很健朗，给我包了一大盒饺子，够我吃半个月的，还说要认我当干儿子。你看，你老不听我说，活着多好，活着，至少留得青山在。\n  哦，还没跟你说呢，我今年升任，上级委任我做副局了，聘书已经下来，我没恨过你，真没恨过。一个人很好，你要还在的话，这会儿还得跟我竞争呢。\n  讲点别的吧，张呈，香港潮得要命，热的要命。一点儿也比不得北方。当年说要带你上东北看雪，到现在也没去成，我自个儿都多久没见雪了。粤语我到现在都还听不太懂。到现在去上雷龙理发店还得跟店长连说带比划的，麻烦得要命。到现在我还觉得你走得真他妈不是时候，窝囊废，胆小鬼。\n  ……其实我的胃病一直没好，有些事我真不能没你。\n  算了，算了，你还是好好地死吧。警局你惦记的那些个坏人坏事我都料理了，家里我会替照顾，不用惦念。这封信要能烧到你那边，你看完就安心去过奈何桥，这辈子不圆满，下辈子托去个好世道；要是还惦念着，就回来看看我吧。\n  你放心，我现在是一名好警察了。`;
+
+                const container = document.getElementById('final-reply-container');
+                const textSpan = document.createElement('span');
+                container.appendChild(textSpan);
+
+                const curDate = new Date();
+                const dateStr = `1988年${curDate.getMonth() + 1}月${curDate.getDate()}日`;
+
+                let i = 0;
+                function type() {
+                    if (generation !== mailGeneration || !container.isConnected) return;
+                    if (i < text.length) {
+                        textSpan.textContent += text.charAt(i);
+                        i++;
+                        if(i % 3 === 0) playSynthSound('square', 450, 0.03, 0.02); 
+                        const detailScroll = document.querySelector('.email-detail');
+                        if (detailScroll && i % 4 === 0) detailScroll.scrollTop = detailScroll.scrollHeight;
+                        setTimeout(type, 15);
+                    } else {
+                        container.insertAdjacentHTML('beforeend', `<div style="text-align: right; margin-top: 20px;">雷淞然<br>${dateStr}</div>`);
+                        const detailScroll = document.querySelector('.email-detail');
+                        if (detailScroll) detailScroll.scrollTop = detailScroll.scrollHeight;
+                    }
+                }
+                setTimeout(type, 500);
+            }, 300);
+        }
+
+        function triggerEmailFrozenAlert() {
+            playSynthSound('sawtooth', 150, 0.4, 0.3); 
+            const alertMsg = document.getElementById('email-frozen-alert');
+            alertMsg.classList.remove('hidden');
+        }
+
+        function switchCommsTab(tabName) {
+            playMenuSound();
+            clearReplyTimer(); 
+
+            const btnChat = document.getElementById('btn-chat-records');
+            const btnAdmin = document.getElementById('btn-admin-memos');
+            const viewChat = document.getElementById('comms-chat-view');
+            const viewAdmin = document.getElementById('comms-admin-view');
+
+            if (tabName === 'chat') {
+                btnChat.classList.add('active-tab');
+                btnAdmin.classList.remove('active-tab');
+                viewChat.classList.remove('hidden');
+                viewAdmin.classList.add('hidden');
+            } else {
+                btnAdmin.classList.add('active-tab');
+                btnChat.classList.remove('active-tab');
+                viewAdmin.classList.remove('hidden');
+                viewChat.classList.add('hidden');
+                document.getElementById('admin-search-query').focus();
+            }
+        }
+
+        function renderAdminList(memos) {
+            const resArea = document.getElementById('admin-results-area');
+            resArea.innerHTML = `检索完成。找到 ${memos.length} 份相关的内部审批流转单。<br><br>`;
+            
+            memos.forEach((memo) => {
+                const isSecret = memo.isSecret ? 'border-color: var(--terminal-red);' : '';
+                const titleColor = memo.isSecret ? 'color: var(--terminal-red);' : 'color: var(--terminal-green);';
+                
+                const itemHTML = `
+                <div class="admin-memo-item" style="${isSecret}">
+                    <div class="admin-memo-header" style="${titleColor}">
+                        [ 公文编号：${memo.id} ]<br>
+                        > 主题：${memo.title}
+                    </div>
+                    <div class="admin-memo-body">
+                        ${memo.dept !== 'N/A' ? `<strong>流转部门：</strong> ${memo.dept}<br>` : ''}
+                        <br><strong>公文正文：</strong><br>${memo.content}<br><br>
+                        <strong>签批/审批人：</strong> ${memo.signer} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>执行时间：</strong> ${memo.time}
+                    </div>
+                </div>`;
+                resArea.innerHTML += itemHTML;
+            });
+        }
+
+        function handleAdminSearch() {
+            initAudio();
+            const query = document.getElementById('admin-search-query').value.trim();
+            const resArea = document.getElementById('admin-results-area');
+            if (!query) return;
+
+            playSynthSound('square', 300, 0.1); 
+            resArea.innerHTML = '正在内联网行政数据库中检索……<span class="blinking-cursor"></span>';
+
+            setTimeout(() => {
+                if (query.includes('87-ADM-1124') || query.includes('87-adm-1124') || query.includes('刘旸')) {
+                    playSynthSound('sine', 600, 0.1); 
+                    renderAdminList([{
+                        id: '87-ADM-1124',
+                        dept: 'N/A',
+                        title: '关于法医科越权违规检验的公示',
+                        content: '经审阅，法医科呈交之 PC-9527 尸检初报存在严重的主观臆测。该员身亡一案，现场已由西九龙交通部完成勘测，定性为肇事方机械故障引发之单方交通意外。法医刘旸擅自关联跨区且已结案之历史档案（1985-M-014），系严重违反警务处分级管理纪律，即日起停职离岗。',
+                        signer: '高级警司 刘思维 (L.S.W)',
+                        time: '1987年1月24日 01:30',
+                        isSecret: true
+                    }]);
+                }
+                else if (query === 'AY8204' || query === 'AY-8204') {
+                    playSynthSound('sine', 600, 0.1); 
+                    renderAdminList([{
+                        id: '87-ADM-1120',
+                        dept: '西九龙交通部 ➔ 证物及车辆扣留中心',
+                        title: '关于免检放行扣押车辆 (AY-8204) 的加急指令',
+                        content: '证物中心请注意，涉及 1987-C-112 违章肇事案的货车（车牌：AY-8204），其罚款及违章滞纳金已由其登记母公司【 昌荣实业 】全额缴纳。该车辆无需再作后续深层机电化验，请立即无条件放行，并直接交还给昌荣实业的委派代表（代表方：【 安顺装卸公司 】车队负责人签收）。<br><br><strong>特批说明：</strong> 鉴于该企业系本区“优秀共建商户”，免除三十日滞留观察期审核。',
+                        signer: '局长办公室 - 刘思维 (L.S.W)',
+                        time: '1987年1月18日',
+                        isSecret: false
+                    }]);
+                } 
+                else if (query === '0628' || query.includes('雷淞然')) {
+                    playSynthSound('sine', 600, 0.1);
+                    renderAdminList([{
+                        id: '87-ADM-1102',
+                        dept: '刑事侦缉科 ➔ 人事及考勤组',
+                        title: '关于 PC-0628 (雷淞然) 医疗休假申请的批复',
+                        content: '经核验辖区医院出具的胃部急性溃疡诊断书，同意 PC-0628 自1987年1月24日起，享受为期一日的带薪病假。 休假期间，其原定负责之街区巡逻任务及未完结之案卷整理工作，依据本组内部协商，已批准由同组警员 PC-9527 (张呈) 全权暂代。',
+                        signer: '刑事侦缉科主管',
+                        time: '1987年1月23日 16:00',
+                        isSecret: false
+                    }]);
+                }
+                else if (query === '9527' || query.includes('张呈')) {
+                    playSynthSound('sine', 600, 0.1);
+                    renderAdminList([
+                        {
+                            id: '86-ADM-0412',
+                            dept: '内部督察科 ➔ 刑事侦缉科',
+                            title: '关于 PC-9527 (张呈) 违规操作的纪律处分通报',
+                            content: '查 PC-9527 于去年执行清剿任务期间，无视上级指令，擅自跨区追捕嫌疑人。虽最终成功阻截赃款，但严重违反警务人员行动程序。现给予书面警告一次，并扣除当月岗位津贴。望该员端正纪律观念，切勿再凭借个人英雄主义行事。',
+                            signer: '内部督察科',
+                            time: '1986年4月12日',
+                            isSecret: false
+                        },
+                        {
+                            id: '87-ADM-1128',
+                            dept: '局长办公室 ➔ 后勤科 / 财务组',
+                            title: '关于因公意外离世警员 PC-9527 (张呈) 抚恤金特批及遗物清退指令',
+                            content: '鉴于 PC-9527 已于1月23日晚在交通意外中不幸离世（详见卷宗 1987-T-041）。为体现警队对意外伤亡人员之关怀，特批免除常规三十日事故定责等待期，即日核发最高标准抚恤金予其直系亲属。 同时，令后勤科于今日 12:00 前，全面清理 PC-9527 位于单身警员宿舍之个人物品及办公储物柜，所有物品统一交由内部调查科集中销毁，不得外流。',
+                            signer: '高级警司 刘思维 (L.S.W)',
+                            time: '1987年1月24日 08:30',
+                            isSecret: false
+                        }
+                    ]);
+                }
+                else if (query.includes('装备') || query.includes('点三八')) {
+                    playSynthSound('sine', 600, 0.1); 
+                    renderAdminList([{
+                        id: '87-ADM-1108',
+                        dept: '刑事侦缉科 ➔ 枪械及弹药管制作业组',
+                        title: '关于 PC-1102 (张兴朝) 佩枪更换申请的批复',
+                        content: '经查，PC-1102 现用之史密斯威森 M10 警用左轮手枪（点三八口径），其枪管膛线磨损程度已达报废标准。 同意调拨全新同型号备用枪械一支。旧枪请于三日内交还枪房销毁。',
+                        signer: '后勤科 - 王志明',
+                        time: '1987年1月24日',
+                        isSecret: false
+                    }]);
+                }
+                else if (query.includes('张兴朝') || query.includes('1102')) {
+                    showAchievement('a9'); 
+                    playSynthSound('sine', 600, 0.1);
+                    renderAdminList([
+                        {
+                            id: '86-ADM-0895',
+                            dept: '投诉及内部调查科 ➔ 刑事侦缉科',
+                            title: '关于 PC-1102 (张兴朝) 街头执勤行为过激的警告及心理评估指令',
+                            content: '经接警中心接报，PC-1102 于上月在弥敦道执行巡逻任务时，为抓捕一名抢夺挎包的飞贼，竟违规攀爬至行驶中的双层巴士车顶，并试图进行空降逮捕（注：此举导致其右脚踝严重扭伤）。 更为严重的是，多位目击市民投诉，该警员在追捕过程中全程呈现出“不可控的亢奋状态”，且伴随大声狂笑与拔枪乱指的反常举动。鉴于该员已是本年度第三次在常规任务中表现出轻度癫狂之战术动作，现勒令其于下周三前往警察总部接受全面的心理测验。<br><br><strong>处理意见：</strong> 若评估结果异常，即刻缴获其配枪，调离一线岗。',
+                            signer: '内部督察科',
+                            time: '1986年11月20日',
+                            isSecret: false
+                        },
+                        {
+                            id: '87-ADM-1108',
+                            dept: '刑事侦缉科 ➔ 枪械及弹药管制作业组',
+                            title: '关于 PC-1102 (张兴朝) 佩枪更换申请的批复',
+                            content: '经查，PC-1102 现用之史密斯威森 M10 警用左轮手枪（点三八口径），其枪管膛线磨损程度已达报废标准。同意调拨全新同型号备用枪械一支。旧枪请于三日内交还枪房销毁。 （注：枪械组附言警告：请管束该员，切勿在非开火状态下频繁拔枪把玩，以免加速机件损耗。）',
+                            signer: '后勤科 - 王志明',
+                            time: '1987年1月24日 09:15',
+                            isSecret: false
+                        }
+                    ]);
+                }
+                else if (query === '3344' || query.includes('吕严')) {
+                    showAchievement('a7'); 
+                    playSynthSound('sine', 600, 0.1);
+                    renderAdminList([{
+                        id: '87-ADM-0052',
+                        dept: '后勤科膳食组 ➔ 刑事侦缉科',
+                        title: '关于驳回 PC-3344 (吕严) 膳食津贴转移申请的通报',
+                        content: '后勤科日前收到 PC-3344 提交之《关于将警署食堂配餐折算为现金津贴的特别申请》。该员在申请书中长篇陈述，指控“食堂连续供应冬瓜汤，导致其上月体能测试险些不合格”，并强烈要求后勤组将每月的配餐额度，等价兑换为旺角茶餐厅的冻柠茶与菠萝油餐券。<br><br><strong>驳回理由：</strong> 此申请纯属无稽之谈，严重扰乱警队后勤管理条例。现予正式驳回，并给予严重口头警告：体能测试踩线及格，系个人日常训练严重懈怠所致，切勿将自身短板推卸于本署食堂之冬瓜汤！',
+                        signer: '后勤科 - 王志明',
+                        time: '1987年1月22日 14:00',
+                        isSecret: false
+                    }]);
+                }
+                else if (query.includes('刘思维') || query.includes('局长') || query.includes('0015')) {
+                    showAchievement('a3'); 
+                    playSynthSound('sine', 600, 0.1); 
+                    const resArea = document.getElementById('admin-results-area');
+                    resArea.innerHTML = `<div class="file-result" style="border-color: var(--terminal-yellow);">
+<div class="msg-warning">[ 系统提示 / SYSTEM NOTICE ]</div>
+目标检索词匹配的条目过多。当前账户（PC-0628）权限仅支持预览公文标题，无权批量查阅由【局长办公室】签发的资金调拨与跨区行动细则全文。<br><br>
+<strong>最新公文标题预览：</strong><br>
+[ 87-ADM-1122 ] 第一季度九龙分局外判清洁服务招标确认书（签发：刘思维）<br>
+[ 87-ADM-1115 ] 警官俱乐部迎春晚宴预算审批（签发：刘思维）<br>
+[ 87-ADM-1092 ] 资讯安保科审计违规备案：授权码拒绝执行系统季度重置（事由说明：已特许保留首批处理九龙仓码头交接案之年份作永久数字码）<br>
+[ 87-ADM-1110 ] 关于加强油麻地及旺角商业区巡逻的指导意见（签发：刘思维）<br><br>
+请输入精确的【资产/设备/车辆号】进行单卷调阅。
+</div>`;
+                }
+                else {
+                    playSynthSound('sawtooth', 100, 0.2, 0.2); 
+                    const resArea = document.getElementById('admin-results-area');
+                    resArea.innerHTML = `<span class="msg-error">[ 检索失败 / NO RECORDS ]</span><br>
+错误代码：ERR-404<br>
+原因： 行政及后勤数据库中未找到与该关键词匹配的公文流转单。<br>
+提示： 刑事指控及卷宗查阅，请返回主菜单使用【1】综合案件卷宗检索系统。此处仅处理内部行政指令与设备调度。`;
+                }
+            }, 600);
+        }
+
+        // Forensic
+        function openForensicSystem() {
+            playMenuSound();
+            document.getElementById('main-menu-screen').classList.add('hidden');
+            document.getElementById('forensic-system-screen').classList.remove('hidden');
+            document.getElementById('forensic-query').value = '';
+            document.getElementById('forensic-results-area').innerHTML = '<span style="opacity: 0.5;">系统待命。请输入检索条件进行查询。</span>';
+            document.getElementById('forensic-query').focus();
+            updateFooterStatus('APP: FORENSIC');
+        }
+
+        function handleForensicSearch() {
+            initAudio();
+            const query = document.getElementById('forensic-query').value.trim();
+            const resArea = document.getElementById('forensic-results-area');
+            if (!query) return;
+
+            playSynthSound('square', 300, 0.1); 
+            resArea.innerHTML = '皇家香港警察 · 法医与鉴证数据库检索中...<span class="blinking-cursor"></span>';
+
+            setTimeout(() => {
+                if (query.includes('陈志强') || query.includes('肇事司机')) {
+                    playSynthSound('sine', 600, 0.1); 
+                    resArea.innerHTML = `皇家香港警察 · 法医与鉴证数据库检索完成。档案状态：<span class="msg-success">[ 正常开放 ]</span><br><br>
+<div class="file-result">
+<div class="file-title">[ 法医检验编号：87-ME-040 ]</div>
+<strong>死者身份：</strong> 陈志强 (男，42岁，大角咀货运散工)<br>
+<strong>关联案号：</strong> 1987-T-041 (交通意外)<br><br>
+<strong>[ 详细解剖结论 ]</strong><br>
+死者系未系安全带被抛出车外，颅骨遭受严重撞击导致粉碎性骨折，当场死亡。毒理检测表明，其血液酒精浓度超标三倍。无其他致命外伤。<br><br>
+<strong>[ 附件列表 ]</strong><br>
+现场抛物线勘测图 (已附加)<br>
+法医解剖相片 12 张 (已附加)
+</div>`;
+                } 
+                else if (query.includes('张呈') || query.includes('9527')) {
+                    playSynthSound('sawtooth', 150, 0.2, 0.2); 
+                    resArea.innerHTML = `皇家香港警察 · 法医与鉴证数据库检索完成。档案状态：<span class="msg-error">[ 加密 ]</span><br><br>
+<div class="file-result">
+<div class="file-title">[ 法医检验编号：87-ME-041 ]</div>
+<strong>死者身份：</strong> 张呈 (PC-9527)<br>
+<strong>关联案号：</strong> 1987-T-041 (致命交通意外)<br><br>
+<strong>【 档案预览 】</strong><br>死亡定性：大面积钝器挤压伤。符合交通意外特征。<br><br>
+<div id="auth-code-section" style="border-top: 1px dashed var(--terminal-red); padding-top: 15px; margin-top: 15px;">
+<span class="msg-error">[ 权限受限 / ACCESS DENIED ]</span><br>
+<span style="color: var(--terminal-yellow);">系统提示： 当前档案的深层鉴证数据已被设定为【 机密 】。<br>
+当前账户 (PC-0628) 仅具备基本信息预览权限。</span><br><br>
+请输入 4 位数字授权码 (Auth-Code) 以解锁完整底档：<br>
+<div class="input-wrapper" style="margin-top: 10px;">
+<span>></span>
+<input type="password" id="auth-code-input" autocomplete="off" maxlength="4" style="width: 100px; text-align: center; letter-spacing: 5px;">
+<button class="action-btn" style="margin-left: 10px; padding: 5px 15px; width: auto;" onclick="verifyAuthCode()">[ 验证 ]</button>
+</div>
+<div id="auth-feedback" style="margin-top: 10px;"></div>
+</div>
+</div>`;
+                    setTimeout(() => {
+                        const authInput = document.getElementById('auth-code-input');
+                        if(authInput) authInput.focus();
+                    }, 100);
+                }
+                else {
+                    playSynthSound('sawtooth', 100, 0.2, 0.2); 
+                    resArea.innerHTML = `<span class="msg-error">错误代码：ERR-302</span><br>原因： 未找到相关法医检验证明。请确认拼写或警号无误。`;
+                }
+            }, 600);
+        }
+
+        function verifyAuthCode() {
+            initAudio();
+            const code = document.getElementById('auth-code-input').value;
+            const feedback = document.getElementById('auth-feedback');
+            
+            playSynthSound('square', 300, 0.1); 
+
+            if (code === '1982') {
+                playSynthSound('sine', 800, 0.3); 
+                isTruthUnlocked = true; 
+                showAchievement('a2'); 
+                
+                document.getElementById('auth-code-section').innerHTML = `<div class="msg-success" style="font-size: 1.1em; margin-bottom: 15px;">[ 验证通过 / ACCESS GRANTED ]</div>
+=======================================<br>
+<div style="color: var(--terminal-red); font-weight: bold; margin-bottom: 10px; margin-top: 10px;">【 机密附件：法医病理学及解剖检定报告 】</div>
+<strong>一、致死原因及创伤分析</strong><br>
+死者左侧心室受单发 .38 口径弹头近距离贯穿，造成主动脉破裂及急性心包填塞，致使心肺功能瞬间衰竭（符合典型枪击凶杀特征）。<br>
+遗体表皮及浅层软组织所呈现之大面积撕裂与挤压创口，经组织切片液化反应及生活反应（Vital reaction）测试，均未见皮下出血或炎症细胞浸润。确认为死后创伤（Post-mortem injuries），系遇害后遭外部机械力人为破坏遗体表象所致。<br><br>
+<strong>二、死亡时间推演及生化环境比对</strong><br>
+基于尸温递减率、直肠温度及尸僵发展程度，推定临床死亡时间为 1月23日 23:45 至 23:55 区间。<br>
+经胃部溶物提取及消化酶活性测定，死者于遇害前一至两小时内未发生显著的空间位置转移。该生化特征与交通部呈报之“旺角街头交通肇事现场”在时间动力学及代谢逻辑上存在不可逆之矛盾（研判其实际遇害第一现场为本分局内部密闭建筑区间）。<br><br>
+<div style="color: var(--terminal-red); font-weight: bold; margin-bottom: 10px;">【 军械法证科 检验附录 】</div>
+<strong>三、涉案枪械及弹道比对结论</strong><br>
+法证科自死者胸腔内侧提取一枚形变弹头（证物编号：B-87-041）。经由对比显微镜分析其独有之膛线摩擦痕、缠角及宽度参数，该弹头之物理微观特征，与本局后台悬案数据库中归档之 [ FILE: 1985-M-014 ]（油麻地荔湾酒楼案现场检获之未击发实弹）吻合度达 100%。<br><br>
+<strong>综合法证定论：</strong><br>
+基于枪支弹道特征唯一性原则，击毙 PC-9527 之涉案枪支，与 1985 年荔湾酒楼卷宗之涉案武器系同一把枪械。鉴于两起案件具备高度关联的物理证物链，强烈建议启动跨年度重大刑事并案调查程序。<br>
+<div style="text-align: right; opacity: 0.8; margin-top: 15px; border-top: 1px dashed var(--terminal-green); padding-top: 10px;">主检法医签字：刘旸</div>`;
+            } else {
+                playSynthSound('sawtooth', 150, 0.3, 0.2); 
+                feedback.innerHTML = '<span class="msg-error">验证失败：授权码无效。已记录非法访问尝试。</span>';
+                document.getElementById('auth-code-input').value = '';
+            }
+        }
+
+        // Logs
+        function openLogSystem() {
+            playMenuSound();
+            document.getElementById('main-menu-screen').classList.add('hidden');
+            document.getElementById('log-system-screen').classList.remove('hidden');
+            document.getElementById('log-query').value = '';
+            document.getElementById('log-results-area').innerHTML = '<span style="opacity: 0.5;">系统待命。请输入编号进行审计查询。</span>';
+            document.getElementById('log-query').focus();
+            updateFooterStatus('APP: RUNTIME LOGS');
+        }
+
+        function handleLogQuery() {
+            initAudio();
+            const query = document.getElementById('log-query').value.trim();
+            const resArea = document.getElementById('log-results-area');
+            if (!query) return;
+
+            playSynthSound('square', 300, 0.1); 
+            resArea.innerHTML = `正在检索 PC-${query} 终端活动日志……<span class="blinking-cursor"></span>`;
+
+            setTimeout(() => {
+                if (!/^\d{4}$/.test(query)) {
+                    playSynthSound('sawtooth', 100, 0.2, 0.2);
+                    resArea.innerHTML = `正在检索终端活动日志……<br>
+<div class="msg-error" style="margin-top: 10px;">[ 检索失败 / QUERY FAILED ]</div>
+错误代码：ERR-109<br>
+原因：目标编号不存在，或输入的格式不符合内部警工号规范（应为4位数字）。<br>
+请核对后重新输入。`;
+                    return;
+                }
+                playSynthSound('sine', 600, 0.1); 
+
+                if (query === '9527') {
+                    resArea.innerHTML = `正在检索 PC-${query} 终端活动日志…… 检索完成。<br>提取到过去 72 小时内活动记录。<br><br>
+[ 1月23日 21:00:14 ] 登录成功。操作终端：地下档案室 B-04 机。<br>
+[ 1月23日 21:45:30 ] 卷宗调阅：请求访问数据库检索。权限通过。<br>
+[ 1月23日 22:10:05 ] 外部硬件接入：检测到便携式磁带读取器 (端口 COM2)。<br>
+[ 1月23日 23:15:00 ] 终端空闲超时，系统进入保护挂起状态。<br>
+<span class="msg-error">[ 1月23日 23:45:12 ] [ 异常报错 / HARDWARE ERROR ] 打印机列队崩溃响应超时。</span><br>
+任务来源：PC-${query} | 打印目标：本地隐藏草稿《87-交通异常汇总及祥叔饼店勘查》 | 执行状态：任务被强制物理中断。<br>
+<span class="msg-error">[ 1月23日 23:50:00 ] [ 警告 / OVERRIDE WARNING ] 远程覆写协议被激活。</span><br>
+指令来源：局长办公室 (Level 5) | 执行操作：清空 PC-${query} 终端所有本地暂存数据，覆写磁盘空余空间。<br>
+[ 1月23日 23:51:00 ] 账号 PC-${query} 访问权限被系统管理员强行冻结。<br>
+[ 1月23日 23:51:05 ] 终端网络连接被物理切断。`;
+                } 
+                else if (query === '0628') {
+                    const now = new Date();
+                    const hours = String(now.getHours()).padStart(2, '0');
+                    const minutes = String(now.getMinutes()).padStart(2, '0');
+                    const seconds = String(now.getSeconds()).padStart(2, '0');
+                    const dynamicCurrentTime = `1月25日 ${hours}:${minutes}:${seconds}`;
+
+                    resArea.innerHTML = `正在检索 PC-0628 终端活动日志…… 检索完成。<br>提取到过去 72 小时内活动记录。<br><br>
+[ 1月23日 08:30:15 ] 系统正常登录。操作终端：刑事侦缉科办公区 A-12 机。<br>
+[ 1月23日 10:15:22 ] 卷宗调阅：访问 FILE 1987-M-055 (尖沙咀金铺劫案)。<br>
+[ 1月23日 18:05:00 ] 终端注销，账号下线。<br>
+[ 1月24日 09:00:00 ] 考勤系统记录：病假登记，全天无终端访问。<br>
+[ ${dynamicCurrentTime} ] 系统正常登录。操作终端：更衣室备用机 B-02 (当前会话)。`;
+                } 
+                else if (query === '1102') {
+                    resArea.innerHTML = `正在检索 PC-1102 (张兴朝) 终端活动日志…… 检索完成。<br>提取到过去 72 小时内活动记录。<br><br>
+[ 1月22日 16:15:30 ] 系统正常登录。操作终端：刑事侦缉科办公区 C-05 机。<br>
+[ 1月22日 16:45:12 ] 表单提交：向后勤科发送《警用器械损耗评估及换发申请单》（附件：M10左轮手枪准星及枪管膛线磨损相片）。<br>
+[ 1月23日 10:05:00 ] 卷宗调阅：访问 FILE 1987-R-022 (庙街飞包抢夺案补充侦查记录)。<br>
+[ 1月23日 17:50:20 ] 终端注销，账号下线。<br>
+[ 1月24日 14:10:05 ] 系统正常登录。操作终端：刑事侦缉科办公区 C-05 机。<br>
+[ 1月24日 14:15:30 ] 调阅公文：查看 [ 87-ADM-1108 ] 关于 PC-1102 佩枪更换申请的批复。<br>
+[ 1月24日 18:00:11 ] 终端注销，账号下线。`;
+                }
+                else if (query === '3344') {
+                    resArea.innerHTML = `正在检索 PC-3344 (吕严) 终端活动日志…… 检索完成。<br>提取到过去 72 小时内活动记录。<br><br>
+[ 1月22日 09:10:15 ] 系统正常登录。操作终端：刑事侦缉科办公区 C-08 机。<br>
+[ 1月22日 11:30:45 ] 内部查询：调阅并下载《九龙分局警务人员年度体能测试达标考核细则》。<br>
+[ 1月23日 12:15:10 ] 网页浏览：访问内联网“后勤与福利组 — 膳食意见反馈及每周菜品公示”板块，页面停留时长 22 分钟。<br>
+[ 1月23日 15:40:00 ] 录入数据：提交辖区商铺消防通道日常巡查记录。<br>
+[ 1月23日 17:30:05 ] 终端注销，账号下线。<br>
+[ 1月24日 10:20:15 ] 系统正常登录。操作终端：刑事侦缉科办公区 C-08 机。<br>
+[ 1月24日 16:10:44 ] 录入数据：新建 FILE 1987-L-018 卷宗 (深水埗噪音扰民纠纷初报)。<br>
+[ 1月24日 18:05:00 ] 终端注销，账号下线。`;
+                }
+                else {
+                    resArea.innerHTML = `正在检索 PC-${query} 终端活动日志…… 检索完成。<br>提取到过去 72 小时内活动记录。<br><br>
+[ 1月23日 08:55:20 ] 系统正常登录。操作终端：军装巡逻小队 1 楼报案室。<br>
+[ 1月23日 11:45:10 ] 录入数据：提交《违例泊车定额罚款通知书》批量记录 14 份。<br>
+[ 1月23日 17:30:05 ] 终端注销，账号下线。<br>
+[ 1月24日 09:12:33 ] 系统正常登录。操作终端：军装巡逻小队 1 楼报案室。<br>
+[ 1月24日 14:20:15 ] 调阅通告：查阅《1987年第一季度制服换发及后勤申领时间表》。<br>
+[ 1月24日 16:10:44 ] 录入数据：新建 FILE 1987-L-018 卷宗 (深水埗噪音扰民纠纷初报)。<br>
+[ 1月24日 18:02:11 ] 终端注销，账号下线。`;
+                }
+            }, 800);
+        }
+
+        // ICAC Submit
+        const icacEvidenceList = [
+            "01. FILE: 1987-T-041 (致命交通意外单车卷宗：张呈与陈志强身亡定性)",
+            "02. FILE: 1987-C-112 (祥叔饼店连环交通肇事及财产损毁初报)",
+            "03. FILE: 1982-S-089 (九龙仓码头“合记”工业意外及安顺装卸豁免审查批示)",
+            "04. FILE: 1985-F-209 (荔湾酒楼破产及龙凤阁牌照变更备案)",
+            "05. FILE: 1985-M-014 (荔湾酒楼原东主失踪及刘思维拒绝立案批示)",
+            "06. 通讯记录：PC-1102 (张兴朝) 借用红花油记录",
+            "07. 通讯记录：PC-9527 (张呈) 换夜班排班与私人事务",
+            "08. 通讯记录：PC-3344 (吕严) 关于食堂冬瓜汤的意见",
+            "09. 通讯记录：PC-9527 (张呈) 关于连环撞车案黑道线索的预警",
+            "10. 公文：87-ADM-1120 (关于免检放行扣押车辆 AY-8204 的加急指令)",
+            "11. 公文：87-ADM-1108 (关于 PC-1102 更换点三八佩枪的批复)",
+            "12. 公文：87-ADM-1122 (第一季度九龙分局外判清洁服务招标确认书)",
+            "13. 公文：87-ADM-1092 (资讯安保科审计备案：授权码保留 1982)",
+            "14. 公文：87-ADM-1124 (关于法医科越权违规检验的公示及刘旸停职批示)",
+            "15. 鉴证：87-ME-040 (陈志强交通事故法医解剖单)",
+            "16. 鉴证：87-ME-041 (张呈法医解剖检定报告及弹道比对机密附件)",
+            "17. 日志：PC-9527 终端物理中断报错 (打印《87-交通异常汇总及祥叔饼店勘查》)",
+            "18. 日志：PC-9527 警告记录 (局长办公室激活远程覆写协议清空终端数据)",
+            "19. 日志：PC-0628 访问记录 (查阅 FILE 1987-M-055 尖沙咀金铺劫案)",
+            "20. 日志：其他警号 录入数据记录 (新建 FILE 1987-L-018 深水埗噪音扰民纠纷)"
+        ];
+        
+        const icacCorrectAnswers = [2, 4, 9, 13, 15, 17];
+
+        function renderICACCheckboxes() {
+            const container = document.getElementById('icac-checkbox-container');
+            container.innerHTML = '';
+            document.getElementById('icac-feedback').innerHTML = ''; 
+
+            icacEvidenceList.forEach((text, index) => {
+                const label = document.createElement('label');
+                label.className = 'icac-item';
+                label.innerHTML = `
+                    <input type="checkbox" id="icac-cb-${index}" value="${index}">
+                    <span>[ ] ${text}</span>
+                `;
+                label.querySelector('input').addEventListener('change', function() {
+                    playSynthSound('square', 450, 0.05); 
+                    const span = this.nextElementSibling;
+                    if (this.checked) {
+                        span.innerHTML = `[ <span style="color:var(--terminal-green)">x</span> ] ${text}`;
+                    } else {
+                        span.innerHTML = `[ ] ${text}`;
+                    }
+                });
+                container.appendChild(label);
+            });
+        }
+
+        function submitICAC() {
+            initAudio();
+            const checkboxes = document.querySelectorAll('#icac-checkbox-container input[type="checkbox"]');
+            const selectedIndices = [];
+            checkboxes.forEach(cb => {
+                if (cb.checked) selectedIndices.push(parseInt(cb.value));
+            });
+
+            const feedback = document.getElementById('icac-feedback');
+            
+            const isCorrect = selectedIndices.length === icacCorrectAnswers.length && 
+                              icacCorrectAnswers.every(val => selectedIndices.includes(val));
+
+            if (isCorrect) {
+                showAchievement('a5'); 
+                playSynthSound('sine', 880, 0.5); 
+                isGameCleared = true; 
+
+                document.getElementById('icac-system-screen').classList.add('hidden');
+                document.getElementById('game-clear-screen').classList.remove('hidden');
+                updateFooterStatus('UPLOAD COMPLETE');
+            } else {
+                icacFailCount++;
+                if (icacFailCount === 3) showAchievement('a4'); 
+                
+                playSynthSound('sawtooth', 150, 0.3, 0.2); 
+                feedback.innerHTML = `<div class="msg-error">[ 检举被驳回 / REJECTED ]</div>
+原因：提取的证据链存在缺失，或包含了无效的日常行政公文/被篡改的伪证。<br>
+请严格比对逻辑，剥离干扰项后重新提交。`;
+            }
+        }
+
+        function returnFromClear() {
+            playSynthSound('sine', 400, 0.5);
+            document.getElementById('game-clear-screen').classList.add('hidden');
+            document.getElementById('main-menu-screen').classList.remove('hidden');
+            updateFooterStatus('LOGGED IN (PC-0628)');
+            
+            setTimeout(() => {
+                playMailAlert();
+                
+                const finalEmail = {
+                    id: 99,
+                    date: "系统定时投递",
+                    sender: "PC-9527 (张呈)",
+                    preview: "收到一封定时信件……",
+                    htmlContent: "" 
+                };
+                if(!emailData.find(e => e.id === 99)) {
+                    emailData.unshift(finalEmail);
+                }
+
+                const notice = document.getElementById('main-menu-notice');
+                notice.innerHTML = `<span style="color:var(--terminal-red); font-weight:bold; font-size:1.1em; animation: blink 1s step-end infinite;">【 新邮件提醒 / NEW MAIL 】</span><br><br>雷淞然督察，您的内部通讯收件箱收到一封由 PC-9527 预设的定时信件。请立即前往查收。`;
+                notice.style.borderColor = "var(--terminal-red)";
+                notice.style.color = "var(--terminal-red)";
+                notice.style.backgroundColor = "rgba(255,0,0,0.05)";
+
+            }, 500);
+        }
+
+        // Logout Functions
+        function logoutToLoginScreen() {
+            playMenuSound();
+            stopBGM();
+            clearReplyTimer(); 
+            document.getElementById('main-menu-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            resetLogin();
+        }
+
+        function logoutFromZhangCheng() {
+            playMenuSound();
+            
+            const bgm = document.getElementById('bgm-juebieshu');
+            if(bgm) bgm.pause();
+            if(bgm) bgm.currentTime = 0;
+
+            clearReplyTimer(); 
+
+            document.querySelector('.sys-header-bar').classList.add('hidden');
+            document.querySelector('.sys-footer-bar').classList.add('hidden');
+
+            document.getElementById('zhangcheng-letter-screen').classList.add('hidden');
+            document.getElementById('credits-screen').classList.remove('hidden');
+
+            const creditsText = document.getElementById('credits-text-container');
+            creditsText.style.animation = 'none';
+            void creditsText.offsetWidth; 
+            creditsText.style.animation = 'scrollUp 28s linear forwards';
+
+            setTimeout(() => {
+                const btn = document.getElementById('final-shutdown-btn');
+                btn.classList.remove('hidden');
+                setTimeout(() => { btn.style.opacity = '1'; }, 100);
+            }, 24000);
+        }
+
+        function powerOffTerminal() {
+            if (!isGameCleared || document.getElementById('credits-screen').classList.contains('hidden') ||
+                document.getElementById('final-shutdown-btn').classList.contains('hidden')) return;
+            if (window.parent !== window) {
+                playSynthSound('sawtooth', 50, 0.8, 0.5);
+                window.parent.postMessage({type:'xiaolishi:exit'}, '*');
+                return;
+            }
+            playSynthSound('sawtooth', 50, 0.8, 0.5); 
+            document.body.innerHTML = '';
+            document.body.style.backgroundColor = '#000';
+            document.body.style.cursor = 'none';
+            
+            setTimeout(() => {
+                window.close();
+            }, 1000);
+        }
+
+        // Global Event Listeners
+        document.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                if (!document.getElementById('login-screen').classList.contains('hidden')) {
+                    document.getElementById('userid').blur();
+                    document.getElementById('password').blur();
+                    handleLogin();
+                } else if (!document.getElementById('search-system-screen').classList.contains('hidden')) {
+                    document.getElementById('search-query').blur();
+                    handleSearch();
+                } else if (!document.getElementById('comms-system-screen').classList.contains('hidden') && !document.getElementById('comms-admin-view').classList.contains('hidden')) {
+                    document.getElementById('admin-search-query').blur();
+                    handleAdminSearch();
+                } else if (!document.getElementById('log-system-screen').classList.contains('hidden')) {
+                    document.getElementById('log-query').blur();
+                    handleLogQuery();
+                } else if (!document.getElementById('forensic-system-screen').classList.contains('hidden')) {
+                    const authInput = document.getElementById('auth-code-input');
+                    if (authInput && document.activeElement === authInput) {
+                        authInput.blur();
+                        verifyAuthCode();
+                    } else {
+                        document.getElementById('forensic-query').blur();
+                        handleForensicSearch();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
