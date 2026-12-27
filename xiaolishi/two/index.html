@@ -2976,7 +2976,7 @@ function openStartGame() {
         }
 
         document.getElementById('dialogue-screen').addEventListener('click', function(e) {
-            if(e.target.closest('#ingame-ui') || e.target.id === 'start-treatment-btn' || e.target.closest('.choice-btn')) return;
+            if(isAtEpilogue || e.target.closest('#ingame-ui') || e.target.id === 'start-treatment-btn' || e.target.closest('.choice-btn')) return;
             if(currentLineIndex >= activeDialogueArray.length) return;
             if(activeDialogueArray[currentLineIndex].special === 'reality-morph') return;
 
@@ -3178,6 +3178,7 @@ function openStartGame() {
                 try {
                     let data = JSON.parse(existingData);
                     gameState = data.state || 'desktop';
+                    document.getElementById('ingame-ui').style.display = 'block';
                     currentAnchors = Math.max(0, Math.min(MAX_ANCHORS, Number(data.anchors) || 0));
                     unlockedMemories = data.unlockedMemories || [];
                     clearSceneTimers();
@@ -3262,6 +3263,7 @@ function openStartGame() {
         }
 
 function returnToMainMenu() {
+            document.getElementById("ingame-ui").style.display = "none";
             clearSceneTimers();
     stopEndingBgm();
             isAtEpilogue = false;
