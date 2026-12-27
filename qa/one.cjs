@@ -63,6 +63,7 @@ module.exports = async function(frame,{touch=false,log=console.log,branch=0}={})
   await shown('#credits-screen');
   await shown('#final-shutdown-btn');
   log('K1 all three scans decoded, credits and shutdown reached');
+  if(!await frame.evaluate(()=>!!localStorage.getItem('xiaolishi:kpd1:v1')))throw Error('Missing first-game checkpoint')
   // Parent tests the postMessage exit independently.
   return {ending:'ICAC',reply:true,scans:3,credits:true};
 };

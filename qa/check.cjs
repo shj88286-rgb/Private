@@ -1,4 +1,4 @@
-// QA rev 1
+// QA rev 2
 'use strict'
 const {chromium}=require('playwright-core')
 const assert=require('node:assert/strict')
@@ -37,6 +37,13 @@ async function test(browser){
      const test=await c.request.get(root+"?deploy="+Date.now(),{failOnStatusCode:false});if(test.status()===200){loaded=true;break}await p.waitForTimeout(5000)
    }
    assert(loaded,"Pages not yet available")
+   if(i===0||i===4){
+     for(let attempt=0;attempt<32;attempt++){
+       let doc=await c.request.get(root+'one/index.html?versionProbe='+Date.now())
+       if((await doc.text()).includes('continue-investigation'))break
+       await p.waitForTimeout(4300)
+     }
+   }
    const main=await p.goto(root,{waitUntil:'domcontentloaded',timeout:45000})
    assert.equal(main.status(),200)
    const s=await shelf()
@@ -61,9 +68,10 @@ async function test(browser){
    log('ingame',dims)
    assert(dims[0]>dims[1])
    assert.equal(p.url(),root+'#'+dir)
+   if(i===0||i===4)log('updated build',await f.evaluate(()=>!!document.querySelector('#continue-investigation')||!!(document.getElementById('room')&&!document.getElementById('turnDevice'))))
    if(i===2) await f.evaluate(()=>{const t=window.setTimeout;window.setTimeout=(fn,ms,...a)=>t(fn,ms>500?Math.max(260,ms/4):ms,...a)})
-   const result=await require('./'+dir+'.cjs')(f,{touch,log,branch:touch?1:0})
-   log('SUCCESS ROUTE',JSON.stringify(result).slice(0,360))
+   const result=await require('./'+dir+'.cjs')(f,{touch,log,branch:(i===1?!touch:touch)?1:0})
+   log('SUCCESS ROUTE',JSON.stringify(result??'OK').slice(0,360))
    if(i===0)await f.locator('#final-shutdown-btn')[method]()
    else{
      await p.locator('#back')[method]()
@@ -82,5 +90,5 @@ async function test(browser){
 }
 ;(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-webgl']})
- try{await test(b)}finally{await b.close()}
+ try{if(i===5)await require('./legacy.cjs')(b,touch,root);else await test(b)}finally{await b.close()}
 })().catch(e=>{console.error(e.stack.slice(0,2000));process.exitCode=1})
