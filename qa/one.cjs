@@ -40,6 +40,16 @@ module.exports = async function(frame,{touch=false,log=console.log,branch=0}={})
   log('K1 ICAC accepted');
   await action('returnFromClear()');
   await expect('#main-menu-notice','新邮件提醒');
+  await frame.goto(frame.url(),{waitUntil:'domcontentloaded'})
+  await press('#continue-investigation')
+  await login('0628','leisongran0628')
+  await expect('#main-menu-notice','新邮件提醒')
+  log('continued from K1 checkpoint after a clean reload')
+  await frame.evaluate(() => {
+    const set=window.setTimeout.bind(window), interval=window.setInterval.bind(window);
+    window.setTimeout=(fn,ms,...args)=>set(fn,ms===60000 ? 15000 : Math.ceil(ms/5),...args);
+    window.setInterval=(fn,ms,...args)=>interval(fn,ms===150 ? 30 : ms,...args);
+  })
   await action('openCommsSystem()');
   await press('#email-item-99');
   await expect('#final-letter-container','1987年1月20日',25000);

@@ -44,6 +44,16 @@ module.exports=async function(frame,{touch=false,log=console.log,branch=0}={}) {
   await prompt('BWR-8704');
   await clue('snow');
   await close('memo');
+  await press('.desktop-icon[onclick*="win-settings"]');
+  await press('[onclick*="setSaveMode(\'save\')"]');
+  await hit(loc('.save-slot').first());
+  await frame.waitForFunction(()=>JSON.parse(localStorage.getItem('kpd2_save_1'))?.anchors===2)
+  await frame.goto(frame.url(),{waitUntil:'domcontentloaded'})
+  await action('btnLoadClick()')
+  await hit(loc('.save-slot').first());
+  await show('#desktop-screen')
+  if((await loc('#anchor-count-text').textContent()).trim()!=='2 / 10')throw Error('Missing saved anchors')
+  log('restored slot 1, two anchors after reloading')
   await action('openMinesweeper()');
   await action("msMenu('account')");
   await action('msSwitchAccount()');
