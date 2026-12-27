@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>找回旧存档 · 小力士文游合集</title>
+<style>@font-face{font-family:Pixel;src:url(art/index.woff2)}*{box-sizing:border-box}body{margin:0;padding:6vh 16px;background:#ffedc5;color:#652e0c;font:16px/1.7 Pixel,sans-serif}main{max-width:490px;margin:auto;padding:clamp(14px,4vw,28px);background:#fff9e6;border:2px solid #bd601b;box-shadow:0 5px #d7893d;border-radius:9px}h1{font-size:21px;margin:6px 0 12px}p{margin:8px 0;overflow-wrap:anywhere}small{color:#905021}button{font:inherit;cursor:pointer;padding:7px 12px;margin:10px 8px 0 0;border:1px solid #bc5b13;border-radius:4px;background:#ffeab6;color:inherit}#confirm{background:#d6540a;color:white}</style></head>
+<body><main><small>小力士文游合集</small><h1 id="game">找回旧存档</h1>
+<p id="notice" role="status">请从新站游戏简介里的「找回旧存档」打开本页。</p>
+<button id="confirm" hidden>复制到新站</button><button id="cancel">关闭</button>
+</main><script>
+'use strict';
+const gameKeys=[
+ ['xiaolishi:kpd1:v1'],
+ ['kpd2_achievements_global',...[1,2,3,4,5,6].map(i=>'kpd2_save_'+i)],
+ ['old-account-v1','albums-v1','blog-if-v1','blog-studio-v1','blog-visits-v1','hospital-reset-v1','hospital-reset-v1:opened','first-play-ending-v2','first-play-ending-v2:read:injury-confirmed','first-play-ending-v2:read:placement','six-day-v2','six-day-v1',...'paper-plane lei-letters sealed-memo before-meeting years-away silent-snow mobius see-you-tomorrow peace-of-mind same-destination'.split(' ').map(v=>'achievement-unlocked-v1:'+v),...'snow-drawing paper-report hospital-from-paper-report wang-search mail:anonymous-0415 mail:anonymous-0410 mail:anonymous-0407 mail:anonymous-0403-1945 mail:anonymous-0403-1923 mail:anonymous-0401'.split(' ').map(v=>'achievement-progress-v1:'+v)].map(k=>'adoption-day-'+k),
+ ['life.survey.2.run'],['stages.folio.kln.001']
+];
+const prior='https://shj88286-rgb.github.io',destination='https://xiaolishi.com.cn';
+const titles=['九龙分局调查录','九龙分局调查录 2.0','秋叶孤儿院调查录','人生交换处调查录','小力士舞台复原计划'];
+const args=new URLSearchParams(location.hash.slice(1)),id=Number(args.get('book')),ticket=args.get('ticket');
+const target=window.opener,notice=document.getElementById('notice'),btn=document.getElementById('confirm');
+document.getElementById('cancel').onclick=()=>window.close();
+if(self===top&&location.origin===prior&&target&&args.has('book')&&Number.isInteger(id)&&gameKeys[id]&&/^[0-9a-f]{32}$/.test(ticket||'')){
+ document.getElementById('game').textContent=titles[id];
+ const read=()=>gameKeys[id].map(k=>[k,localStorage.getItem(k)]).filter(([k,v])=>v!==null);
+ const empty='这个浏览器的 GitHub 原站没有找到本作存档。请换回之前游玩的设备和浏览器。';
+ let waiting=false;
+ window.addEventListener('message',e=>{
+  if(e.origin!==destination||e.source!==target||e.data?.ticket!==ticket||e.data.book!==id)return;
+  if(e.data.type==='xls-check'&&!waiting){
+   try{
+    if(!read().length){notice.textContent=empty;return}
+    notice.textContent='只复制本作在当前浏览器的进度和解锁记录'+(id===4?'，包括自填的白板文字':'')+'到 xiaolishi.com.cn，保留原站存档。新站已有记录时不会覆盖。';
+    btn.hidden=false;
+   }catch{notice.textContent='浏览器未允许读取本地存档。'}
+  }else if(e.data.type==='xls-finished'&&waiting){
+   notice.textContent=e.data.ok?'已复制，回到新站即可继续游戏。':'未写入新站，请返回新站查看提示。';
+   if(e.data.ok)window.close()
+  }
+ });
+ btn.onclick=()=>{
+  if(waiting||!navigator.userActivation?.isActive&&navigator.userActivation)return;
+  try{
+   if(target.closed){notice.textContent='新站页面已关闭，请重新打开。';return}
+   const records=read();if(!records.length){notice.textContent=empty;return}
+   waiting=true;btn.hidden=true;notice.textContent='正在复制存档，请稍候…';
+   target.postMessage({type:'xls-data',book:id,ticket,records},destination);
+   setTimeout(()=>{notice.textContent='请回到新站查看是否复制成功。'},10000)
+  }catch{notice.textContent='未能读取存档，原进度已保留。'}
+ };
+ target.postMessage({type:'xls-ready',book:id,ticket},destination);
+}
+</script></body></html>
