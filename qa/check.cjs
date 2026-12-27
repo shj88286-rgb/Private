@@ -1,4 +1,4 @@
-// QA rev 2
+// QA rev 3
 'use strict'
 const {chromium}=require('playwright-core')
 const assert=require('node:assert/strict')
@@ -39,8 +39,8 @@ async function test(browser){
    assert(loaded,"Pages not yet available")
    if(i===0||i===4){
      for(let attempt=0;attempt<32;attempt++){
-       let doc=await c.request.get(root+'one/index.html?versionProbe='+Date.now())
-       if((await doc.text()).includes('continue-investigation'))break
+       let doc=await c.request.get(root+'stage/index.html?versionProbe='+Date.now())
+       if((await doc.text()).includes('ac2b7d5ac11998e21c3e'))break
        await p.waitForTimeout(4300)
      }
    }
@@ -68,6 +68,11 @@ async function test(browser){
    log('ingame',dims)
    assert(dims[0]>dims[1])
    assert.equal(p.url(),root+'#'+dir)
+   if(i===4){
+     const updated=await f.evaluate(()=>document.documentElement.innerHTML.includes('ac2b7d5ac11998e21c3e'))
+     if(!updated)await f.goto(f.url()+'?version=ac2b7d5a')
+     if(touch)await f.goto(root+'stage/index.html?boot=2')
+   }
    if(i===0||i===4)log('updated build',await f.evaluate(()=>!!document.querySelector('#continue-investigation')||!!(document.getElementById('room')&&!document.getElementById('turnDevice'))))
    if(i===2) await f.evaluate(()=>{const t=window.setTimeout;window.setTimeout=(fn,ms,...a)=>t(fn,ms>500?Math.max(260,ms/4):ms,...a)})
    const result=await require('./'+dir+'.cjs')(f,{touch,log,branch:(i===1?!touch:touch)?1:0})

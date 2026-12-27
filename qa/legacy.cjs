@@ -13,10 +13,13 @@ module.exports=async function(browser,touch,root){
  }
  const press=async (f,s)=>{
    let a=f.locator(s).first();await a.waitFor({state:'visible'});await a.scrollIntoViewIfNeeded()
+   await p.locator('#wait').waitFor({state:'hidden'})
+   await p.waitForTimeout(320)
    if(!touch)return a.click()
    if(f===p)return a.tap()
    const [x,y]=await a.evaluate(n=>{let b=n.getBoundingClientRect();return [b.left+b.width*.5,b.top+b.height*.5]})
    assert(390-y>=0&&390-y<=390&&x>0&&x<844,s+" target not visible")
+   console.log('tap',s,x,y,await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.tagName,[390-y,x]),await f.evaluate(([x,y])=>document.elementFromPoint(x,y)?.tagName,[x,y]))
    await p.touchscreen.tap(390-y,x)
  }
  const comeBack=async()=>{await press(p,'#back');await press(p,'#yes');await l('shelf.html')}
@@ -29,6 +32,7 @@ module.exports=async function(browser,touch,root){
    await p.waitForTimeout(460)
    await press(f,'#intro[open] .go')
    const scene=await l('/'+dir+'/index.html')
+   await p.locator('#wait').waitFor({state:'hidden'})
    const a=await scene.evaluate(()=>[innerWidth,innerHeight,document.querySelectorAll('#landscape-prompt[open],body.needsRotation').length])
    if(touch)assert.deepEqual(a,[844,390,0])
    console.log('entered',dir,a)
