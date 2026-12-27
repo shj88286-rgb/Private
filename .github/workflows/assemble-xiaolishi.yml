@@ -1,0 +1,40 @@
+name: Assemble existing collection assets
+on: 
+  push:
+    branches: [build/xiaolishi-bundle-v1]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+          ref: 292b1c8dec60e2fad53340bd4c16f952bb89bcc5
+      - uses: actions/checkout@v4
+        with:
+          repository: shj88286-rgb/lingyangri
+          ref: 16342071c65af370abfebae72aeaf9cdcfcb28df
+          persist-credentials: false
+          path: autumn
+      - uses: actions/checkout@v4
+        with:
+          repository: shj88286-rgb/xiaolishi-stage-play
+          ref: 2fa9225c5d9e9f92aa172834584c10ce0ab9920f
+          persist-credentials: false
+          path: theatre
+      - name: Preserve original assets and relative paths on the preview branch
+        run: |
+          set -euo pipefail
+          test ! -e site/xiaolishi
+          mkdir -p site/xiaolishi/{autumn,stage}
+          cp -R site/life-exchange site/xiaolishi/exchange
+          cp -R autumn/assets autumn/*.css autumn/*.js autumn/*.html site/xiaolishi/autumn/
+          cp -R theatre/assets theatre/stage theatre/index.html site/xiaolishi/stage/
+          cd site
+          test -z "$(find xiaolishi -type l -print -quit)"
+          git add -- xiaolishi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Stage the existing game packages at pinned revisions without changing the live site"
+          git push origin HEAD:refs/heads/preview/xiaolishi-assets-v1
