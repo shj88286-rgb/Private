@@ -7,7 +7,7 @@
 <title>小力士文游合集 · 呈雷宇宙调查录</title>
 <link rel="icon" href="art/citrus.png">
 <style>
-@font-face{font-family:Pixel;src:url('art/index.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Pixel;src:url('art/index-cupid.woff2') format('woff2');font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#ffedc5}
 body.playing{background:#160f0b}
@@ -36,8 +36,8 @@ button{cursor:pointer;touch-action:manipulation;font:inherit}
 </main></div>
 <script>
 'use strict'
-const names=['九龙分局调查录','九龙分局调查录 2.0','秋叶孤儿院调查录','人生交换处调查录','小力士舞台复原计划']
-const paths=['one','two','autumn','exchange','stage']
+const names=['九龙分局调查录','九龙分局调查录 2.0','秋叶孤儿院调查录','人生交换处调查录','小力士舞台复原计划','爱神丘比特实习录']
+const paths=['one','two','autumn','exchange','stage','cupid']
 const view=document.getElementById('view'),back=document.getElementById('back'),leave=document.getElementById('leave'),wait=document.getElementById('wait')
 let current=-1,selection=2,filter=0,portal=null,timeout
 function openPage(n){
@@ -53,7 +53,7 @@ function openPage(n){
  wait.hidden=false;wait.textContent=isGame?names[n]:'呈雷宇宙调查录'
  const frame=portal=document.createElement('iframe')
  frame.title=isGame?names[n]:'小力士文游合集'
- frame.setAttribute('allow',"autoplay 'self'; fullscreen 'none'; clipboard-write 'self'")
+ frame.setAttribute('allow',"autoplay 'self'; fullscreen "+(paths[n]==='cupid'?"'self'":"'none'")+"; clipboard-write 'self'")
  frame.onload=()=>{if(portal===frame){clearTimeout(timeout);wait.hidden=true}}
  frame.src=isGame?paths[n]+'/index.html':'shelf.html#item='+selection+'&tab='+filter
  view.insertBefore(frame,wait)

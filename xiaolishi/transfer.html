@@ -12,10 +12,11 @@ const gameKeys=[
  ['xiaolishi:kpd1:v1'],
  ['kpd2_achievements_global',...[1,2,3,4,5,6].map(i=>'kpd2_save_'+i)],
  ['old-account-v1','albums-v1','blog-if-v1','blog-studio-v1','blog-visits-v1','hospital-reset-v1','hospital-reset-v1:opened','first-play-ending-v2','first-play-ending-v2:read:injury-confirmed','first-play-ending-v2:read:placement','six-day-v2','six-day-v1',...'paper-plane lei-letters sealed-memo before-meeting years-away silent-snow mobius see-you-tomorrow peace-of-mind same-destination'.split(' ').map(v=>'achievement-unlocked-v1:'+v),...'snow-drawing paper-report hospital-from-paper-report wang-search mail:anonymous-0415 mail:anonymous-0410 mail:anonymous-0407 mail:anonymous-0403-1945 mail:anonymous-0403-1923 mail:anonymous-0401'.split(' ').map(v=>'achievement-progress-v1:'+v)].map(k=>'adoption-day-'+k),
- ['life.survey.2.run'],['stages.folio.kln.001']
+ ['life.survey.2.run'],['stages.folio.kln.001'],
+ ['cupid.intern.six.1',...['','.2','.3','.4','.5','.6','.7'].flatMap(v=>['cupid.intern.six.1.polished'+v,'cupid.intern.six.1.polished'+v+'.page'])]
 ];
 const prior='https://shj88286-rgb.github.io',destination='https://xiaolishi.com.cn';
-const titles=['九龙分局调查录','九龙分局调查录 2.0','秋叶孤儿院调查录','人生交换处调查录','小力士舞台复原计划'];
+const titles=['九龙分局调查录','九龙分局调查录 2.0','秋叶孤儿院调查录','人生交换处调查录','小力士舞台复原计划','爱神丘比特实习录'];
 const args=new URLSearchParams(location.hash.slice(1)),id=Number(args.get('book')),ticket=args.get('ticket');
 const target=window.opener,notice=document.getElementById('notice'),btn=document.getElementById('confirm');
 document.getElementById('cancel').onclick=()=>window.close();
