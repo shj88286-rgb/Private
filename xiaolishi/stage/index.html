@@ -881,7 +881,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @font-face{font-family:StageSong;font-style:normal;font-weight:200 900;font-display:swap;src:url("assets/f2614d5d3de7d5e1d340.woff2") format("woff2");unicode-range:U+64B0}
 /* Keep the original illustration and CRT colors in auto-dark browsers. */
 /* Preserve the artwork across native controls, generated panels and canvas layers. */
-:root,body,main,#sub,#caseBoard,#memory,#pc,#radioView,#turnDevice,canvas,button,input,select,textarea{color-scheme:only light}
+:root,body,main,#sub,#caseBoard,#memory,#pc,#radioView,canvas,button,input,select,textarea{color-scheme:only light}
 #displayRecovery[hidden],#displayRecovery button[hidden]{display:none!important}
 #displayRecovery{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;padding:16px;background:#161316c9;color:#fff4df;text-align:center;font:500 16px/1.7 var(--song);touch-action:manipulation;overflow:auto}
 #displayRecovery>div{max-width:28em;padding:1.2em 1.6em;background:#211c1b;border:1px solid #ac8a64}
@@ -1946,30 +1946,6 @@ html body main #memory #copy #objectEnglish{font:normal .66em/1 var(--type)!impo
   #radioView #rxMenu button{font-size:13px}
 }
 
-#turnDevice{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background-color:var(--white);color:var(--ink);text-align:center;letter-spacing:.085em;font-family:var(--song);background-image:radial-gradient(#16161719 .75px,transparent .91px);background-size:5px 5px}
-body.needsRotation #turnDevice{display:flex}
-@media(orientation:portrait) and (pointer:coarse){#turnDevice{display:flex}}
-#turnDevice .rotateFrame{background:var(--white);border:2px solid var(--ink);border-top:10px solid var(--ink);box-sizing:border-box;width:min(89vw,494px);padding:min(4.4vh,40px) min(3.7vw,24px);box-shadow:5px 5px var(--carmine),7px 7px var(--ink)}
-#turnDevice svg{width:min(27vw,132px);height:auto;overflow:visible}
-#turnDevice h2{margin:.89em 0 .3em;font-size:clamp(21px,6.1vw,32px);letter-spacing:.092em}
-#turnDevice p{font-size:clamp(14px,4.1vw,21px);line-height:1.85;letter-spacing:.025em;margin:0;text-wrap:balance;line-break:strict}
-#turnDevice #orientationHint{margin-top:.95em}
-#turnDevice #orientationHint span{display:block}
-#turnDevice .turnWish{margin-top:.7em;font-weight:700;letter-spacing:.08em}
-#turnDevice{overflow-y:auto;align-items:safe center}
-@media(max-width:339px){#turnDevice .rotateFrame{padding-inline:2.65vw}}
-@media(max-height:590px),(max-aspect-ratio:1/3){
- #turnDevice svg{width:min(21vw,15vh)}
- #turnDevice .rotateFrame{padding-block:3vh}
- #turnDevice h2{margin-top:.5em}
- #turnDevice #orientationHint,#turnDevice .turnWish{margin-top:.45em}
- #turnDevice p{line-height:1.65}
-}
-#turnDevice button{margin:1.1em auto 0;min-height:44px;font-weight:700;background:var(--carmine);color:white;font-size:16px;border:1px solid var(--ink);letter-spacing:.08em;border-radius:0;padding:.6em 1.25em;box-shadow:2px 2px var(--ink)}
-#turnDevice button[hidden]{display:none}
-#turnDevice .turnPhone{transform-origin:60px 52px;animation:horizontal 2.65s infinite ease-in-out}
-@keyframes horizontal{0%,14%,100%{transform:rotate(0)}45%,78%{transform:rotate(90deg)}}
-@media(prefers-reduced-motion:reduce){#turnDevice .turnPhone{animation:none;transform:rotate(90deg)}}
 #load:empty{background:transparent}
 #load:not(:empty){background:var(--ink);color:var(--white)}
 @media(max-height:540px) and (orientation:landscape){
@@ -2698,18 +2674,7 @@ main.touch #guide .mobile{max-width:none;white-space:nowrap}
 
 </style>
 </head>
-<body><aside id="turnDevice" aria-labelledby="turnHeading" aria-describedby="orientationHint" role="dialog" aria-modal="true">
- <div class="rotateFrame">
-  <svg viewBox="0 0 120 104" aria-hidden="true" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
-   <g class="turnPhone"><rect x="36" y="13" width="48" height="78" rx="6"/><path d="M54 20h12M57 83h6"/></g>
-   <path d="M6 52Q6 13 44 4l-11 -3M44 4l-7 10M114 52q0 39-38 48l11 3M76 100l7-10" stroke="#8d1023"/>
-  </svg>
-  <h2 id="turnHeading">演出即将开始</h2>
-  <p id="orientationHint"><span>亲爱的观众，欢迎来到小力士剧场。</span><span>请将手机横置，关闭屏幕方向锁定。</span><span>建议佩戴耳机，以获得更好的沉浸体验。</span></p>
-  <p class="turnWish">祝您观演愉快。</p>
-  <button id="requestTurn" type="button" hidden>全屏横向游玩</button>
- </div>
-</aside>
+<body>
 <main class="cover">
 <canvas id="room" aria-label="九龙分局，第一人称探索" tabindex="0"></canvas><div id="veil"></div><div id="pins"></div><div id="dot"></div>
 <div id="stick" class="mobile" role="group" aria-label="移动轮盘"><b style="--a:0deg"></b><b style="--a:90deg"></b><b style="--a:180deg"></b><b style="--a:270deg"></b><span></span></div>
@@ -3056,20 +3021,10 @@ if(!Element.prototype.replaceChildren){
    this.textContent='';this.append(...items)
  }})
 }
-const turn=$('#requestTurn'),tip=$('#turnDevice');
 function orient(){
- const vertical=touch&&innerHeight>innerWidth;
- document.body.classList.toggle('needsRotation',vertical);main.inert=vertical||!wait.hidden;
- tip.setAttribute('aria-hidden',String(!vertical));
+ main.inert=!wait.hidden;
  document.documentElement.style.setProperty('--visualH',(window.visualViewport?.height||innerHeight)+'px');
  document.documentElement.style.setProperty('--visualTop',(window.visualViewport?.offsetTop||0)+'px');
-}
-if(touch&&document.fullscreenEnabled&&document.documentElement.requestFullscreen&&typeof screen.orientation?.lock==='function'){
- turn.hidden=false;
- on(turn,'click',async()=>{try{
-  if(!document.fullscreenElement)await document.documentElement.requestFullscreen();
-  await screen.orientation.lock('landscape')
- }catch{turn.hidden=true}orient()})
 }
 on(window,'resize',orient);on(window.visualViewport,'resize',orient);on(window,'pageshow',orient);
 function open(id){
@@ -3078,7 +3033,7 @@ function open(id){
  inside.hidden=false;inside.dataset.view=id;main.classList.add('subopen');front.inert=true;
  $('#subTitle').textContent=menus[id][0];$('#subLatin').textContent=menus[id][1];body.replaceChildren();
  if(id==='prefs')body.innerHTML=prefHTML();
-  if(id==='controls')body.innerHTML='<article class="leaves playHelp"><section class="deskHelp"><h3>电脑端</h3><p>使用 WASD 控制移动，按住鼠标拖动以转动视角。将鼠标移至物品上方，出现黄色轮廓后，点击或按 E 即可查看。按住 Tab 可高亮显示场景内所有可交互物品。</p><div class="keyHelp"><div><kbd>F</kbd>\u3000切换自由视角</div><div><kbd>E</kbd>\u3000查看物品</div><div><kbd>R</kbd>\u3000回到入口</div><div><kbd>Esc</kbd>\u3000返回或打开菜单</div></div></section><section class="phoneHelp"><h3>手机端</h3><p>请横屏游玩。左手推动轮盘控制移动，右手滑动屏幕转动视角。即使从物品上滑过，也可以正常转动视角。松开轮盘并停稳后，轻点物品即可查看。轻点眼睛图标，可显示场景内的交互提示。</p></section><section class="qualityHelp"><h3>画质说明</h3><p>自动画质模式下，移动或转动视角时将适当降低分辨率，停稳后自动恢复清晰。若希望始终保持高清画面，可在设置中选择「高清」模式。</p></section><section class="readHelp"><h3>阅读提示</h3><p>长段落会自动分页。文字还在出现时，轻点可显示本页全文，再点一下翻到下一页。查看办公室物品时，也可以右滑回看上一页。</p></section></article>';
+  if(id==='controls')body.innerHTML='<article class="leaves playHelp"><section class="deskHelp"><h3>电脑端</h3><p>使用 WASD 控制移动，按住鼠标拖动以转动视角。将鼠标移至物品上方，出现黄色轮廓后，点击或按 E 即可查看。按住 Tab 可高亮显示场景内所有可交互物品。</p><div class="keyHelp"><div><kbd>F</kbd>\u3000切换自由视角</div><div><kbd>E</kbd>\u3000查看物品</div><div><kbd>R</kbd>\u3000回到入口</div><div><kbd>Esc</kbd>\u3000返回或打开菜单</div></div></section><section class="phoneHelp"><h3>手机端</h3><p>左手推动轮盘控制移动，右手滑动屏幕转动视角。即使从物品上滑过，也可以正常转动视角。松开轮盘并停稳后，轻点物品即可查看。轻点眼睛图标，可显示场景内的交互提示。</p></section><section class="qualityHelp"><h3>画质说明</h3><p>自动画质模式下，移动或转动视角时将适当降低分辨率，停稳后自动恢复清晰。若希望始终保持高清画面，可在设置中选择「高清」模式。</p></section><section class="readHelp"><h3>阅读提示</h3><p>长段落会自动分页。文字还在出现时，轻点可显示本页全文，再点一下翻到下一页。查看办公室物品时，也可以右滑回看上一页。</p></section></article>';
   if(id==='about')body.append($('#projectAbout').content.cloneNode(true));
   if(id==='series')body.innerHTML=sceneCard();
   if(id==='newgame')body.innerHTML='<article class="leaves"><h3>继续探索还是重新开始？</h3><p><span>已为你保存上次的探索进度。</span>重新开始将清除当前场景的探索进度和历史记录。</p>'+menu(['resume','confirm'])+'</article>';
@@ -3387,7 +3342,7 @@ for(const layer of [inside,front])on(layer,'click',e=>{
 const clearMark=()=>opts.querySelectorAll('button').forEach(b=>b.classList.remove('picked'));
 opts.firstElementChild.classList.add('picked');on(opts,'pointermove',clearMark);on(opts,'mouseleave',clearMark);
 on(window,'keydown',e=>{
- if(document.body.classList.contains('needsRotation')||swapping)return;
+ if(swapping)return;
  if(page&&e.code==='Escape'){e.preventDefault();back();return}
  const buttons=[...(page?inside:opts).querySelectorAll('button:not(:disabled)')].filter(b=>b.getClientRects().length);
  if(!buttons.length)return;

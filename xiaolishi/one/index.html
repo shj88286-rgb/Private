@@ -180,7 +180,7 @@
         @keyframes screen-shake { 0% { transform: translate(10px, 10px) rotate(0deg); background-color: #f00; } 20% { transform: translate(-15px, -10px) rotate(-1deg); background-color: #000; } 40% { transform: translate(15px, 0px) rotate(1deg); background-color: #f00; } 60% { transform: translate(-10px, 15px) rotate(0deg); background-color: #fff; } 80% { transform: translate(10px, -15px) rotate(-1deg); background-color: #f00; } 100% { transform: translate(0, 0) rotate(0deg); } }
         @keyframes text-glitch { 0% { transform: skewX(20deg); opacity: 1; } 25% { transform: skewX(-20deg) scaleY(1.5); opacity: 0.8; } 50% { transform: skewX(10deg); opacity: 1; color: #fff; } 75% { transform: skewX(-10deg) scaleX(1.2); opacity: 0.9; color: var(--terminal-red); } 100% { transform: skewX(0deg); opacity: 1; } }
 
-        .system-hacked { --terminal-green: #ff3333 !important; --terminal-bg: #1a0000 !important; animation: ui-glitch 2s infinite; }
+        .system-hacked { --terminal-green: #ff3333 !important; --terminal-bg: #1a0000 !important; animation: ui-glitch 2s 1; }
         @keyframes ui-glitch { 0%, 100% { transform: translate(0); } 95% { transform: translate(-1px, 1px); } 96% { transform: translate(1px, -1px); } }
 
         .operator-info { border: 1px dashed var(--terminal-green); padding: 15px; margin-bottom: 25px; font-size: 0.9em; line-height: 1.8; display: flex; justify-content: space-between; flex-wrap: wrap;}
@@ -354,7 +354,8 @@
             .menu-item { font-size: 1em; padding: 10px; white-space: normal; text-align: center; }
             .section-title { font-size: 1em; }
         }
-    </style>
+    @media (prefers-reduced-motion:reduce){.system-hacked,.scare-active{animation:none!important}}
+</style>
 <style>html{scroll-padding-bottom:24px}body{min-height:100dvh}input,button,[onclick]{touch-action:manipulation}img{max-width:100%;height:auto}input{min-width:0}
 @media(max-width:900px),(pointer:coarse){
  body{font-size:16px;padding:6px;justify-content:flex-start;overflow-wrap:anywhere}
@@ -375,6 +376,7 @@
  .achievement-popup{max-width:calc(100vw - 24px);box-sizing:border-box}.achievement-popup.show{right:12px}
  table{display:block;max-width:100%;overflow-x:auto}.credits-scroll{font-size:16px}
 }
+@media (prefers-reduced-motion:reduce){.system-hacked,.scare-active{animation:none!important}}
 </style>
 
 <style>
@@ -392,6 +394,7 @@
  .search-box input{flex:1;min-width:130px!important}
  .search-box button{width:auto}
 }
+@media (prefers-reduced-motion:reduce){.system-hacked,.scare-active{animation:none!important}}
 </style>
 </head>
 <body>
@@ -415,6 +418,7 @@
                 <span>SYS VER 8.71</span>
             </div>
 
+            <div id="investigation-note" class="hidden" role="status" style="padding:8px 14px;color:var(--terminal-yellow);font-size:0.9em;text-align:center"></div>
             <!-- Intro -->
             <div id="intro-screen" class="screen-content">
                 <div class="section-title">SYSTEM SECURE LINK</div>
@@ -432,6 +436,7 @@
                     <p>而你将扮演他的搭档雷淞然（PC-0628）。在你的终端权限被全面冻结之前，登录这台警务内网。利用他留下的数字痕迹，查清搭档的真正死因。</p>
                 </div>
                 <div class="btn-container" style="margin-top: auto;">
+                    <button class="action-btn hidden" id="continue-investigation" onclick="startGame(true)">[ 继续调查 / CONTINUE ]</button>
                     <button class="action-btn" onclick="startGame()">[ 开始游戏 / START ]</button>
                 </div>
             </div>
@@ -752,7 +757,8 @@
         function showAchievement(id) {
             const ach = achievementsData[id];
             if(ach.unlocked) return; 
-            ach.unlocked = true; 
+            ach.unlocked = true;
+            if (id !== 'a5') investigation.save(); 
             achQueue.push(ach); 
             processAchQueue();  
         }
@@ -794,6 +800,7 @@
             }
             if (allUnlocked) {
                 achievementsData['a12'].unlocked = true;
+                investigation.save();
                 achQueue.push(achievementsData['a12']); 
                 processAchQueue();
             }
@@ -874,7 +881,8 @@
             setTimeout(() => playSynthSound('sine', 1567.98, 0.5, 0.1), 400); 
         }
 
-        function startGame() {
+        function startGame(restore = false) {
+            if (!investigation.start(restore)) return;
             initAudio();
             document.getElementById('intro-screen').classList.add('hidden');
             document.getElementById('login-screen').classList.remove('hidden');
@@ -1037,6 +1045,7 @@
 
             setTimeout(() => {
                 if (userId === '0628' && password === 'leisongran0628') {
+                    checkAllAchievements();
                     document.body.classList.remove('system-hacked'); 
                     playSynthSound('sine', 523.25, 0.2); setTimeout(() => playSynthSound('sine', 659.25, 0.2), 200); setTimeout(() => playSynthSound('sine', 783.99, 0.4), 400); 
                     feedbackArea.className = 'msg-success';
@@ -1112,7 +1121,8 @@
                 updateFooterStatus('SECURE LINK (ICAC)');
             } else {
                 trapTriggerCount++;
-                if (trapTriggerCount === 3) showAchievement('a8'); 
+                if (trapTriggerCount === 3) showAchievement('a8');
+                investigation.save(); 
                 
                 updateFooterStatus('CRITICAL ALERT');
                 playJumpScareAudio();
@@ -1137,6 +1147,7 @@
         }
 
         function closeSubSystem(systemId) {
+            if (systemId === 'icac-system-screen') investigation.discard();
             playMenuSound();
             stopBGM(); 
             clearReplyTimer(); 
@@ -1949,7 +1960,13 @@
                     <input type="checkbox" id="icac-cb-${index}" value="${index}">
                     <span>[ ] ${text}</span>
                 `;
-                label.querySelector('input').addEventListener('change', function() {
+                const checkbox = label.querySelector('input');
+                if (investigation.selected(index)) {
+                    checkbox.checked = true;
+                    checkbox.nextElementSibling.innerHTML = '[ <span style="color:var(--terminal-green)">x</span> ] ' + text;
+                }
+                checkbox.addEventListener('change', function() {
+                    investigation.remember(index, this.checked);
                     playSynthSound('square', 450, 0.05); 
                     const span = this.nextElementSibling;
                     if (this.checked) {
@@ -1978,14 +1995,16 @@
             if (isCorrect) {
                 showAchievement('a5'); 
                 playSynthSound('sine', 880, 0.5); 
-                isGameCleared = true; 
+                isGameCleared = true;
+                investigation.discard(); 
 
                 document.getElementById('icac-system-screen').classList.add('hidden');
                 document.getElementById('game-clear-screen').classList.remove('hidden');
                 updateFooterStatus('UPLOAD COMPLETE');
             } else {
                 icacFailCount++;
-                if (icacFailCount === 3) showAchievement('a4'); 
+                if (icacFailCount === 3) showAchievement('a4');
+                investigation.save(); 
                 
                 playSynthSound('sawtooth', 150, 0.3, 0.2); 
                 feedback.innerHTML = `<div class="msg-error">[ 检举被驳回 / REJECTED ]</div>
@@ -2002,25 +2021,27 @@
             
             setTimeout(() => {
                 playMailAlert();
-                
-                const finalEmail = {
-                    id: 99,
-                    date: "系统定时投递",
-                    sender: "PC-9527 (张呈)",
-                    preview: "收到一封定时信件……",
-                    htmlContent: "" 
-                };
-                if(!emailData.find(e => e.id === 99)) {
-                    emailData.unshift(finalEmail);
-                }
-
-                const notice = document.getElementById('main-menu-notice');
-                notice.innerHTML = `<span style="color:var(--terminal-red); font-weight:bold; font-size:1.1em; animation: blink 1s step-end infinite;">【 新邮件提醒 / NEW MAIL 】</span><br><br>雷淞然督察，您的内部通讯收件箱收到一封由 PC-9527 预设的定时信件。请立即前往查收。`;
-                notice.style.borderColor = "var(--terminal-red)";
-                notice.style.color = "var(--terminal-red)";
-                notice.style.backgroundColor = "rgba(255,0,0,0.05)";
-
+                deliverFinalLetter();
             }, 500);
+        }
+
+        function deliverFinalLetter() {
+            const finalEmail = {
+                id: 99,
+                date: "系统定时投递",
+                sender: "PC-9527 (张呈)",
+                preview: "收到一封定时信件……",
+                htmlContent: "" 
+            };
+            if(!emailData.find(e => e.id === 99)) {
+                emailData.unshift(finalEmail);
+            }
+
+            const notice = document.getElementById('main-menu-notice');
+            notice.innerHTML = `<span style="color:var(--terminal-red); font-weight:bold; font-size:1.1em; animation: blink 1s step-end infinite;">【 新邮件提醒 / NEW MAIL 】</span><br><br>雷淞然督察，您的内部通讯收件箱收到一封由 PC-9527 预设的定时信件。请立即前往查收。`;
+            notice.style.borderColor = "var(--terminal-red)";
+            notice.style.color = "var(--terminal-red)";
+            notice.style.backgroundColor = "rgba(255,0,0,0.05)";
         }
 
         // Logout Functions
@@ -2106,6 +2127,110 @@
                 }
             }
         });
+
+        /* 单槽只记录已达成的节点。重新开始不写入已有的调查记录。 */
+        const investigation = (() => {
+            const key = 'xiaolishi:kpd1:v1';
+            const resume = document.getElementById('continue-investigation');
+            const notice = document.getElementById('investigation-note');
+            let mode = 'intro', previous = null;
+            const draft = new Set();
+            const show = message => {
+                notice.textContent = message;
+                if (message) notice.classList.remove('hidden');
+                else notice.classList.add('hidden');
+            };
+            function load() {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (raw === null) return {raw};
+                    const data = JSON.parse(raw);
+                    const {version, unlocked, evidence, traps, rejected} = data;
+                    const count = n => Number.isSafeInteger(n) && n >= 0;
+                    const listed = (items, length, valid) => Array.isArray(items) && items.length <= length &&
+                        new Set(items).size === items.length && items.every(valid);
+                    if (version !== 1 || !count(traps) || !count(rejected) ||
+                        !listed(unlocked, 13, id => typeof id === 'string' && Object.prototype.hasOwnProperty.call(achievementsData, id)) ||
+                        !listed(evidence, icacEvidenceList.length, n => count(n) && n < icacEvidenceList.length) ||
+                        (!unlocked.length && !traps) ||
+                        ((evidence.length || rejected || unlocked.includes('a5')) && !unlocked.includes('a2')) ||
+                        ((unlocked.includes('a6') || unlocked.includes('a11')) && !unlocked.includes('a5')) ||
+                        (unlocked.includes('a10') && !unlocked.includes('a6')) ||
+                        (unlocked.includes('a13') && !unlocked.includes('a10'))) {
+                        return {invalid:true};
+                    }
+                    return {raw, data};
+                } catch { return {invalid:true}; }
+            }
+            function refresh() {
+                if (mode !== 'intro') return;
+                const {data, invalid} = load();
+                if (data) resume.classList.remove('hidden');
+                else resume.classList.add('hidden');
+                show(invalid ? '本机存档暂不可用，可正常游玩，本轮不保存。' : '');
+            }
+            function start(restore) {
+                if (mode !== 'intro') return false;
+                const {data, invalid, raw} = load();
+                if (restore && !data) {
+                    refresh();
+                    show('未能读取调查进度，请重新开始。');
+                    return false;
+                }
+                previous = raw;
+                if (invalid || (data && !restore)) {
+                    mode = 'guest';
+                    show(invalid ? '本机存档暂不可用，可正常游玩，本轮不保存。' : '原调查进度已保留，本轮不保存。');
+                    return true;
+                }
+                mode = 'active';
+                show('');
+                if (restore) {
+                    for (const id of data.unlocked) achievementsData[id].unlocked = true;
+                    isTruthUnlocked = achievementsData.a2.unlocked;
+                    isGameCleared = achievementsData.a5.unlocked;
+                    isZhangChengLetterRead = achievementsData.a6.unlocked;
+                    trapTriggerCount = data.traps;
+                    icacFailCount = data.rejected;
+                    for (const index of data.evidence) draft.add(index);
+                    if (isGameCleared) deliverFinalLetter();
+                }
+                return true;
+            }
+            function save() {
+                if (mode !== 'active') return;
+                const unlocked = Object.keys(achievementsData).filter(id => achievementsData[id].unlocked);
+                if (!unlocked.length && !trapTriggerCount) return;
+                const raw = JSON.stringify({
+                    version:1, unlocked, traps:trapTriggerCount, rejected:icacFailCount,
+                    evidence:isGameCleared ? [] : Array.from(draft).sort((a,b) => a-b)
+                });
+                if (raw === previous) return;
+                try {
+                    if (localStorage.getItem(key) !== previous) {
+                        mode = 'guest';
+                        show('其他页面已更新调查进度，本页暂停保存。');
+                        return;
+                    }
+                    localStorage.setItem(key, raw);
+                    previous = raw;
+                } catch {
+                    mode = 'guest';
+                    show('本机存档暂不可用，可正常游玩，本轮不保存。');
+                }
+            }
+            function remember(index, checked) {
+                if (checked) draft.add(index);
+                else draft.delete(index);
+                save();
+            }
+            function discard() { draft.clear(); save(); }
+            window.addEventListener('pagehide', save);
+            window.addEventListener('pageshow', refresh);
+            window.addEventListener('storage', e => { if (!e.key || e.key === key) refresh(); });
+            refresh();
+            return {start, save, remember, discard, selected:index => draft.has(index)};
+        })();
     </script>
 </body>
 </html>
