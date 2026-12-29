@@ -545,10 +545,23 @@ https://unsplash.com/photos/cozy-living-room-with-vintage-furniture-and-staircas
 https://unsplash.com/photos/a-cozy-bedroom-with-soft-natural-light-5VJ-R00x5J8
 半掩的木门（door）　Sonia Dauer / Unsplash
 https://unsplash.com/photos/a-door-with-a-light-shining-through-it-QK-nZjdqJls
-白菊与相框（日、夜，flowers / flowersNight）　Miom _0326 / Unsplash
-https://unsplash.com/photos/a-cluster-of-white-chrysanthemums-with-green-leaves-QAPG6SzNYWo
-两张实拍按 Unsplash License 使用　https://unsplash.com/license
-相框画面使用项目提供的张呈 9527 制服立绘局部与原有 homeEvening 室内背景，并做黑白、景深、玻璃反光、日夜调色和网点处理。
+木门与卧房原图的来源和许可沿用上列记录。
+
+相框日景与夜景（flowers / flowersNight）
+使用原游戏张呈警服立绘与卧房背景。对白菊、相框、茶杯和香炉实拍图手工抠图、调色、透视合成，沿用工程原有的网点处理。
+Pexels License　https://www.pexels.com/license/
+白菊　Ira Sarasek　White Flowers in Vase
+https://www.pexels.com/photo/white-flowers-in-vase-15865513/
+木相框　Daria Liudnaya　A Blank Wooden Picture Frame
+https://www.pexels.com/photo/a-blank-wooden-picture-frame-8166449/
+木纹　Adam Balcombe　Dark Stains on Wood
+https://www.pexels.com/photo/dark-stains-on-wood-8337527/
+Cleveland Museum of Art · Open Access　https://www.clevelandart.org/open-access
+CC0 1.0　https://creativecommons.org/publicdomain/zero/1.0/
+Incense Burner: Jizhou ware, 1200s–1300s. China, Jiangxi Province, Yonghe kilns, Jizhou, Jiangxi, Southern Song dynasty (1127–1279) to Yuan Dynasty (1271–1368). Glazed stoneware; diameter: 15.2 cm (6 in.); overall: 10.4 cm (4 1/8 in.). The Cleveland Museum of Art, Sundry Purchase Fund, 1969.66
+https://www.clevelandart.org/art/1969.66
+Teacup from Teacups with Chinese Landscapes, 1914–46. Seifū Yohei IV (Japanese, 1872–1951). One from a set of eleven teacups; porcelain with underglaze blue; overall: 4 x 6.6 cm (1 9/16 x 2 5/8 in.). The Cleveland Museum of Art, Gift of James and Christine Heusinger, 2022.202.3
+https://www.clevelandart.org/art/2022.202.3
 
 Wikimedia Commons
 以下 CC BY-SA 图片的游戏改编版沿用各自标注的同一许可。
@@ -667,16 +680,6 @@ https://commons.wikimedia.org/wiki/File:Ham_Tin_Wan_beach_panorama.jpg
 
 https://creativecommons.org/publicdomain/zero/1.0/
 https://unsplash.com/license
-
-录音机（日、夜，tape / tapeNight）
-原摄图 Philips N 2205 Cassette Recorder，Free Photo Fun。CC BY 2.0。
-https://commons.wikimedia.org/wiki/File:Philips_N_2205_Cassette_Recorder.jpg
-https://creativecommons.org/licenses/by/2.0/
-木柜沿用本作相簿桌面的 Poly Haven 实拍材质 wood_table_worn（CC0）。
-https://polyhaven.com/a/wood_table_worn
-远景沿用客厅背景 Winston Chen / Unsplash。
-https://unsplash.com/photos/cozy-living-room-with-vintage-furniture-and-staircase-CrYx3H-89co
-局部抠图、按键磨损及磁带黄胶布处理、木柜与室内背景合成、光影、昼夜调色及网点加工。
 
 去程与回程客票使用作者提供的《爱神丘比特-车票素材.zip》中两张透明 WebP 原图，未重绘或更改票面。
 
